@@ -3,18 +3,59 @@
 Learn Lean 4 by fixing small broken exercises, one at a time. It is modeled on
 [rustlings](https://github.com/rust-lang/rustlings).
 
+> **AI disclosure:** This repository, including the CLI and much of the course
+> material, was created with heavy AI assistance. I built it to help myself
+> learn Lean 4 and published it because I found it useful. The exercises and
+> reference solutions are compiled and checked by Lean 4, and the `nng` course
+> is adapted from the
+> [Natural Number Game](https://adam.math.hhu.de/#/g/leanprover-community/NNG4)
+> (see `courses/nng/NOTICE`), but the surrounding prose, pacing, and
+> explanations are rough around the edges.
+>
+> If you are learning Lean 4, please try the human-written resources below
+> first instead of starting here. I fix problems as I run into them, and
+> reports about confusing exercises or specific suggestions are welcome via
+> issues and pull requests.
+
+## Start with human-written resources
+
+Depending on what you are after, here are the main community-written books,
+games, and exercise repositories for Lean 4:
+
+- [Natural Number Game](https://adam.math.hhu.de/#/g/leanprover-community/NNG4):
+  a good first taste of proofs. It runs in the browser with no install and
+  teaches tactics through a game. The `nng` course here is a port of it.
+- [Functional Programming in Lean](https://lean-lang.org/functional_programming_in_lean/):
+  the book for learning Lean as a programming language, including monads, type
+  classes, and IO.
+- [Theorem Proving in Lean 4](https://lean-lang.org/theorem_proving_in_lean4/):
+  the reference for dependent type theory and the proof side of Lean.
+- [Mathematics in Lean](https://leanprover-community.github.io/mathematics_in_lean/):
+  hands-on exercises for formalizing real mathematics with Mathlib.
+- [Mechanics of Proof](https://hrmacbeth.github.io/math2001/): an undergraduate
+  textbook that teaches proof writing in prose and in Lean side by side. Good if
+  you are new to proofs in general.
+- [Glimpse of Lean](https://github.com/PatrickMassot/GlimpseOfLean): a short
+  sampler you can finish in an afternoon.
+- [Tutorials4](https://github.com/leanprover-community/tutorials4): tactic
+  exercises adapted from an undergraduate real analysis course.
+- [Hitchhiker's Guide to Logical Verification](https://lean-forward.github.io/hitchhikers-guide/2024/):
+  a graduate CS textbook covering semantics, Hoare logic, and verification.
+- [Lean Game Server](https://adam.math.hhu.de/): hosts the Natural Number Game
+  and other browser-based proof games.
+- [Metaprogramming in Lean 4](https://leanprover-community.github.io/lean4-metaprogramming-book/):
+  for writing your own tactics, macros, and elaborators.
+
+## Courses
+
 Each exercise is a Lean file with a `sorry` (or a deliberate mistake) for you to
 fix. Run it in watch mode and the compiler rechecks your work every time you
 save, then moves you on to the next exercise.
 
 There are four courses and 283 exercises in total. None of them depend on
-Mathlib; everything is plain core Lean 4.
-
-## Courses
-
-Exercises are grouped into courses under `courses/<id>/`. The `intro` course is
-the default. List what is available and switch between courses whenever you
-like:
+Mathlib; everything is plain core Lean 4. Exercises are grouped into courses
+under `courses/<id>/`. The `intro` course is the default. List what is available
+and switch between courses whenever you like:
 
 ```
 lake exe leanlings courses        # list courses and your progress in each
@@ -174,36 +215,10 @@ Bare exercise names work when they are unique. If a course repeats a name, use
 the `dir/name` shown by `list` or by the ambiguity error, such as
 `Rat/add_comm`.
 
-## Other places to learn Lean 4
+## Curriculum format
 
 For course authors and frontend integrations, see the
 [curriculum export and validation guide](docs/curriculum-format.md).
-
-A few resources worth knowing about, depending on what you are after:
-
-- [Natural Number Game](https://adam.math.hhu.de/#/g/leanprover-community/NNG4):
-  a good first taste of proofs. It runs in the browser with no install and
-  teaches tactics through a game. The `nng` course here is a port of it.
-- [Functional Programming in Lean](https://lean-lang.org/functional_programming_in_lean/):
-  the book for learning Lean as a programming language, including monads, type
-  classes, and IO.
-- [Theorem Proving in Lean 4](https://lean-lang.org/theorem_proving_in_lean4/):
-  the reference for dependent type theory and the proof side of Lean.
-- [Mathematics in Lean](https://leanprover-community.github.io/mathematics_in_lean/):
-  hands-on exercises for formalizing real mathematics with Mathlib.
-- [Mechanics of Proof](https://hrmacbeth.github.io/math2001/): an undergraduate
-  textbook that teaches proof writing in prose and in Lean side by side. Good if
-  you are new to proofs in general.
-- [Glimpse of Lean](https://github.com/PatrickMassot/GlimpseOfLean): a short
-  sampler you can finish in an afternoon.
-- [Tutorials4](https://github.com/leanprover-community/tutorials4): tactic
-  exercises adapted from an undergraduate real analysis course.
-- [Hitchhiker's Guide to Logical Verification](https://lean-forward.github.io/hitchhikers-guide/2024/):
-  a graduate CS textbook covering semantics, Hoare logic, and verification.
-- [Lean Game Server](https://adam.math.hhu.de/): hosts the Natural Number Game
-  and other browser-based proof games.
-- [Metaprogramming in Lean 4](https://leanprover-community.github.io/lean4-metaprogramming-book/):
-  for writing your own tactics, macros, and elaborators.
 
 ## License
 
