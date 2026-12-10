@@ -2,12 +2,11 @@ import Ring.sub_zero
 
 namespace Algebra
 
-/- # Distribute across a difference
+/- # Left distributivity over subtraction
 
-Expand the two subtractions into addition of negatives. Distribute
-multiplication over the sum, then move the negative sign out of the second
-factor. Identify where `Ring.left_distrib` and `mul_neg` match before
-rewriting.
+Unfold subtraction with `sub_eq` (either on both sides, or unfold the left
+side and fold `-` back at the end with `← sub_eq`), distribute with
+`Ring.left_distrib`, and pull out the sign with `mul_neg`.
 -/
 theorem mul_sub {R : Type _} [Ring R] (a b c : R) : a * (b - c) = a * b - a * c := by
   sorry

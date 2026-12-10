@@ -2,12 +2,11 @@ import Ring.neg_mul
 
 namespace Algebra
 
-/- # Move a sign out of the second factor
+/- # Negating the right factor of a product
 
-As before, compare the proposed negative with the additive inverse of `a * b`
-by adding `a * b` to both. This time the useful distributive law expands `a *
-(-b + b)`. Multiplicative commutativity is unavailable, so the preceding sign
-rule alone cannot swap the two inputs.
+The right-hand mirror of `neg_mul`. Because `Ring` does not assume
+multiplicative commutativity (think `2x2` matrices), you need a separate proof
+via `Ring.left_distrib`.
 -/
 theorem mul_neg {R : Type _} [Ring R] (a b : R) : a * -b = -(a * b) := by
   sorry

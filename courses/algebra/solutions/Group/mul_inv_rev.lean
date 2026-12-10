@@ -9,6 +9,6 @@ theorem mul_inv_rev {G : Type _} [Group G] (a b : G) : (a * b)⁻¹ = b⁻¹ * a
       _ = a * (1 * a⁻¹) := by rw [Group.mul_inv_cancel]
       _ = a * a⁻¹ := by rw [one_mul]
       _ = 1 := by rw [Group.mul_inv_cancel]
-  exact (eq_inv_of_mul_eq_one (a * b) (b⁻¹ * a⁻¹) key).symm
+  exact inv_eq_of_mul_eq_one (a * b) (b⁻¹ * a⁻¹) key
 
 end Algebra

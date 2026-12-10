@@ -1,8 +1,16 @@
-# Undoing an operation
+# Group: reversible actions
 
-A **group** is a monoid with an inverse for each element. The laws are
-`a⁻¹ * a = 1` and `a * a⁻¹ = 1`. Think of reversible actions: an inverse
-undoes an action. Inverses let you prove cancellation and uniqueness.
+A **group** is a monoid where every element has a two-sided inverse `a⁻¹`.
+Because inverse laws recur later in `Field`, both axioms stay qualified:
+
+- `Group.inv_mul_cancel : a⁻¹ * a = 1`
+- `Group.mul_inv_cancel : a * a⁻¹ = 1`
+
+The semigroup and monoid axioms (`mul_assoc`, `one_mul`, `mul_one`) stay
+unqualified. Later, in `Ring`, addition *is* assumed commutative, so only one
+inverse axiom (`Ring.neg_add_cancel`) is given and the other side is proved.
+In a general `Group`, multiplication need not commute, so `AlgebraLib` supplies
+both axioms directly.
 
 ```lean
 import AlgebraLib.Prelude
@@ -11,14 +19,19 @@ example {G : Type} [Group G] (a : G) : (a * a⁻¹) * a = a := by
   rw [Group.mul_inv_cancel, one_mul]
 ```
 
-For a longer expression, first group an element with its inverse, then apply
-the inverse law, then remove the identity. Associativity changes the grouping;
-it does not change the order. In particular, the inverse of `a * b` is
-`b⁻¹ * a⁻¹`: undo the second action before the first.
+Think of group elements as invertible actions: symmetries of a polygon,
+bijections of a set, or invertible matrices under composition. Putting on socks
+and then shoes is reversed by taking off the *shoes* first, then the *socks*,
+which is why `(a * b)⁻¹ = b⁻¹ * a⁻¹` reverses order.
 
-To prove cancellation from `a * b = a * c`, apply multiplication by `a⁻¹`
-on the left and simplify both sides. A `calc` chain can show this reasoning
-without hiding the intermediate expressions.
+Two techniques carry this whole unit:
 
-These are abstract groups. A nonzero hypothesis is not needed to invert an
-element; fields later have a different multiplicative structure.
+1. **Group and cancel**: use `mul_assoc` / `← mul_assoc` to move an element
+   next to its inverse without changing order, cancel to `1`, then drop `1`.
+2. **Cancel on a side with `calc`**: from `a * b = a * c`, insert `a⁻¹` on the
+   left via `calc` (or reuse your left/right cancellation lemmas once proved!).
+
+When instantiating a law at the identity constant, include the type annotation
+so Lean knows which group `1` lives in, e.g. `Group.inv_mul_cancel (1 : G)`.
+Unlike fields later, every element of a group has an inverse without any
+nonzero check.

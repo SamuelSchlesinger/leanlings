@@ -2,12 +2,11 @@ import Field.inv_mul_cancel
 
 namespace Algebra
 
-/- # Prove the side condition before using an inverse
+/- # The inverse of `1` in a field
 
-To apply the inverse law at `1`, establish `1 ≠ 0` from `Field.zero_ne_one`.
-Then simplify multiplication by `1`. The earlier group proof had no side
-condition; this version makes explicit why the same reasoning is valid for the
-field identity.
+Compare with `inv_one` in `Group`: here you must first justify the side
+condition `(1 : F) ≠ 0` from `Field.zero_ne_one`. Remember the type annotation
+`(1 : F)` when passing `1` to `mul_inv_cancel`.
 -/
 theorem field_inv_one {F : Type _} [Field F] : (1 : F)⁻¹ = 1 := by
   sorry

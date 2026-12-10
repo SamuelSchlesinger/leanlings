@@ -2,11 +2,10 @@ import Ring.add_left_cancel
 
 namespace Algebra
 
-/- # Cancel a common summand on the right
+/- # Additive right cancellation
 
-Add `-c` on the right of both sides and simplify, or commute the common summand
-to use left cancellation. Explain why subtraction is unnecessary for this
-proof: additive inverses and associativity already supply the needed operation.
+Because addition is commutative in a ring, you can either copy the `calc` proof
+with `-c` on the right or commute the summands and reuse `add_left_cancel`.
 -/
 theorem add_right_cancel {R : Type _} [Ring R] (a b c : R) (h : a + c = b + c) : a = b := by
   sorry

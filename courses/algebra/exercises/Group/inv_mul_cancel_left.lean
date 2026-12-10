@@ -1,12 +1,13 @@
-/- # Inverses undo an action
+/- # Canceling an inverse pair on the left
 
-A group adds inverses, with `Group.inv_mul_cancel : a⁻¹ * a = 1`
-and `Group.mul_inv_cancel : a * a⁻¹ = 1`.
+A **group** adds inverses to `Monoid`. Because inverse laws recur in `Field`,
+both group axioms stay qualified:
 
-Group `a⁻¹` with `a`, apply the inverse law, then remove the identity.
-The laws are written qualified because similar names will appear in
-rings and fields; `mul_assoc`, `one_mul`, and `mul_one` remain available
-unqualified. Keep the factors in their original order.
+  `Group.inv_mul_cancel : ∀ a : G, a⁻¹ * a = 1`
+  `Group.mul_inv_cancel : ∀ a : G, a * a⁻¹ = 1`
+
+`mul_assoc`, `one_mul`, and `mul_one` remain available unqualified. Reassociate
+so `a⁻¹` and `a` are grouped together, then cancel.
 -/
 import Monoid.bool_one
 

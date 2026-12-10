@@ -2,12 +2,10 @@ import Ring.neg_neg
 
 namespace Algebra
 
-/- # Explain why two negative signs cancel
+/- # Product of two negatives
 
-First move one negative sign outside the product using a sign rule, then move
-the other using the corresponding rule for its position. The resulting double
-negation disappears by `neg_neg`. Choose a rewrite order and inspect the
-intermediate expression after each step.
+Why is "minus times minus equals plus" true in *every* ring? You now have both
+sign rules (`neg_mul`, `mul_neg`) and `neg_neg`.
 -/
 theorem neg_mul_neg {R : Type _} [Ring R] (a b : R) : -a * -b = a * b := by
   sorry

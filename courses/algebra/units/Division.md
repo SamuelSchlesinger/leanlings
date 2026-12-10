@@ -1,7 +1,9 @@
-# Division names an existing operation
+# Division: notation on top of a group
 
-In this course, group division is defined by `a / b = a * b⁻¹`. The theorem
-`div_eq` exposes that definition. It introduces no additional group law.
+In `AlgebraLib`, group division is not a new axiom; it is shorthand for right
+multiplication by the inverse:
+
+- `div_eq : a / b = a * b⁻¹`
 
 ```lean
 import AlgebraLib.Prelude
@@ -11,10 +13,12 @@ example {G : Type} [Group G] (a b : G) :
   rw [div_eq, mul_one]
 ```
 
-Use the same pattern in each exercise: expand division, group inverse pairs,
-and use the group laws. You can often recognize a theorem you already proved
-once the slash is gone.
+Every exercise in this unit starts the same way: rewrite with `div_eq` to turn
+`a / b` into `a * b⁻¹`, then apply the group laws you already proved. In particular,
+the two cancel exercises at the end fold directly into `mul_inv_cancel_right`
+and `inv_mul_cancel_right` from the `Group` unit.
 
-All elements of a group have inverses. In the field unit, cancellation by a
-field element will require evidence that it is nonzero. Keep those two
-settings distinct when interpreting a familiar-looking formula.
+Remember `*` and `/` share left-associative precedence, so `a * b / b` parses
+as `(a * b) / b` and `a / b * b` parses as `(a / b) * b`. Because every group
+element is invertible, none of these lemmas carry a nonzero guard; contrast
+that with multiplicative inverses in `Field`.

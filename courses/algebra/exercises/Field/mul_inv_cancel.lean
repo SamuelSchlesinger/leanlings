@@ -1,12 +1,14 @@
-/- # Supply evidence that an inverse law applies
+/- # Right inverse in a field
 
-A field is a nontrivial commutative ring in which every nonzero element
-has a multiplicative inverse. `Field.mul_inv_cancel a` expects evidence
-that `a ≠ 0`; the hypothesis `ha` supplies it.
+A **field** is a nontrivial `CommRing` whose nonzero elements are invertible.
+Its three new axioms stay qualified:
 
-Use that axiom to prove the first exercise. Unlike a group, a field
-contains zero and does not promise this law for every element. Its
-nontriviality axiom is `Field.zero_ne_one`.
+  `Field.mul_inv_cancel : ∀ a : F, a ≠ 0 → a * a⁻¹ = 1`
+  `Field.inv_zero       : (0 : F)⁻¹ = 0`
+  `Field.zero_ne_one    : (0 : F) ≠ 1`
+
+This first exercise simply exposes `Field.mul_inv_cancel` inside `Algebra`
+as the unqualified theorem `mul_inv_cancel` (supplying `ha : a ≠ 0`).
 -/
 import CommRing.sq_expand
 

@@ -2,12 +2,10 @@ import Ring.add_right_cancel
 
 namespace Algebra
 
-/- # Distributivity forces multiplication by zero
+/- # Zero absorbs multiplication on the left
 
-Let the repeated expression be `z = 0 * a`. Distributivity shows `z + z = z`.
-Rewrite the single `z` as `z + 0` and use additive cancellation. Multiplication
-by zero is a consequence of the ring axioms; it was not assumed in the
-structure.
+The `Ring` axioms never assume `0 * a = 0`! It is forced by distributivity and
+additive cancellation. Look at how `0 + 0 = 0` behaves when multiplied by `a`.
 -/
 theorem zero_mul {R : Type _} [Ring R] (a : R) : 0 * a = 0 := by
   sorry

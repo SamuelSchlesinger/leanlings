@@ -1,9 +1,11 @@
-# Why cancellation needs a hypothesis
+# Field: inverses with a guard
 
-A **field** is a nontrivial commutative ring in which every nonzero element
-has a multiplicative inverse. Here the field axioms require `0⁻¹ = 0`, but
-`a * a⁻¹ = 1` requires `a ≠ 0`. The assumption `0 ≠ 1` rules out a
-one-element ring.
+A **field** is a nontrivial commutative ring where every *nonzero* element has
+a multiplicative inverse. Its three new axioms live qualified on `Field`:
+
+- `Field.mul_inv_cancel : ∀ a : F, a ≠ 0 → a * a⁻¹ = 1`
+- `Field.inv_zero : (0 : F)⁻¹ = 0` (totalization convention so `⁻¹` is defined everywhere)
+- `Field.zero_ne_one : (0 : F) ≠ 1` (rules out the trivial one-element ring `{0}`)
 
 ```lean
 import AlgebraLib.Prelude
@@ -13,10 +15,21 @@ example {F : Type} [Field F] (a : F) (ha : a ≠ 0) :
   rw [Field.mul_inv_cancel a ha, Ring.add_zero]
 ```
 
-Notice where the proof `ha` is passed to the inverse law. Whenever you want
-to divide or cancel, first identify the element whose nonzero proof is needed.
+Every time you invoke `Field.mul_inv_cancel` (or the exercise theorems
+`mul_inv_cancel` and `inv_mul_cancel` defined in this unit), you must supply
+evidence that the element is nonzero. When specializing to `1`, annotate the
+type as `(1 : F)` and prove `(1 : F) ≠ 0` from `Field.zero_ne_one`.
 
-The later exercises show that a product can be zero only if a factor is zero.
-For `a * b = 0`, split on whether `a = 0`. In the nonzero case, multiply by
-its inverse. This is a use of classical case analysis; add `classical` if
-Lean needs a decision instance for equality on the abstract field.
+In a general commutative ring, two nonzero elements can multiply to `0` (in
+`Z/6Z`, `2 * 3 = 0` even though `2 ≠ 0` and `3 ≠ 0`). In a field, `a * b = 0`
+forces `a = 0 ∨ b = 0` because any nonzero factor can be inverted. Since an
+abstract field `F` has no decidable equality instance, splitting on `a = 0`
+uses classical excluded middle (`Classical.em`):
+
+```text
+cases Classical.em (a = 0) with
+| inl ha => ...   -- case a = 0
+| inr ha => ...   -- case a ≠ 0
+```
+
+(`by_cases ha : a = 0` also works in core Lean 4.)

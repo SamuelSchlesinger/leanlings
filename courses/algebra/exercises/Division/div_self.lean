@@ -1,12 +1,11 @@
-/- # Division is multiplication by an inverse
+/- # Dividing by yourself
 
-In a group, `a / b` is defined as `a * b⁻¹`. Expand it with `div_eq`,
-then use the group laws you have proved.
+In a group, division is shorthand for right-multiplying by an inverse:
 
-Show that dividing an element by itself gives the identity. This group
-statement has no nonzero hypothesis: every element has an inverse for
-the chosen group operation. The later field unit will revisit that
-distinction.
+  `div_eq : a / b = a * b⁻¹`
+
+Unfold `/` with `div_eq` and cancel. (Every group element is invertible, so
+unlike a field later, no nonzero hypothesis is needed.)
 -/
 import CommGroup.mul_mul_mul_comm
 

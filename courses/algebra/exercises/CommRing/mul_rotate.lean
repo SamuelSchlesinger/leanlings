@@ -1,10 +1,10 @@
-/- # Rotate factors using the new law
+/- # Cyclic rotation of three factors
 
-A commutative ring adds `CommRing.mul_comm : a * b = b * a`.
-The goal moves the first factor past the remaining two. Reassociate
-to regard those two as a single element, then commute the appropriate
-product. This is where the ring theory gains rearrangements that were
-unavailable in the preceding unit.
+A **commutative ring** adds one axiom to `Ring`:
+
+  `CommRing.mul_comm : ∀ a b : R, a * b = b * a`
+
+Rotate `a` past `b * c` with one associativity step and one `CommRing.mul_comm`.
 -/
 import Ring.sub_mul
 
