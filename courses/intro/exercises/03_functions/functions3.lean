@@ -1,11 +1,15 @@
 /- # Functions 3: Anonymous Functions
 
+  Function types use an arrow `→` (type `->` in ASCII, or `\to`):
+  `Nat → Bool` is the type of functions taking a `Nat` and returning a `Bool`.
+
   Anonymous functions (lambdas) use the `fun` keyword:
 
     fun x => x + 1          -- a function that adds 1
     fun x y => x + y        -- a function that adds two numbers
 
-  There's also a shorthand using `·` (typed with \cdot):
+  There is also a shorthand using `·` (type `\cdot` or `\.`);
+  each `·` becomes a separate parameter:
 
     (· + 1)                 -- same as fun x => x + 1
     (· * ·)                 -- same as fun x y => x * y

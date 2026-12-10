@@ -8,7 +8,6 @@ namespace MyNat
 theorem add_left_eq_self (x y : ℕ) : x + y = y → x = 0 := by
   intro h
   rewrite (config := { occs := .pos [2] }) [← zero_add y] at h
-  have h := add_right_cancel _ _ _ h
-  exact h
+  exact add_right_cancel x 0 y h
 
 end MyNat

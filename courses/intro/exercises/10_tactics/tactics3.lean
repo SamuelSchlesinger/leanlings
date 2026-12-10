@@ -4,9 +4,11 @@
   replacing `a` with `b`.
 
   `rw [← h]` rewrites backwards, replacing `b` with `a`.
-  (Type ← as \l or \left)
+  (Type `←` as `<-`, `\l`, or `\left`.)
 
-  You can chain rewrites: `rw [h1, h2, h3]`
+  You can chain rewrites: `rw [h1, h2, h3]`.
+  If both sides match after a rewrite, `rw` automatically closes the goal
+  with `rfl` (so adding another `rfl` afterward causes a "no goals left" error).
 
   TODO: Complete the proofs using `rw`.
 -/

@@ -11,9 +11,9 @@ theorem one_pow
   | zero =>
     rewrite [pow_zero]
     rfl
-  | succ t ht =>
+  | succ d hd =>
     rewrite [pow_succ]
-    rewrite [ht]
+    rewrite [hd]
     rewrite [mul_one]
     rfl
 

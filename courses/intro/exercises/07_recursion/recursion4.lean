@@ -1,8 +1,7 @@
 /- # Recursion 4: Recursion on Custom Types
 
-  So far we've recursed over Nat and List — types from the
-  standard library. But you can recurse over any inductive
-  type you define!
+  So far we've recursed over `Nat` and `List`, types from the
+  standard library. You can recurse over any inductive type you define.
 
   Recall the expression type from the inductive exercises:
 
@@ -11,7 +10,7 @@
       | add (a b : Expr)
       | mul (a b : Expr)
 
-  A recursive function follows the same pattern — match on
+  A recursive function follows the same pattern: match on
   each constructor and recurse on sub-expressions:
 
     def depth : Expr → Nat
@@ -19,11 +18,9 @@
       | .add a b => 1 + max (depth a) (depth b)
       | .mul a b => 1 + max (depth a) (depth b)
 
-  This is called **structural recursion**: every recursive call
-  is on a structurally smaller part of the input. Lean verifies
-  this automatically for the functions in this lesson. Other recursive
-  definitions can be accepted with a different termination argument;
-  we will stay with structural recursion here.
+  Here `max` is built in for `Nat`. Because every recursive call operates
+  on a smaller sub-expression, this is structural recursion and Lean verifies
+  termination automatically. (Drop `:=` to use `| .num ... =>` clauses.)
 
   TODO: Implement `eval` and `countNums`.
 -/

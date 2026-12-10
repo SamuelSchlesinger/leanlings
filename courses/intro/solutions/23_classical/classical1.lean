@@ -2,7 +2,10 @@ theorem em_example (P : Prop) : P ∨ ¬P :=
   Classical.em P
 
 theorem dne (P : Prop) (h : ¬¬P) : P := by
-  exact Classical.byContradiction (fun hn => h hn)
+  apply Classical.byContradiction
+  exact h
 
 theorem by_contradiction_example (P Q : Prop) (h : ¬P → Q) (hnq : ¬Q) : P := by
-  exact Classical.byContradiction (fun hnp => hnq (h hnp))
+  apply Classical.byContradiction
+  intro hnp
+  exact hnq (h hnp)

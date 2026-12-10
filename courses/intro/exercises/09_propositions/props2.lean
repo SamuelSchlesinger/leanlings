@@ -2,10 +2,10 @@
 
   Logical connectives in Lean:
 
-  • `A ∧ B` (And): proved by `⟨proof_a, proof_b⟩` or `And.intro ha hb`
-  • `A ∨ B` (Or):  proved by `Or.inl proof_a` (left) or `Or.inr proof_b` (right)
+  - `A ∧ B` (And): proved by `⟨proof_a, proof_b⟩` or `And.intro ha hb`
+  - `A ∨ B` (Or):  proved by `Or.inl proof_a` (left) or `Or.inr proof_b` (right)
 
-  You can type ∧ as \and and ∨ as \or.
+  Type `∧` as `\and`, `∨` as `\or`, and `⟨`/`⟩` as `\langle`/`\rangle` (or `\<`/`\>`).
 
   TODO: Provide proofs for each theorem.
 -/

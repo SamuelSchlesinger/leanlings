@@ -1,14 +1,14 @@
 /- # Tactics 2: apply and constructor
 
-  • `apply f` — if the goal is `B` and `f : A → B`,
+  - `apply f`: if the goal is `B` and `f : A → B`,
     changes the goal to `A` (working backwards).
 
-  • `constructor` — splits a goal `A ∧ B` into two subgoals.
+  - `constructor`: splits a goal `A ∧ B` into two subgoals.
     `And` has one constructor requiring a proof of each part.
     For a disjunction, the two constructors are alternatives: you must
     choose which side to prove, rather than prove both sides.
 
-  Use a `·` bullet (type \cdot) to focus each subgoal:
+  Use a `·` bullet (type `\cdot` or `\.`) to focus each subgoal:
 
     example (P : Prop) (hp : P) : P ∧ True := by
       constructor

@@ -11,11 +11,10 @@ theorem mul_pow
   | zero =>
     rewrite [pow_zero, pow_zero, pow_zero, mul_one]
     rfl
-  | succ t Ht =>
-    rewrite [pow_succ, pow_succ, pow_succ, Ht]
-    -- simp
+  | succ d hd =>
+    rewrite [pow_succ, pow_succ, pow_succ, hd]
     repeat rewrite [mul_assoc]
-    rewrite [mul_comm a (_ * b), mul_assoc, mul_comm b a]
+    rewrite [mul_comm a (b ^ d * b), mul_assoc, mul_comm b a]
     rfl
 
 end MyNat

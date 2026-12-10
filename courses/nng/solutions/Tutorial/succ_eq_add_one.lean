@@ -4,7 +4,7 @@ import Tutorial.add_zero2
 
 namespace MyNat
 
-/-- For all natural numbers $a$, we have $\operatorname{succ}(a) = a+1$. -/
+/-- For all natural numbers $n$, we have $\operatorname{succ}(n) = n+1$. -/
 theorem succ_eq_add_one n : succ n = n + 1 := by
   rewrite [one_eq_succ_zero]
   rewrite [add_succ]

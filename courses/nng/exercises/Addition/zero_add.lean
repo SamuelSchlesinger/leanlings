@@ -27,9 +27,6 @@ Use this outline, filling each hole separately:
 In the second branch, `hd : 0 + d = d` is available. First use `add_succ`
 to expose `0 + d`, then use `hd`. `MyNat.rec'` is the induction principle
 for our copy of the naturals, with its base case displayed as `0`.
-
-The branch names keep the two obligations separate. Finish the zero case
-before using the induction hypothesis in the successor case.
 -/
 /-- For all natural numbers $n$, we have $0 + n = n$. -/
 theorem zero_add (n : ℕ) : 0 + n = n := by

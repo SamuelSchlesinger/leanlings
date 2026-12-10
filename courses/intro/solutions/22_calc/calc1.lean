@@ -10,5 +10,5 @@ theorem calc_chain (f g : Nat → Nat)
     f 5 = 11 := by
   calc f 5
       _ = g 5 + 1     := by rw [h1]
-      _ = 5 * 2 + 1   := by rw [h2]
-      _ = 11           := by rfl
+      _ = 5 * 2 + 1 := by rw [h2]
+      _ = 11        := by rfl

@@ -20,7 +20,7 @@ normally a good idea.
 Let's now prove that `succ n = n + 1`. Figure out how to get `+ succ` into
 the picture, and then `rw [add_succ]`.
 -/
-/-- For all natural numbers $a$, we have $\operatorname{succ}(a) = a+1$. -/
+/-- For all natural numbers $n$, we have $\operatorname{succ}(n) = n+1$. -/
 theorem succ_eq_add_one n : succ n = n + 1 := by
   sorry
 

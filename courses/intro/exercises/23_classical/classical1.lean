@@ -1,13 +1,13 @@
 /- # Classical Logic 1: Excluded Middle
 
   Lean supports classical reasoning via:
-  • `Classical.em (P : Prop) : P ∨ ¬P` — excluded middle
-  • `Classical.byContradiction : (¬P → False) → P`
-  • `decide` computes a Bool when a proposition has a decidable instance
+  - `Classical.em (P : Prop) : P ∨ ¬P` (law of excluded middle)
+  - `Classical.byContradiction : (¬P → False) → P`
 
-  Not all propositions are decidable constructively,
-  but excluded middle supplies a proof of `P ∨ ¬P` for any proposition.
-  It does not supply an executable procedure that decides every `P`.
+  Unlike `decide` (which is constructive and computes a `Bool` only when a
+  proposition has a decidable instance), `Classical.em` gives a proof of
+  `P ∨ ¬P` for any proposition `P`, without giving an executable algorithm
+  to tell which side holds.
 
   TODO: Prove using classical reasoning.
 -/

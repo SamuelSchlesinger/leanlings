@@ -4,6 +4,8 @@
 deriving instance BEq for Except
 
 #guard validate 50 == .ok 50
+#guard validate 0 == .error "must be positive"
 #guard validate (-1) == .error "must be positive"
+#guard validate 100 == .error "must be less than 100"
 #guard validate 200 == .error "must be less than 100"
 

@@ -14,6 +14,7 @@ theorem add_right_eq_zero (a b : ℕ) : a + b = 0 → a = 0 := by
   | succ d =>
     intro h
     rewrite [add_succ] at h
-    exact False.elim (zero_ne_succ (a + d) h.symm)
+    have hf := zero_ne_succ (a + d) h.symm
+    cases hf
 
 end MyNat

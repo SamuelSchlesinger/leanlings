@@ -1,7 +1,6 @@
 /- # Quiz 2: Practical Lean
 
-  This quiz covers do notation, loops, and polymorphic
-  functions. No new concepts — just applying what you know!
+  This quiz combines `do` notation, loops, and polymorphic functions.
 
   TODO: Complete all definitions.
 -/
@@ -15,8 +14,9 @@ def safeDivide (a b : Nat) : Option Nat :=
 def safeDivTwice (a b c : Nat) : Option Nat := do
   sorry
 
--- 2. Use Id.run do with a mutable variable and for loop.
---    Compute 1² + 2² + ... + n²
+-- 2. Use `Id.run do` with a mutable variable and `for` loop.
+--    Compute 1^2 + 2^2 + ... + n^2 (0 when n = 0).
+--    Note: `List.range n` produces `[0, 1, ..., n - 1]`.
 def sumOfSquares (n : Nat) : Nat := Id.run do
   sorry
 

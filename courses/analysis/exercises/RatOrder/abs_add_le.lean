@@ -3,8 +3,7 @@ import RatOrder.abs_mul
 namespace Analysis
 open MyRat
 
-/- The triangle inequality `|x + y| ≤ |x| + |y|`, the cornerstone of everything
-that follows: it is what makes distances work.
+/- The triangle inequality `|x + y| ≤ |x| + |y|`.
 
 After clearing denominators this is the integer triangle inequality for
 `natAbs`, applied to the two cross-products, then scaled by the positive

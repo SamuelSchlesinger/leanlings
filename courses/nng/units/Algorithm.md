@@ -1,9 +1,9 @@
 # Automating a proof you understand
 
-Associativity and commutativity rearrange sums. Supplying them to
-`simp only` packages repeated rearrangements into a normalization procedure.
-The `add_algo3` exercise supplies the custom `simp_add` tactic as a small
-wrapper around that procedure. It becomes available at its declaration.
+Associativity and commutativity rearrange sums. Supplying `add_assoc`,
+`add_left_comm`, and `add_comm` to `simp only` turns repeated rearrangements
+into a normalization procedure. In `add_algo3`, the supplied `simp_add` macro
+wraps that exact call as a reusable tactic.
 
 ```lean
 import Algorithm.add_left_comm

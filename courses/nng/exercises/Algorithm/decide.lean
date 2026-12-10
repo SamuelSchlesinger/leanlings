@@ -13,13 +13,10 @@ its answer. The foundation supplies this as `DecidableEq MyNat`.
 For example, `example : (3 : ℕ) ≠ 4 := by decide` is checked by computation.
 
 Our `+` is opaque and specified by axioms, so `decide` cannot compute a sum
-on its own. First rewrite a numeral sum using `ofNat_succ`, `add_succ`, and
-`add_zero`. These rules replace it with a chain of successors. For this
-positive equality, simplification can finish the proof itself. In the next
-exercise, `decide` will finish a remaining inequality between constructors.
-
-Try `simp only [...]` with those three rules. Explain which rule unfolds a
-numeral, which moves a successor out of a sum, and which stops the recursion.
+on its own. Instead, rewrite a numeral sum to a chain of successors using
+`ofNat_succ`, `add_succ`, and `add_zero`. For this equality, `simp only [...]`
+with those three rules finishes the proof directly; in the next level, `decide`
+will finish the inequality between constructors.
 -/
 /- $20+20=40$. -/
 theorem exercise_algorithm_decide : (20 : ℕ) + 20 = 40 := by

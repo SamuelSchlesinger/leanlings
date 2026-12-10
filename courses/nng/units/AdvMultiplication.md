@@ -6,15 +6,15 @@ about `b` and `c`. Cancellation therefore requires a nonzero factor.
 ```lean
 import LessOrEqual.le_two
 open MyNat
-example (a b : ℕ) (h : a * b ≠ 0) (hb : b = 0) : False := by
-  apply h
-  rewrite [hb, mul_zero]
-  rfl
+example (a b : ℕ) (ha : a = 0) (hne : a ≠ 0) : b = 37 := by
+  exact absurd ha hne
 ```
 
-This pattern turns a negated equality into a useful contradiction. A
-nonzero natural is a successor, so case analysis can also turn a nonzero
-assumption into constructor information.
+`absurd ha hne` closes any goal from contradictory proofs `ha : P` and
+`hne : ¬ P` (since `hne ha : False`). Similarly, when your goal is `False`
+and you have `h : a ≠ 0`, `apply h` reduces the goal to `a = 0`. A nonzero
+natural is also a successor, so case analysis can turn `a ≠ 0` into constructor
+information.
 
 The hardest cancellation exercise needs a stronger induction hypothesis:
 prove the statement for every possible value of the other factor.

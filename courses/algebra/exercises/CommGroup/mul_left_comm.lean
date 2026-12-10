@@ -2,11 +2,11 @@ import CommGroup.mul_inv
 
 namespace Algebra
 
-/- # Swap two factors inside a product
+/- # Swapping the first two factors
 
-Commutativity now permits changing the order as well as the grouping. To swap
-`a` and `b`, first expose their product with associativity, commute that pair,
-then restore the requested grouping. Keep `c` in place throughout.
+A workhorse lemma for commutative products: swap `a` and `b` while keeping the
+right-associated shape `x * (y * c)`. Pass explicit arguments to
+`CommGroup.mul_comm` so `rw` picks the inner product you want.
 -/
 theorem mul_left_comm {G : Type _} [CommGroup G] (a b c : G) : a * (b * c) = b * (a * c) := by
   sorry

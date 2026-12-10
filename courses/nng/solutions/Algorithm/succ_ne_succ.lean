@@ -4,10 +4,9 @@ import Algorithm.succ_ne_zero
 
 namespace MyNat
 
-/-- If $a \neq b$ then $\operatorname{succ}(a) \neq\operatorname{succ}(b)$. -/
+/-- If $m \neq n$ then $\operatorname{succ}(m) \neq \operatorname{succ}(n)$. -/
 theorem succ_ne_succ (m n : ℕ) (h : m ≠ n) : succ m ≠ succ n := by
   intro hs
-  have hs := succ_inj hs
-  exact h hs
+  exact h (succ_inj hs)
 
 end MyNat

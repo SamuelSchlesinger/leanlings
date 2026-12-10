@@ -18,7 +18,7 @@
   TODO: Prove using `cases`.
 -/
 
--- And is commutative
+-- And is commutative (revisit `and_swap` from Unit 10 using `cases`)
 theorem and_comm' (P Q : Prop) (h : P ∧ Q) : Q ∧ P := by
   sorry
 

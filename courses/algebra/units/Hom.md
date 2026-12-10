@@ -1,12 +1,14 @@
-# A map that preserves multiplication
+# Hom: maps that preserve multiplication
 
-A **group homomorphism** bundles a function `f.toFun : G → H` with a law
-`f.map_mul`. The law says that applying the function to a product gives the
-product of the two images.
+A **group homomorphism** `f : GroupHom G H` bundles a function `f.toFun : G → H`
+with a single law:
 
-Write `f.toFun a` to apply the function. This course's small `GroupHom`
-structure has no automatic conversion to a function, so `f a` alone is
-not accepted as Lean code.
+- `f.map_mul : ∀ a b : G, f.toFun (a * b) = f.toFun a * f.toFun b`
+
+Because `GroupHom` does not declare a `CoeFun` coercion in this small library,
+write `f.toFun a` (not `f a`). Familiar examples include `exp : (R, +) → (R>0, *)`,
+the determinant `det` from invertible matrices to nonzero scalars, and the
+sign of a permutation.
 
 ```lean
 import AlgebraLib.Prelude
@@ -16,11 +18,10 @@ example {G H : Type} [Group G] [Group H] (f : GroupHom G H) (a b : G) :
   rw [mul_one, f.map_mul]
 ```
 
-The product inside `f.toFun` belongs to `G`; the product outside belongs to
-`H`. Tracking these types helps you choose where a group law applies.
+Keep track of which group each expression lives in: inside `f.toFun (...)`,
+`*`, `1`, and `⁻¹` belong to `G`; outside, they belong to `H`.
 
-Here is a complete homomorphism: the identity function on any group. To
-construct one, supply both the function and a proof of its multiplication law.
+Here is a complete homomorphism on any group, the identity map:
 
 ```lean
 import AlgebraLib.Prelude
@@ -32,11 +33,8 @@ def identityHom {G : Type} [Group G] : GroupHom G G where
 example {G : Type} [Group G] (a : G) : identityHom.toFun a = a := rfl
 ```
 
-The proof is `rfl` because applying the identity function changes neither
-side of the law. A constant map to the target identity is another example;
-decide which identity law would prove its `map_mul` field.
-
-The structure only assumes preservation of multiplication. This unit derives
-preservation of the identity and inverses. For identity preservation, apply
-the map law to `1 * 1`, then use cancellation in the target group. For
-inverses, map an inverse equation and use uniqueness of an inverse.
+The notable twist of `GroupHom` is what it does *not* assume: there is no field
+for `f.toFun 1 = 1` or `f.toFun a⁻¹ = (f.toFun a)⁻¹`. Both are forced by
+`f.map_mul` alone once `H` has inverses and cancellation. (A monoid map does *not* automatically preserve the identity: on `Nat` under
+multiplication, the constant map `x => 0` preserves products (`0 * 0 = 0`), yet
+sends `1` to `0`, not `1`.)

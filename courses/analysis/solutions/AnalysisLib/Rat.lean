@@ -9,14 +9,14 @@ This file provides only the pieces that do *not* depend on facts you will prove:
 
 * the `PreRat` representatives and the relation `r` on them;
 * the operations on representatives (`add`, `mul`, `neg`, `absAux`, `invAux`,
-  `ltAux`, `leAux`) — note these are *definitions*, nothing is proved about them;
+  `ltAux`, `leAux`); note these are *definitions*, nothing is proved about them;
 * the two fiddliest well-definedness lemmas, `abs_resp` and `inv_resp` (the sign
   and `natAbs` bookkeeping), which would distract from the main ideas.
 
 You will prove the rest:
 
 * that `r` is an equivalence relation (the `Setoid` world), and
-* that `+`, `×`, `-`, `<`, `≤` respect `r` so they descend to the quotient
+* that `+`, `*`, `-`, `<`, `≤` respect `r` so they descend to the quotient
   (the `WellDef` world).
 
 The infrastructure modules `Rat.Quotient` and `Rat.Ops` then assemble the
@@ -36,7 +36,7 @@ class Abs (α : Type _) where
   abs : α → α
 
 /-- `|x|` is `Abs.abs x`. The `noWs` guards (no whitespace next to the bars) keep
-this from clashing with the `|` that separates `match`/`fun` arms — so write
+this from clashing with the `|` that separates `match`/`fun` arms, so write
 `|x|`, not `| x |`. -/
 macro:max atomic("|" noWs) x:term noWs "|" : term => `(Abs.abs $x)
 
@@ -55,7 +55,7 @@ def r (a b : PreRat) : Prop := a.num * b.den = b.num * a.den
 
 theorem r_iff {a b : PreRat} : r a b ↔ a.num * b.den = b.num * a.den := Iff.rfl
 
-/-! Operations on representatives. (Definitions only — you prove their laws.) -/
+/-! Operations on representatives (definitions only; you prove their laws). -/
 
 def add (x y : PreRat) : PreRat :=
   ⟨x.num * y.den + y.num * x.den, x.den * y.den, Int.mul_pos x.den_pos y.den_pos⟩

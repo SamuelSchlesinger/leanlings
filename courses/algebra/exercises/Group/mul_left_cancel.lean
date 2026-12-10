@@ -2,12 +2,13 @@ import Group.inv_one
 
 namespace Algebra
 
-/- # Undo a shared action
+/- # Left cancellation
 
-If applying `a` to `b` and to `c` gives the same result, undo that action on
-both sides by multiplying on the left by `a⁻¹`. A `calc` chain can start at
-`b`, pass through `a⁻¹ * (a * b)`, use `h`, and end at `c`. Keep the
-intermediate expressions visible so each equality has a named justification.
+In a monoid, `a * b = a * c` does *not* imply `b = c` (for example `0 * 1 = 0 * 2`
+in `Nat`, or `false && x = false && y` in `Bool`). In a group every action is
+reversible, so a shared left factor cancels.
+
+A `calc` chain lets you turn `b` into `c` using `h` along the way.
 -/
 theorem mul_left_cancel {G : Type _} [Group G] (a b c : G) (h : a * b = a * c) : b = c := by
   sorry

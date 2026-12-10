@@ -1,7 +1,8 @@
 /- # IO 1: Input and Output
 
-  `IO` is a monad for side effects. The `main` function
-  has type `IO Unit`:
+  `IO` sequences side effects such as printing. `Unit` is the type with a
+  single trivial value `()`, used when an action produces no useful data.
+  A program's entry point `main` has type `IO Unit`:
 
     def main : IO Unit := do
       IO.println "Hello, World!"

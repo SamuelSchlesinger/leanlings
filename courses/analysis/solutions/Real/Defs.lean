@@ -7,11 +7,11 @@ showed is an equivalence). `MyReal` is the quotient.
 This module installs the additive structure (`+`, `-`, `0`, `1`), the embedding
 `ofRat : MyRat → MyReal`, and a learner-facing API mirroring the `MyRat` one:
 
-  • `MyReal.mk f hf`           a real from a Cauchy sequence;
-  • `MyReal.ind`               every real is `mk f hf`;
-  • `MyReal.add_mk`, `neg_mk`  computation lemmas;
-  • `MyReal.eq_of_equiv`       equal-in-the-quotient from `CauchyEquiv`;
-  • `MyReal.equiv_of_eq`       `CauchyEquiv` from pointwise equality.
+  - `MyReal.mk f hf`           a real from a Cauchy sequence;
+  - `MyReal.ind`               every real is `mk f hf`;
+  - `MyReal.add_mk`, `neg_mk`  computation lemmas;
+  - `MyReal.eq_of_equiv`       equal-in-the-quotient from `CauchyEquiv`;
+  - `MyReal.equiv_of_eq`       `CauchyEquiv` from pointwise equality.
 
 Multiplication, order, and the inverse arrive in later infrastructure modules.
 -/

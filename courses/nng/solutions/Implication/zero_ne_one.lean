@@ -8,7 +8,6 @@ namespace MyNat
 theorem zero_ne_one : (0 : ℕ) ≠ 1 := by
   intro h
   rewrite [one_eq_succ_zero] at h
-  have h := zero_ne_succ 0 h
-  exact h
+  exact zero_ne_succ 0 h
 
 end MyNat

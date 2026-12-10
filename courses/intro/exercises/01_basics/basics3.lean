@@ -1,14 +1,17 @@
 /- # Basics 3: String Operations
 
   Strings in Lean can be concatenated with `++`:
-    "Hello, " ++ "world!" = "Hello, world!"
+    "Hi, " ++ "world!"          -- evaluates to "Hi, world!"
 
   You can also use string interpolation with `s!"..."`:
-    let name := "Lean"
-    s!"Hello, {name}!" = "Hello, Lean!"
+    def lang : String := "Lean"
+    def msg : String := s!"Welcome to {lang}!"   -- "Welcome to Lean!"
+
+  Note: Lean can infer a definition's type when it is obvious, so
+  `def name := "Lean"` has type `String` without an explicit `: String`.
 
   TODO: Make both `hello` and `greeting` equal "Hello, Lean!".
-  Use concatenation for `hello` and interpolation for `greeting`.
+  Use `++` for `hello` and `s!"..."` interpolation for `greeting`.
   Include the comma, space, and exclamation mark in both results.
 -/
 

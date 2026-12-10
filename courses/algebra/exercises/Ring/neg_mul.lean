@@ -2,11 +2,11 @@ import Ring.mul_zero
 
 namespace Algebra
 
-/- # Identify the additive inverse of a product
+/- # Negating the left factor of a product
 
-To show `-a * b = -(a * b)`, add `a * b` to both expressions. Distributivity
-and `Ring.neg_add_cancel` make the first sum zero; the inverse law makes the
-second zero. Additive cancellation then identifies the two candidates.
+Like `0 * a = 0`, the sign rule `-a * b = -(a * b)` is a theorem, not an axiom.
+What do you need to add to `-a * b` to check that it is the additive inverse of
+`a * b`?
 -/
 theorem neg_mul {R : Type _} [Ring R] (a b : R) : -a * b = -(a * b) := by
   sorry

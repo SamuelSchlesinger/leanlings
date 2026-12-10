@@ -1,7 +1,11 @@
-# Expanding without losing track
+# CommRing: commutative multiplication
 
-A **commutative ring** adds commutativity of multiplication to the ring laws.
-This lets you rearrange the factors of each term in a polynomial identity.
+A **commutative ring** adds one axiom to `Ring`:
+
+- `CommRing.mul_comm : a * b = b * a`
+
+All multiplicative monoid laws (`mul_assoc`, `one_mul`, `mul_one`), ring axioms
+(`Ring.*`), and `Ring` theorems (including `mul_add_mul`) remain in scope.
 
 ```lean
 import AlgebraLib.Prelude
@@ -10,10 +14,9 @@ example {R : Type} [CommRing R] (a b : R) : a * b + 0 = b * a := by
   rw [Ring.add_zero, CommRing.mul_comm]
 ```
 
-For the square expansion, work on paper first: distributing
-`(a + b) * (a + b)` creates four terms, one for each choice from the two
-parentheses. Preserve their order initially, then turn `b * a` into `a * b`.
-Finally compare the grouping with the requested right side.
-
-The exercise writes the cross terms as a sum instead of `2 * a * b`.
-That keeps the task focused on the operations and laws already introduced.
+This short unit highlights two consequences that fail in a non-commutative ring
+such as `2x2` matrices: rotating three factors (`a * b * c = b * c * a`), and
+expanding `(a + b) * (a + b)` with matching middle terms `a * b`. Rather than
+distributing from scratch in `sq_expand`, reuse `mul_add_mul` from `Ring` and
+swap the `b * a` term into `a * b`. The goal writes `a * a + a * b + (a * b + b * b)` instead of `2 * (a * b)` to
+avoid introducing numerals beyond `0` and `1`.

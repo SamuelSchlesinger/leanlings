@@ -6,12 +6,11 @@ namespace MyNat
 
 /-
 We know `zero_ne_succ n` is a proof of `0 = succ n → False` -- but what
-if we have a hypothesis `succ n = 0`? It's the wrong way around!
+if we have an equality or inequality the wrong way around?
 
-An equality proof `h : succ n = 0` has a reversed proof
-`h.symm : 0 = succ n`. Apply the appropriate zero-versus-successor
-contradiction to that reversed equality. You can also use `Ne.symm` to
-reverse a proved inequality such as `zero_ne_one`.
+To flip a goal of the form `a = b` or `a ≠ b`, use the `symm` tactic.
+To reverse a hypothesis `h : a = b` inline, write `h.symm : b = a`
+(and `Ne.symm` reverses a proof of `a ≠ b`, such as `zero_ne_one`).
 -/
 /-- $1\neq0$. -/
 theorem one_ne_zero : (1 : ℕ) ≠ 0 := by

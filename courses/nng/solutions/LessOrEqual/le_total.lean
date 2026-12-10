@@ -7,7 +7,9 @@ namespace MyNat
 /-- If $x$ and $y$ are numbers, then either $x \leq y$ or $y \leq x$. -/
 theorem le_total (x y : ℕ) : x ≤ y ∨ y ≤ x := by
   induction y using MyNat.rec' with
-  | zero => exact Or.inr (zero_le x)
+  | zero =>
+    right
+    exact zero_le x
   | succ d hd =>
     rcases hd with hxd | hdx
     · left
@@ -21,7 +23,8 @@ theorem le_total (x y : ℕ) : x ≤ y ∨ y ≤ x := by
       | zero =>
         rewrite [add_zero] at he
         rewrite [he]
-        exact Or.inl (le_succ_self d)
+        left
+        exact le_succ_self d
       | succ a =>
         right
         refine ⟨a, ?_⟩

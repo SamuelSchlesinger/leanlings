@@ -4,7 +4,7 @@ import Multiplication.mul_add
 
 namespace MyNat
 
-/-- Addition is distributive over multiplication.
+/-- Multiplication distributes over addition on the right.
 In other words, for all natural numbers $a$, $b$ and $c$, we have
 $(a + b) \times c = ac + bc$. -/
 theorem add_mul

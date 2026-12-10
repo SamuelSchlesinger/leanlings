@@ -1,6 +1,6 @@
 /- # Inductive Types 3: Recursive Types
 
-  Inductive types can be recursive — a constructor can
+  Inductive types can be recursive: a constructor can
   refer to the type being defined:
 
     inductive Expr where
@@ -16,6 +16,9 @@
     def isAdd : Expr → Bool
       | .add _ _ => true
       | _        => false
+
+  Note: to write `| pattern => ...` clauses directly under `def isNum`,
+  remove the `:=` before `sorry` (or keep `:=` and write `fun | ...`).
 
   TODO: Implement `isNum` and construct a sample expression.
 -/

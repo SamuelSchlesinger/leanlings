@@ -7,7 +7,8 @@
       | []     => 0
       | _ :: t => 1 + length t
 
-  TODO: Implement `sum` that adds all elements of a list.
+  TODO: Implement `sum` that adds all elements of a list (drop `:=` when
+        writing `| ... => ...` clauses directly under `def`).
         sum []        = 0
         sum [1, 2, 3] = 6
 -/
