@@ -26,7 +26,8 @@ a value. In a terminal, `lake env lean path/to/exercise.lean` also displays
 their output. Remove temporary `#eval` commands from IO exercises before
 checking their exact printed output.
 
-Use `hint` for a next step and `solution` for a reference answer. After reading
+Use `hint` for a next step (`hint --more` for extra detail when available)
+and `solution` for a reference answer. After reading
 a solution, try closing it and reconstructing the proof yourself. The checker
 accepts alternative complete proofs; practicing the requested technique is part
 of the lesson. `reset` discards your edits to the selected exercise.
@@ -35,14 +36,14 @@ of the lesson. `reset` discards your edits to the selected exercise.
 
 | Units | What you learn | Check before moving on |
 | --- | --- | --- |
-| 00-02: Intro, basics, definitions | Values, types, errors, functions, local names | Explain the different roles of `:`, `:=`, and `=`. |
-| 03-04: Functions and control flow | Lambdas, list transformations, conditionals, `Option` | Trace a small input through your function, including an empty or missing case. |
+| 00-02: Intro, basics, definitions | Values, types, errors, `#eval`, local names | Explain the different roles of `:`, `:=`, and `=`. |
+| 03-04: Functions and control flow | Functions, lambdas, list transformations, conditionals, `Option` | Trace a small input through your function, including an empty or missing case. |
 | 05-07: Structures, inductive types, recursion | Records, alternatives, recursive data | Point to the smaller input of each recursive call. |
 | 08-10: Proving code, propositions, tactics | Equality, evidence, implications, rewriting | Say what is assumed and what remains to prove after each tactic. |
 | 11-12: Induction and type classes | Recursive proofs and overloaded operations | Distinguish an induction hypothesis from an instance Lean finds for you. |
 | 13: Library catalog quiz | Combine data, functions, and proofs | Work through one numbered part at a time; this is a larger project. |
 | 14-18: Do notation, IO, implicit arguments, arrays, namespaces | Sequencing and organizing programs | Explain what `:=` binds and what `<-` binds in a `do` block. |
-| 19: Practical quiz | Reuse the programming patterns | Test zero, empty, success, and failure cases where applicable. |
+| 19: Practical quiz | Combine `Option`/`Except`, loops, arrays, pairs, and namespaces | Test zero, empty, success, and failure cases where applicable. |
 | 20-23: Exists, cases/have, calc, classical logic | Witnesses and structured arguments | Distinguish choosing a witness from extracting one, and `cases` from induction. |
 | 24-25: Nat and list proofs | Library reuse and proofs of custom functions | Explain why `simp` needs your function's definition and induction hypothesis. |
 | 26: Tree capstone | Recursive programs and their specifications | Relate the two induction hypotheses to the two recursive subtrees. |

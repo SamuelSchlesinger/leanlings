@@ -1,17 +1,23 @@
-/- # Basics 2: Basic Types
+/- # Basics 2: Strings
 
-  Three built-in types you have already met:
-  - `Nat`: natural numbers (0, 1, 2, ...)
-  - `String`: text ("hello", "world")
-  - `Bool`: true or false
+  Strings in Lean can be concatenated with `++`:
+    "Hi, " ++ "world!"          -- evaluates to "Hi, world!"
 
-  TODO: Replace each `sorry` with a value of the correct type.
-  Choose any natural number and either Boolean value. Your string
-  must contain at least one character; the empty string "" will not pass.
+  You can also use string interpolation with `s!"..."`:
+    def lang : String := "Lean"
+    def msg : String := s!"Welcome to {lang}!"   -- "Welcome to Lean!"
+
+  Note: Lean can infer a definition's type when it is obvious, so
+  `def name := "Lean"` has type `String` without an explicit `: String`.
+
+  TODO: Make both `hello` and `greeting` equal "Hello, Lean!".
+  Use `++` for `hello` and `s!"..."` interpolation for `greeting`.
+  Include the comma, space, and exclamation mark in both results.
 -/
 
-def myNat : Nat := sorry
+-- Use `++` to concatenate two strings
+def hello : String := sorry
 
-def myString : String := sorry
-
-def myBool : Bool := sorry
+-- Use `s!"..."` with `{name}` to interpolate a variable
+def name := "Lean"
+def greeting : String := sorry

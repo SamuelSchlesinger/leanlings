@@ -1,26 +1,33 @@
-/- # Nat Proofs 2: Order Properties
+/- # Natural Number Proofs 2: Induction with calc
 
-  `Nat` has a natural ordering `≤`. `omega` closes all four goals below;
-  for extra practice, you can also apply the library lemmas directly:
-  - `Nat.le_trans`: `a ≤ b → b ≤ c → a ≤ c`
-  - `Nat.add_le_add_right`: `a ≤ b → a + c ≤ b + c`
-  - `Nat.le_antisymm`: `a ≤ b → b ≤ a → a = b`
+  `omega` handles linear arithmetic, not products of two variables like
+  `n * (n + 1)`. For `sumTo_formula`, combine `induction` with explicit
+  rewrites or a `calc` chain (Unit 22):
 
-  TODO: Prove these ordering properties.
+  1. `induction n with` to split into `zero` and `succ k ih`
+  2. `simp [sumTo]` to expose `sumTo (k + 1) = sumTo k + (k + 1)`
+  3. Distribute `2 * (...)`, apply `ih`, and factor out `(k + 1)`
+
+  Useful lemmas:
+  - `Nat.mul_add`: `a * (b + c) = a * b + a * c`
+  - `Nat.add_mul`: `(a + b) * c = a * c + b * c`
+  - `Nat.mul_comm`: `a * b = b * a`
+
+  `sumTo_mono` does not need induction; unfolding `sumTo` is enough.
+
+  TODO: Prove `sumTo_formula` (by induction) and `sumTo_mono`.
 -/
 
--- Transitivity of `≤`
-theorem my_le_trans (a b c : Nat) (h1 : a ≤ b) (h2 : b ≤ c) : a ≤ c := by
+-- Sum of first n natural numbers
+def sumTo : Nat → Nat
+  | 0 => 0
+  | n + 1 => sumTo n + (n + 1)
+
+-- Gauss's formula: sumTo n = n * (n + 1) / 2
+-- Since we're using Nat (no fractions), prove the doubled version:
+theorem sumTo_formula (n : Nat) : 2 * sumTo n = n * (n + 1) := by
   sorry
 
--- Adding preserves `≤`
-theorem add_le_add (a b c : Nat) (h : a ≤ b) : a + c ≤ b + c := by
-  sorry
-
--- A number is less than or equal to its double
-theorem le_double (n : Nat) : n ≤ 2 * n := by
-  sorry
-
--- If `a ≤ b` and `b ≤ a`, then `a = b` (antisymmetry)
-theorem le_antisymm' (a b : Nat) (h1 : a ≤ b) (h2 : b ≤ a) : a = b := by
+-- Sum is monotone
+theorem sumTo_mono (n : Nat) : sumTo n ≤ sumTo (n + 1) := by
   sorry

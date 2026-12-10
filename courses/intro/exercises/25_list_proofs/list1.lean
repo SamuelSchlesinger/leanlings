@@ -1,20 +1,19 @@
-/- # List Proofs 1: Append Properties
+/- # List Proofs 1: Library Lemmas
 
-  A quick warm-up on standard `List` lemmas before proving properties of
-  custom functions in `list3`:
-  - `List.append_nil`: `l ++ [] = l`
-  - `List.append_assoc`: `(a ++ b) ++ c = a ++ (b ++ c)`
-  - `List.length_append`: `(a ++ b).length = a.length + b.length`
+  A warm-up on standard `List` lemmas before proving properties of a custom
+  function in `list2`:
+  - `List.append_assoc`:   `(a ++ b) ++ c = a ++ (b ++ c)`
+  - `List.length_append`:  `(a ++ b).length = a.length + b.length`
+  - `List.length_map`:     `(l.map f).length = l.length`
+  - `List.map_id`:         `l.map id = l`
+  - `List.length_reverse`: `l.reverse.length = l.length`
 
   `simp` knows all of these, so it closes each goal directly. For extra
-  practice, try proving them by `induction` on the first list instead.
+  practice, try proving the append and `map` laws by `induction` on the first
+  list argument instead.
 
-  TODO: Prove these properties of `List` append.
+  TODO: Prove these properties (by `simp`, explicit lemmas, or `induction`).
 -/
-
--- Appending nil on the right is identity
-theorem append_nil' (l : List α) : l ++ [] = l := by
-  sorry
 
 -- Append is associative
 theorem append_assoc' (a b c : List α) : (a ++ b) ++ c = a ++ (b ++ c) := by
@@ -22,4 +21,17 @@ theorem append_assoc' (a b c : List α) : (a ++ b) ++ c = a ++ (b ++ c) := by
 
 -- Length of append
 theorem length_append' (a b : List α) : (a ++ b).length = a.length + b.length := by
+  sorry
+
+-- Mapping preserves length
+theorem map_length (f : α → β) (l : List α) :
+    (l.map f).length = l.length := by
+  sorry
+
+-- Mapping id does nothing
+theorem map_id' (l : List α) : l.map id = l := by
+  sorry
+
+-- Reverse preserves length
+theorem reverse_length (l : List α) : l.reverse.length = l.length := by
   sorry

@@ -1,4 +1,5 @@
 -- Hidden correctness checks for this exercise (not shown to the learner).
-#guard hello == "Hello, Lean!"
-#guard greeting == "Hello, Lean!"
+#guard and_result == true
+#guard or_result == true
+#guard not_result == true
 

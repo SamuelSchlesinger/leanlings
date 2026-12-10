@@ -1,4 +1,4 @@
-def powerOfTwo : Nat := 1024
+def thirteenTimesSeventeen : Nat := 221
 
 def helloLength : Nat := 5
 

@@ -1,19 +1,19 @@
-theorem map_length (f : α → β) (l : List α) :
-    (l.map f).length = l.length := by
-  simp
+def myAppend : List α → List α → List α
+  | [], ys => ys
+  | x :: xs, ys => x :: myAppend xs ys
 
-theorem map_id' (l : List α) : l.map id = l := by
-  simp
+theorem myAppend_nil (l : List α) : myAppend l [] = l := by
+  induction l with
+  | nil => simp [myAppend]
+  | cons h t ih => simp [myAppend, ih]
 
-theorem reverse_length (l : List α) : l.reverse.length = l.length := by
-  simp
+theorem myAppend_assoc (a b c : List α) :
+    myAppend (myAppend a b) c = myAppend a (myAppend b c) := by
+  induction a with
+  | nil => simp [myAppend]
+  | cons h t ih => simp [myAppend, ih]
 
--- Induction alternatives:
--- theorem map_length_ind (f : α → β) (l : List α) : (l.map f).length = l.length := by
---   induction l with
---   | nil => rfl
---   | cons _ t ih => rw [List.map_cons, List.length_cons, List.length_cons, ih]
--- theorem map_id'_ind (l : List α) : l.map id = l := by
---   induction l with
---   | nil => rfl
---   | cons _ t ih => rw [List.map_cons, id_eq, ih]
+theorem myAppend_eq_append (a b : List α) : myAppend a b = a ++ b := by
+  induction a with
+  | nil => simp [myAppend]
+  | cons h t ih => simp [myAppend, ih]

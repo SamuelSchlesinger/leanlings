@@ -1,5 +1,4 @@
-def myNat : Nat := 42
+def hello : String := "Hello, " ++ "Lean!"
 
-def myString : String := "hello"
-
-def myBool : Bool := true
+def name := "Lean"
+def greeting : String := s!"Hello, {name}!"
