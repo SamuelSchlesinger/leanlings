@@ -10,6 +10,10 @@
     instance : Describable Nat where
       describe n := s!"the number {n}"
 
+  Note: a custom `class` puts its method in its own namespace, so outside the
+  instance you call `Describable.describe x` (or `open Describable in describe x`).
+  Drop `:=` inside `instance` to write pattern-match clauses (`| a, b => ...`).
+
   TODO: 1. Implement the `BEq` instance for `Suit`. Two values should be equal
            exactly when they use the same constructor.
         2. Implement the `Describable` instance for `Suit`, returning "Hearts",
@@ -26,10 +30,8 @@ inductive Suit where
 class Describable (α : Type) where
   describe : α → String
 
--- TODO: Implement BEq for Suit
 instance : BEq Suit where
   beq := sorry
 
--- TODO: Implement Describable for Suit
 instance : Describable Suit where
   describe := sorry

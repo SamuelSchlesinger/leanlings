@@ -2,19 +2,19 @@
 
   `Bool` has two values: `true` and `false`.
   Operators:
-  • `&&` — logical AND (both must be true)
-  • `||` — logical OR (at least one must be true)
-  • `!`  — logical NOT (flips true/false)
+  - `&&`: logical AND (both must be true)
+  - `||`: logical OR (at least one must be true)
+  - `!`:  logical NOT (flips true and false)
 
-  TODO: Replace each `sorry` with a Bool expression that
-        evaluates to `true`.
+  TODO: Replace each `sorry` with a `Bool` expression that evaluates to `true`,
+        practicing the operator named above each definition.
 -/
 
--- true AND true is true
+-- Use `&&`
 def and_result : Bool := sorry
 
--- true OR false is true
+-- Use `||` (try combining a `true` and a `false`)
 def or_result : Bool := sorry
 
--- NOT false is true
+-- Use `!`
 def not_result : Bool := sorry

@@ -5,8 +5,8 @@
   existentials, and tactic automation. Work through the four parts
   in order and check each definition before proving facts about it.
 
-  The last theorem uses `A ↔ B`, read "A if and only if B".
-  To prove it, use `constructor`: one goal is `A → B`, the other
+  The last theorem uses `A ↔ B` (type `<->` or `\iff`), read "A if and only
+  if B". To prove it, use `constructor`: one goal is `A → B`, the other
   is `B → A`. Introduce the assumption in each direction, just as
   you did when proving implications earlier.
 
@@ -18,6 +18,11 @@
 
   `ihl` proves the property for `l`; `ihr` proves it for `r`.
   Compare their types with the two recursive calls in your function.
+
+  When defining a function with pattern clauses directly under `def`
+  (like `Tree.size`), remove `:=` before `sorry`. Inside a `theorem Tree.foo`
+  proof, names in the `Tree` namespace (`size`, `mirror`, etc.) are in scope
+  without the `Tree.` prefix.
 
   TODO: Complete all definitions and proofs.
 -/
@@ -42,8 +47,9 @@ def Tree.toList : Tree α → List α := sorry
 -- 3. Mirror a tree: swap left and right subtrees recursively.
 def Tree.mirror : Tree α → Tree α := sorry
 
--- 4. Compute the depth (longest path from root to leaf).
---    A leaf has depth 0.
+-- 4. Compute the depth (maximum number of `node`s from root to leaf).
+--    A leaf has depth 0, so `(.node .leaf 1 .leaf).depth = 1` and
+--    `sampleTree.depth = 2`.
 def Tree.depth : Tree α → Nat := sorry
 
 -- =============================================
@@ -67,7 +73,7 @@ theorem sample_size : sampleTree.size = 3 := by
   sorry
 
 -- 9. A node always has size ≥ 1.
---    Try `simp [size]` then `omega`.
+--    Unfold `size` and use linear arithmetic.
 theorem Tree.size_node_pos (l : Tree α) (v : α) (r : Tree α) :
     (Tree.node l v r).size ≥ 1 := by
   sorry
@@ -77,7 +83,7 @@ theorem Tree.size_node_pos (l : Tree α) (v : α) (r : Tree α) :
 -- =============================================
 
 -- 10. Mirroring preserves size.
---     Use `induction t` then `simp [mirror, size, ...]` and `omega`.
+--     Use tree induction on `t`, then simplify using both induction hypotheses.
 theorem Tree.size_mirror (t : Tree α) : t.mirror.size = t.size := by
   sorry
 
@@ -114,8 +120,9 @@ theorem Tree.node_has_element (l : Tree α) (v : α) (r : Tree α) :
   sorry
 
 -- 16. A tree has size 0 if and only if it is a leaf.
---     Use `constructor` to split the ↔ into two directions.
---     For the forward direction, use `cases t` to case-split.
+--     Use `constructor` to split `↔` into two directions.
+--     In the forward direction, `cases t` exposes a node contradiction with
+--     `simp [size] at h` (rewriting inside a hypothesis instead of the goal).
 theorem Tree.size_zero_iff_leaf (t : Tree α) : t.size = 0 ↔ t = .leaf := by
   sorry
 

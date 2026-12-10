@@ -8,13 +8,15 @@
     a[0]?                          -- some 1; returns none out of bounds
     a.push 4                       -- #[1, 2, 3, 4]
     a.map (· * 2)                  -- #[2, 4, 6]
+    a.filter (· > 1)               -- #[2, 3]
+    a.foldl (· + ·) 0              -- 6
 
   Arrays give constant-time indexed access; reaching the nth list
   element takes a traversal. Lists remain convenient for structural
   recursion. Choose according to the operations your program needs.
   `push` returns an updated array value; it does not change the meaning
-  of an earlier binding. Bounds-checked `a[i]!` needs an in-range index;
-  use `a[i]?` when absence is a normal outcome.
+  of an earlier binding. Unchecked indexing `a[i]!` panics at runtime if
+  out of bounds; use `a[i]?` when absence is a normal outcome.
 
   TODO: Implement these array operations.
 -/

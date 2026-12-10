@@ -1,14 +1,15 @@
 /- # List Proofs 1: Append Properties
 
-  Lists support many useful lemmas:
-  - `List.nil_append` : [] ++ l = l
-  - `List.append_nil` : l ++ [] = l
-  - `List.append_assoc` : (a ++ b) ++ c = a ++ (b ++ c)
-  - `List.length_append` : (a ++ b).length = a.length + b.length
+  A quick warm-up on standard `List` lemmas before proving properties of
+  custom functions in `list3`:
+  - `List.append_nil`: `l ++ [] = l`
+  - `List.append_assoc`: `(a ++ b) ++ c = a ++ (b ++ c)`
+  - `List.length_append`: `(a ++ b).length = a.length + b.length`
 
-  `simp` knows most of these, so it can often close the goal.
+  `simp` knows all of these, so it closes each goal directly. For extra
+  practice, try proving them by `induction` on the first list instead.
 
-  TODO: Prove these about the standard List operations.
+  TODO: Prove these properties of `List` append.
 -/
 
 -- Appending nil on the right is identity

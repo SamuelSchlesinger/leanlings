@@ -1,12 +1,13 @@
 /- # Propositions 3: Negation and Implication
 
-  • `A → B` (implication): a function from proof of A to proof of B.
+  - `A → B` (implication): a function from a proof of `A` to a proof of `B`.
     Proved by `fun (h : A) => ...proof of B...`
 
-  • `¬A` (negation): defined as `A → False`.
-    To prove ¬A, assume A and derive a contradiction.
+  - `¬A` (negation, type `\not`): defined as `A → False`.
+    To prove `¬A`, assume `A` and derive a contradiction.
 
-  • `absurd : α → ¬α → β` derives anything from a contradiction.
+  - `absurd : P → ¬P → Q` (for propositions `P Q : Prop`) derives
+    anything from a contradiction.
 
   These proofs are written as function expressions (term-mode).
   In the next module, you'll extend the tactic mode from unit 8

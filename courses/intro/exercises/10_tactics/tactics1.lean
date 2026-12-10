@@ -17,7 +17,8 @@
   - After `exact h`, no goals remain: `h` proves exactly what was needed.
 
   The context lists what you may use; the goal is what remains to prove.
-  `intro` gives a name to an input of an implication.
+  `intro` gives a name to an input of an implication (you can introduce
+  several at once, e.g. `intro a b c`, and prefix unused names with `_`).
   `exact term` finishes a goal when the term has the required type.
 
   TODO: Complete the proofs using `intro` and `exact`.

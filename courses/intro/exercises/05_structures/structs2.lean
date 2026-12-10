@@ -19,15 +19,15 @@ structure Person where
   firstName : String
   lastName : String
   age : Nat
-  deriving BEq  -- auto-generates `==`; you'll learn how in unit 12
+  deriving BEq  -- auto-generates `==`
 
 -- Return the first and last name separated by a single space,
 -- e.g. "Jane" and "Doe" become "Jane Doe". (Join strings with `++`.)
 def fullName (p : Person) : String := sorry
 
--- A person is an adult if their age is at least 18.
--- `p.age >= 18` is a decidable proposition. Lean can convert it to Bool
--- here; `decide (p.age >= 18)` makes that conversion explicit.
+-- Return true if the person is at least 18 years old.
+-- A comparison like `x >= 10` is a decidable proposition; Lean can convert
+-- it to `Bool` here, or `decide (...)` makes that conversion explicit.
 def isAdult (p : Person) : Bool := sorry
 
 -- Return a new Person with age incremented by 1.

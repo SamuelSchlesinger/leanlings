@@ -1,8 +1,8 @@
 /- # Do Notation 1: Chaining with Option
 
-  You might associate `do` with IO, but it works with any
-  monad — including `Option`! We cover `do` before IO to
-  show that the notation is about *sequencing*, not side effects.
+  You might associate `do` with IO, but it works with any wrapper type
+  supporting chaining (a "monad"), including `Option`. We cover `do` before IO
+  to show that the notation is about *sequencing*, not side effects.
 
   `do` notation lets you chain operations that might fail.
   With `Option`:

@@ -1,16 +1,18 @@
 /- # Proving Code 3: Proving General Properties
 
   You've proved facts about specific values and about
-  variables. Now let's prove properties that combine
-  function definitions with arithmetic reasoning.
+  variables. Now prove properties that combine function definitions
+  with linear arithmetic.
 
-  Strategy:
-  1. `simp [f]` to unfold your function's definition
-  2. `omega` to handle the resulting arithmetic
+  Pattern: unfold the definition (`unfold` or `simp [...]`), then let
+  linear arithmetic finish the goal.
 
-  After this module, you'll prove things about abstract
-  propositions — but the tactics are the same ones
-  you've just learned!
+  Notice `double_le` takes a hypothesis parameter `(h : a ≤ b)`
+  (`≤` can be typed as `<=` or `\le`). It names an assumption in
+  the proof context that `omega` can use automatically.
+
+  In the next unit we switch briefly to direct proof terms for
+  propositions, then return to tactics in Unit 10.
 
   TODO: Complete the proofs.
 -/

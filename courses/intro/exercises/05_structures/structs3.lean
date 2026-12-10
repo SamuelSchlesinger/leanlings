@@ -6,15 +6,11 @@
       width : Nat := 80
       height : Nat := 24
 
-  You can omit defaulted fields when constructing:
-    let c : Config := {}              -- all defaults
-    let c : Config := { width := 120 } -- override one
+  You can omit defaulted fields when constructing a value:
+    def defaultConfig : Config := {}             -- all defaults
+    def wideConfig : Config := { width := 120 }  -- override one
 
-  `deriving Repr` lets you print with `#eval`.
-  `deriving BEq` lets you compare with `==`.
-  (You'll learn to write your own instances later.)
-
-  TODO: Create RGBColor instances using defaults.
+  TODO: Create `RGBColor` values using defaults where appropriate.
 -/
 
 structure RGBColor where

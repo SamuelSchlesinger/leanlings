@@ -1,13 +1,16 @@
 /- # Do Notation 2: Error Handling with Except
 
-  `Except ε α` is like `Option` but carries an error message:
-  • `Except.ok value` — success
-  • `Except.error msg` — failure with a message
+  `Except ε α` (error type `ε`, value type `α`) is like `Option`,
+  but carries an error message on failure:
+  - `Except.ok value`: success
+  - `Except.error msg`: failure with a message
 
-  `do` notation works the same way — `←` extracts from `ok`,
-  and short-circuits on `error`.
+  `do` notation works the same way: `←` (or `<-`) extracts from `ok`
+  and short-circuits on `error`. Note that `Except` has no built-in `BEq`
+  instance, so `#eval validate 50` prints the result, while `==` will not
+  work inside this file.
 
-  TODO: Implement the validation functions.
+  TODO: Implement `validate` below using `checkPositive` and `checkSmall`.
 -/
 
 def checkPositive (n : Int) : Except String Int :=

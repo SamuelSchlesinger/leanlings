@@ -7,9 +7,8 @@
     (Given P, apply h to get Q, then ¬Q gives a contradiction.)
 
   Classically: `(¬Q → ¬P) → (P → Q)` needs `Classical.em`.
-    (Given P, we need Q — but we can't compute Q from P.
-     We must case-split: either Q holds, or ¬Q holds and
-     then h gives ¬P, contradicting our P.)
+    (Given `P`, we can't prove `Q` directly without a case split on
+     whether `Q` holds or not; if `¬Q`, then `h` yields `¬P`, contradicting `P`.)
 
   TODO: Prove both directions.
 -/
@@ -22,6 +21,6 @@ theorem contrapositive (P Q : Prop) (h : P → Q) : ¬Q → ¬P := by
 theorem contrapositive_reverse (P Q : Prop) (h : ¬Q → ¬P) : P → Q := by
   sorry
 
--- Apply contrapositive reasoning
+-- Case-split on `P` using `Classical.em`
 theorem not_or_of_imp (P Q : Prop) (h : P → Q) : ¬P ∨ Q := by
   sorry

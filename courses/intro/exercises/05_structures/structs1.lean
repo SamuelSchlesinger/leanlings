@@ -8,11 +8,14 @@
 
   Create instances with named fields:
     { x := 1.0, y := 2.0 : Point }
-  Or with the anonymous constructor ⟨...⟩ (typed \langle and \rangle):
+  Or with the anonymous constructor `⟨...⟩` (type `\langle` / `\rangle` or `\<` / `\>`):
     (⟨1.0, 2.0⟩ : Point)
 
-  `deriving Repr` at the end lets you print values with `#eval`.
-  (You'll learn more about `deriving` when we cover type classes.)
+  When the expected type is already given (as in `def alice : Person := ...`),
+  you can omit the `: Type` annotation inside the braces or parentheses.
+
+  `deriving Repr` at the end lets `#eval` print values of this type
+  (covered in detail in Unit 12).
 
   TODO: Create a Person named "Alice" who is 30 years old.
         Use either named fields or the anonymous constructor.
@@ -23,5 +26,4 @@ structure Person where
   age : Nat
   deriving Repr
 
--- TODO: Replace sorry with a Person value
 def alice : Person := sorry

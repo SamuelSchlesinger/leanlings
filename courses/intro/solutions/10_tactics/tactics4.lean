@@ -1,6 +1,6 @@
-theorem arith1 : 2 + 3 = 5 := by omega
+theorem arith1 (a b : Nat) (h : a < b) : a + 1 ≤ b := by omega
 
-theorem arith2 (n : Nat) : n + 0 = n := by omega
+theorem arith2 (a b : Nat) : a + b = b + a := by omega
 
 theorem simp_example (l : List Nat) : l ++ [] = l := by simp
 

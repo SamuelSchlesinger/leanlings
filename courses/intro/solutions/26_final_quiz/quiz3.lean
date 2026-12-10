@@ -71,5 +71,5 @@ theorem Tree.size_zero_iff_leaf (t : Tree α) : t.size = 0 ↔ t = .leaf := by
     | leaf => rfl
     | node l v r => simp [size] at h
   · intro h
-    subst h
+    rw [h]
     rfl

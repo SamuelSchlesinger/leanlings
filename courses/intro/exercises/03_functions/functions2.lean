@@ -9,7 +9,9 @@
 
     def add (a b : Nat) : Nat := a + b
 
-  On `Nat`, division rounds down: `5 / 2` is 2.
+  On `Nat`, division rounds down: `5 / 2` is 2. Remember operator
+  precedence: `/` binds tighter than `+`, so use parentheses around
+  a sum before dividing.
 
   TODO: Implement `average` as the sum of its inputs divided by two,
         rounded down. For example, `average 2 3` should be 2.

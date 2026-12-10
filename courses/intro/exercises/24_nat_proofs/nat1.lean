@@ -1,20 +1,16 @@
 /- # Nat Proofs 1: Addition Properties
 
-  Let's prove fundamental properties of natural numbers.
-  These are great practice combining tactics.
+  A quick warm-up on standard `Nat` addition laws before tackling `sumTo`
+  by induction. `omega` closes all of these directly; for extra practice,
+  try closing each goal using the named library lemma (or by `induction`).
 
-  Useful tactics:
-  - `omega` -- linear arithmetic
-  - `simp` -- simplification
-  - `rw [lemma]` -- rewriting
+  Library lemmas in `Nat`:
+  - `Nat.add_comm`:  `n + m = m + n`
+  - `Nat.add_assoc`: `(a + b) + c = a + (b + c)`
+  - `Nat.zero_add`:  `0 + n = n`
+  - `Nat.add_zero`:  `n + 0 = n`
 
-  Useful lemmas (in the standard library):
-  - `Nat.add_comm` : n + m = m + n
-  - `Nat.add_assoc` : (a + b) + c = a + (b + c)
-  - `Nat.zero_add` : 0 + n = n
-  - `Nat.add_zero` : n + 0 = n
-
-  TODO: Prove these properties.
+  TODO: Prove these properties (try both automation and explicit lemmas).
 -/
 
 -- Addition is commutative

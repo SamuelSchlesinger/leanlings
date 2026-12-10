@@ -9,7 +9,8 @@
       return total
 
   `Id.run` runs a pure `do` block (no IO needed).
-  `let mut` creates a mutable variable.
+  `let mut` creates a mutable variable. Inside a `do` block, an `if` may
+  omit `else` when running an action conditionally: `if cond then stmt`.
 
   TODO: Implement these using mutable variables and for loops.
 -/

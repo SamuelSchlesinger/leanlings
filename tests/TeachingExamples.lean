@@ -16,13 +16,27 @@ namespace Arrays
 #guard Array.replicate 5 0 == #[0, 0, 0, 0, 0]
 #guard Array.range 5 == #[0, 1, 2, 3, 4]
 #guard #[1, 2] ++ #[3, 4] == #[1, 2, 3, 4]
-def squares := Id.run do
+def doubles := Id.run do
   let mut a := #[]
   for i in List.range 5 do
-    a := a.push (i * i)
+    a := a.push (i * 2)
   return a
-#guard squares == #[0, 1, 4, 9, 16]
+#guard doubles == #[0, 2, 4, 6, 8]
 end Arrays
+
+namespace Namespaces
+section
+  variable {α : Type} [BEq α]
+  def startsWith (x : α) : List α → Bool
+    | []     => false
+    | h :: _ => h == x
+  def bothEqual (a b : α) : Bool :=
+    a == b
+end
+#guard startsWith 1 [1, 2, 3] == true
+#guard startsWith "a" ["b", "c"] == false
+#guard bothEqual 3 3 == true
+end Namespaces
 
 namespace DoNotation
 def safeDivide (a b : Nat) : Option Nat :=
@@ -48,6 +62,7 @@ namespace BasicNotation
 #guard (3 - 5 : Nat) == 0
 #guard (5 / 2 : Nat) == 2
 #guard (7 % 3 : Nat) == 1
+#guard [2, 3, 4].foldl (· * ·) 1 == 24
 def isAdult (age : Nat) : Bool := age >= 18
 def isAdultExplicit (age : Nat) : Bool := decide (age >= 18)
 example (age : Nat) : isAdult age = isAdultExplicit age := rfl

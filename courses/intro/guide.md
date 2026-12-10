@@ -26,11 +26,10 @@ a value. In a terminal, `lake env lean path/to/exercise.lean` also displays
 their output. Remove temporary `#eval` commands from IO exercises before
 checking their exact printed output.
 
-Use `hint` for a next step and `solution` for a reference answer. After a
-reveal, close the answer and reconstruct the argument with your own names.
-Explain why it works before moving on. The checker accepts alternative
-complete proofs; practicing the requested technique is part of the lesson.
-`reset` discards your edits to the selected exercise.
+Use `hint` for a next step and `solution` for a reference answer. After reading
+a solution, try closing it and reconstructing the proof yourself. The checker
+accepts alternative complete proofs; practicing the requested technique is part
+of the lesson. `reset` discards your edits to the selected exercise.
 
 ## Follow the course in order
 
@@ -62,13 +61,17 @@ is a function type whose inputs and outputs are numbers.
 
 | Notation | Meaning | ASCII spelling or editor input |
 | --- | --- | --- |
-| `→` | Function or implication | `->` |
-| `←` | Bind a computation, or reverse a rewrite | `<-` |
-| `≤`, `≥`, `≠` | Comparisons | `<=`, `>=`; `\ne` for `≠` in a Lean editor |
-| `∧`, `∨`, `¬` | And, or, not | `\and`, `\or`, `\not` in a Lean editor |
-| `∀`, `∃` | For every, there exists | `\forall`, `\exists` in a Lean editor |
-| `⟨a, b⟩` | Construct a pair of fields or proofs | `\langle`, `\rangle` |
-| `·` | Function shorthand or a proof branch | `\cdot` |
+| `→` | Function or implication | `->` (or `\to`) |
+| `←` | Bind a computation, or reverse a rewrite | `<-` (or `\l`) |
+| `↔` | If and only if | `<->` (or `\iff`) |
+| `≤`, `≥`, `≠` | Comparisons (`≠` is `Prop`; `!=` is `Bool`) | `<=`, `>=`; `\ne` for `≠` |
+| `∧`, `∨`, `¬` | And, or, not | `\and`, `\or`, `\not` |
+| `∀`, `∃` | For every, there exists | `\forall`, `\exists` (or `\ex`) |
+| `⟨a, b⟩` | Construct a pair of fields or proofs | `\langle`, `\rangle` (or `\<`, `\>`) |
+| `×` | Pair (product) type | `\times` |
+| `∈` | List/collection membership | `\in` |
+| `α`, `β`, `γ` | Generic type variables | `\alpha`, `\beta`, `\gamma` |
+| `·` | Function shorthand or a proof branch | `\cdot` (or `\.`) |
 | `⊢` | The following proposition is the goal | Displayed by Lean; do not type it as a tactic |
 
 `==` computes a Boolean comparison; `=` states a proposition. The function
@@ -86,6 +89,10 @@ named `decide` converts a decidable proposition to `Bool`; the tactic
 - **Arithmetic automation fails:** `omega` handles linear arithmetic on
   `Nat` and `Int`. A product of two variables may need a distributive law
   or another argument first.
+- **A `| pattern => ...` clause fails to parse:** when a stub ends with
+  `:= sorry` (for example `def sum : List Nat → Nat := sorry`), remove `:=`
+  before writing `| pattern => ...` directly under `def`, or keep `:=` and
+  use `fun | ...` or `match x with | ...`.
 - **The code compiles but a check fails:** compare the named requirement
   with a small `#eval` example. Keep the supplied names and theorem types.
 

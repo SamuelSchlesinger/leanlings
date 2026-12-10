@@ -1,17 +1,23 @@
 /- # Existential Proofs 2: Destructuring
 
-  Given `h : ∃ x, P x`, pull the witness and its proof out of it:
-  • `let ⟨w, hw⟩ := h`   -- now `w` is the witness and `hw : P w`
+  Given `h : ∃ x, P x`, destructure it in tactic mode to pull out the
+  witness and its proof:
 
-  Then use `w` (and `hw`) to build whatever the goal asks for.
+    let ⟨w, hw⟩ := h   -- gives `w` and `hw : P w`
+
+  (In the next unit you will also see `cases h`, which does the same thing.)
+  Use `w` and `hw` to build the existential required by the goal. Because
+  `P` and `Q` below are arbitrary predicates, you must extract the witness
+  from `h` rather than guessing a specific number.
 
   TODO: Prove these by destructuring the existential hypothesis.
 -/
 
--- Pull the witness out of `h` and hand it back, together with its proof.
-theorem exists_relabel (h : ∃ n : Nat, n + n = 10) : ∃ m : Nat, m + m = 10 := by
+-- Drop the right half of an existential conjunction.
+theorem exists_left (P Q : Nat → Prop) (h : ∃ n, P n ∧ Q n) : ∃ m, P m := by
   sorry
 
--- Build a new witness from the old one: if `n > 0`, then `n + 1 > 1`.
-theorem exists_succ_gt_one (h : ∃ n : Nat, n > 0) : ∃ m : Nat, m > 1 := by
+-- Build a positive witness from a shifted existential hypothesis.
+theorem exists_shift (P : Nat → Prop) (h : ∃ n, P (n + 1)) :
+    ∃ m, m > 0 ∧ P m := by
   sorry

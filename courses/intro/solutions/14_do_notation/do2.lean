@@ -6,5 +6,4 @@ def checkSmall (n : Int) : Except String Int :=
 
 def validate (n : Int) : Except String Int := do
   let x ← checkPositive n
-  let y ← checkSmall x
-  return y
+  checkSmall x
