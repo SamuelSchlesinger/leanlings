@@ -11,15 +11,26 @@ example (P Q : Prop) (step : P → Q) : P → Q := by
 ```
 
 You can also work backward: `apply step` changes a goal `Q` into `P`.
-These are two views of the same proof. Try both on a small example and
-compare the intermediate goals.
+These are two views of the same proof.
 
-Negation `¬ P` is `P → False`; inequality is negated equality. A proof of
-`x ≠ y` therefore starts by assuming `x = y` and deriving a contradiction.
-The constructor facts about `0` and `succ` give you contradictions for the
-numeral exercises.
+To rewrite inside a hypothesis `h` instead of the goal, append `at h`:
 
-You can name intermediate evidence with `have hq : Q := step hp` and then
-use `hq` later. This does not assume `Q`: Lean checks `step hp` as its proof.
-Reading such a line in a reference answer is just reading a named step
-in the argument, like a local definition in a program.
+```lean
+import MyNatLib.Prelude
+open MyNat
+example (a b : ℕ) (h : a + 0 = b) : a = b := by
+  rewrite [add_zero] at h
+  exact h
+```
+
+To flip an equality or inequality in the goal, use the `symm` tactic. To flip
+a proof `h : a = b` inline, use `h.symm : b = a` (and `Ne.symm` for `≠`).
+
+Negation `¬ P` is `P → False`; inequality `x ≠ y` is notation for `x = y → False`.
+A proof of `x ≠ y` therefore starts by assuming `x = y` (`intro h`) and
+deriving a contradiction. The constructor facts about `0` and `succ` supply
+the contradictions for the numeral exercises.
+
+You can name an intermediate fact with `have hq : Q := step hp` and then use
+`hq` later. This checks `step hp` as a proof of `Q`, like a local definition in
+a program.

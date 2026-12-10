@@ -1,5 +1,5 @@
 /-
-AlgebraLib: a from-scratch algebraic hierarchy in core Lean 4 — no Mathlib.
+AlgebraLib: a from-scratch algebraic hierarchy in core Lean 4 (no Mathlib).
 
 Following Bourbaki, we climb the tower one axiom at a time: a magma is a set with
 a binary operation; adding associativity gives a semigroup; an identity gives a
@@ -15,7 +15,7 @@ universe u
 
 namespace Algebra
 
-/-! ### Multiplicative tower: magma → group -/
+/-! ### Multiplicative tower: magma to group -/
 
 /-- A **magma**: a type with a binary operation `*`. No axioms. -/
 class Magma (α : Type u) extends Mul α
@@ -48,9 +48,9 @@ instance instGroupDiv (α : Type u) [Group α] : Div α := ⟨fun a b => a * b�
 theorem div_eq {α : Type u} [Group α] (a b : α) : a / b = a * b⁻¹ := rfl
 
 -- The associativity / identity lemmas are unique to the multiplicative tower,
--- so we expose them unqualified. (Inverse and commutativity laws are referred to
--- by their qualified names — `Group.inv_mul_cancel`, `CommGroup.mul_comm`, … —
--- since those names recur elsewhere in the hierarchy.)
+-- so we expose them unqualified. Inverse and commutativity laws are referred to
+-- by their qualified names (`Group.inv_mul_cancel`, `CommGroup.mul_comm`, etc.),
+-- since those names recur elsewhere in the hierarchy.
 export Semigroup (mul_assoc)
 export Monoid (one_mul mul_one)
 
@@ -58,7 +58,7 @@ export Monoid (one_mul mul_one)
 
 A ring's multiplication is a `Monoid`, so the multiplicative lemmas above apply.
 Its addition is a commutative group, written additively; those axioms live on the
-`Ring` class itself (`Ring.add_assoc`, `Ring.add_comm`, …). -/
+`Ring` class itself (`Ring.add_assoc`, `Ring.add_comm`, etc.). -/
 
 /-- A **ring**: an additive commutative group and a multiplicative monoid, with
 multiplication distributing over addition. -/

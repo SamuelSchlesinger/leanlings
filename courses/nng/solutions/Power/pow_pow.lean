@@ -11,8 +11,8 @@ theorem pow_pow
   | zero =>
     rewrite [mul_zero, pow_zero, pow_zero]
     rfl
-  | succ t Ht =>
-    rewrite [pow_succ, Ht, mul_succ, pow_add]
+  | succ d hd =>
+    rewrite [pow_succ, hd, mul_succ, pow_add]
     rfl
 
 end MyNat

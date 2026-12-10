@@ -1,9 +1,14 @@
-# An element that does nothing
+# Monoid: adding an identity
 
-A **monoid** adds an identity, written `1`, to a semigroup. Its two laws are
-`1 * a = a` and `a * 1 = a`. The notation does not mean that its elements
-must be numbers: the identity for string concatenation would be the empty
-string.
+A **monoid** is a semigroup with a two-sided identity `1`, satisfying two
+unqualified axioms:
+
+- `one_mul : 1 * a = a`
+- `mul_one : a * 1 = a`
+
+The symbol `1` stands for the neutral element of the operation, not necessarily
+the number one. For string concatenation it would be `""`; for integer addition
+it would be `0`; for `Bool` under `&&` it is `true`.
 
 ```lean
 import AlgebraLib.Prelude
@@ -12,10 +17,7 @@ example {M : Type} [Monoid M] (a : M) : 1 * (a * 1) = a := by
   rw [one_mul, mul_one]
 ```
 
-The first exercises prove **uniqueness** of an identity. Given a candidate
-`e` and a law `h : ∀ a, e * a = a`, you can apply that law to any element.
-Choose `1`: the product `e * 1` can then be evaluated in two ways. Write those
-two equalities down before using Lean.
-
-Later, read `(1 : Bool)` using the Boolean instance. What value must it have
-so that conjunction with it leaves every Boolean unchanged?
+The main result in this unit is **uniqueness** of the identity: even a *one-sided*
+candidate `e` satisfying `∀ a, e * a = a` must equal `1`. Given such a
+universal hypothesis `h`, you can instantiate it with any element of `M` that
+connects `e` to `1`. Think of an expression you can simplify in two ways.

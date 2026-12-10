@@ -16,7 +16,6 @@ Induct on an exponent when `pow_succ` will expose a smaller power. A sum or
 product inside an exponent must first be put into successor form using
 the addition or multiplication equations.
 
-In the square-expansion capstone, stop thinking recursively after you have
-expanded the squares. The remaining task is polynomial rearrangement using
-distributivity, associativity, and commutativity. Mark that change of strategy
-with a new line in your proof.
+In the final square-expansion boss (`add_sq`), once `pow_two` turns each square
+into a product, the rest is algebraic rearrangement using distributivity,
+associativity, and commutativity.

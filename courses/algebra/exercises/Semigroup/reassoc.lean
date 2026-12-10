@@ -1,12 +1,12 @@
-/- # Associativity changes the grouping
+/- # Associativity moves parentheses
 
-A semigroup is a magma whose operation is associative. Its new law is
-`mul_assoc : a * b * c = a * (b * c)`. This name is available
-unqualified in the `Algebra` namespace.
+A **semigroup** is a magma with one axiom, exported unqualified into `Algebra`:
 
-The goal has four factors. Read its left side as `((a * b) * c) * d`
-and use associativity to match the right side. Inspect the goal after
-each rewrite; a product such as `a * b` can itself be an input to the law.
+  `mul_assoc : ∀ a b c : α, a * b * c = a * (b * c)`
+
+Multiplication associates to the left, so `a * b * c * d` means `((a * b) * c) * d`.
+Shift all the parentheses to the right using `mul_assoc` (note that `a * b` can
+act as a single factor in `mul_assoc`).
 -/
 import Magma.bool_assoc
 

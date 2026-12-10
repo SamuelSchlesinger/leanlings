@@ -7,8 +7,6 @@ namespace MyNat
 /-- If $x \leq 0$, then $x=0$. -/
 theorem le_zero (x : ℕ) (hx : x ≤ 0) : x = 0 := by
   obtain ⟨y, hy⟩ := hx
-  have hy := Eq.symm hy
-  have hy := add_right_eq_zero _ _ hy
-  exact hy
+  exact add_right_eq_zero x y hy.symm
 
 end MyNat

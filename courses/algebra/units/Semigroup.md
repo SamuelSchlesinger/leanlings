@@ -1,8 +1,15 @@
-# Parentheses have meaning
+# Semigroup: changing parentheses
 
-A **semigroup** is a magma with an associative operation:
-`(a * b) * c = a * (b * c)`. This law changes grouping while preserving the
-order of the elements. A semigroup need not be commutative.
+A **semigroup** is a magma whose operation is associative:
+
+```
+mul_assoc : a * b * c = a * (b * c)
+```
+
+String concatenation, function composition, and matrix multiplication are all
+associative without being commutative. Because `Semigroup` adds *only*
+associativity, you can change how factors are grouped, never the order in
+which they appear.
 
 ```lean
 import AlgebraLib.Prelude
@@ -12,10 +19,9 @@ example {S : Type} [Semigroup S] (a b c : S) :
   exact mul_assoc a b c
 ```
 
-Read `a * b * c` as `(a * b) * c`. For a longer product, draw the parentheses
-you want before choosing `rw [mul_assoc]` or `rw [← mul_assoc]`. If a rewrite
-hits the wrong product, supply explicit arguments to `mul_assoc`.
-
-Try the first exercise one rewrite at a time, then combine the steps.
-Before leaving this unit, explain why none of these proofs can swap `a` and
-`b` without an additional assumption.
+In Lean, `*` associates to the left, so `a * b * c * d` parses as
+`((a * b) * c) * d`. Use `rw [mul_assoc]` to shift parentheses to the right
+and `rw [← mul_assoc]` to shift them to the left. Remember that a rewrite can
+take a compound product as a single argument (for example, `a * b` as the first
+input to `mul_assoc`). If a bare `rw` picks the wrong subterm, pass explicit
+arguments like `rw [mul_assoc (a * b) c d]`.

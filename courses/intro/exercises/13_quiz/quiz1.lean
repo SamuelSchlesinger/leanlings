@@ -5,6 +5,10 @@
   at a time, checking your code as you go. Earlier lessons remain useful
   references; this is practice combining ideas, not a memory test.
 
+  Some functions below are written as `TypeName.method` (dot notation):
+  if `b : Book`, then `b.isLong` calls `Book.isLong b`. When a stub ends in
+  `:= sorry`, drop `:=` to write `| pattern => ...` clauses directly.
+
   TODO: Complete all definitions and proofs.
 -/
 
@@ -38,7 +42,8 @@ instance : BEq Genre where
   beq := sorry
 
 -- 2. Implement ToString for Rating:
---    stars 5 => "5 stars", stars 1 => "1 star", unrated => "unrated"
+--    stars 1 => "1 star", unrated => "unrated",
+--    and all other counts `stars n` => "<n> stars" (e.g. "0 stars", "5 stars").
 instance : ToString Rating where
   toString := sorry
 
@@ -60,6 +65,7 @@ def Book.isLong (b : Book) : Bool := sorry
 def Book.isWorthReading (b : Book) : Bool := sorry
 
 -- 7. Describe a book: "<title> by <author> (<pages> pages, <genre>)"
+--    Use `b.genre.name` for `<genre>` (`Genre` has no `ToString` instance).
 def Book.describe (b : Book) : String := sorry
 
 -- 8. Return a copy of the book with a new rating.
@@ -81,8 +87,8 @@ def titles (books : List Book) : List String := sorry
 -- 12. Compute the total page count for a catalog.
 def totalPages (books : List Book) : Nat := sorry
 
--- 13. Render a star rating as a string of stars.
---     starBar (.stars 3) = "***", starBar .unrated = ""
+-- 13. Render a star rating as a string of stars:
+--     starBar (.stars 3) = "***", starBar (.stars 0) = "", starBar .unrated = ""
 def starBar : Rating → String := sorry
 
 -- =============================================
@@ -105,12 +111,15 @@ theorem unrated_zero_stars (b : Book) (h : b.rating = .unrated) :
   sorry
 
 -- 17. Science and history are different genres.
+-- `a ≠ b` (type `\ne`) means `a = b → False`. `Genre` has no `DecidableEq`
+-- instance, so `decide` will not work here; assume the equality and rule it out.
 theorem science_ne_history : Genre.science ≠ Genre.history := by
   sorry
 
 -- 18. Every genre is science, history, or fantasy.
--- Pattern-match on `g` (a `match g with | .science => ... | ...`); each branch
--- is then an equality you can close with `rfl`, wrapped in `Or.inl`/`Or.inr`.
+-- Use `match g with | .science => ... | ...` (either inside `by` with `exact`
+-- on each branch, or drop `by` for a term-mode `match`). Remember `∨` associates
+-- to the right: `A ∨ B ∨ C` means `A ∨ (B ∨ C)`.
 theorem genre_cases (g : Genre) :
     g = .science ∨ g = .history ∨ g = .fantasy := by
   sorry

@@ -11,6 +11,8 @@
   `xs`. In the example, the recursive call uses `n`, the predecessor
   of `n + 1`. This is structural recursion, so Lean can see it terminates.
 
+  Drop `:=` before writing `| 0 => ...` clauses directly under `def`.
+
   TODO: Implement `factorial`: multiply all numbers from 1 through n.
         The empty product, factorial 0, is 1.
         For n + 1, multiply n + 1 by factorial n.

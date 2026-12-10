@@ -1,26 +1,25 @@
 /- # Definitions 1: Exploring with #check and #eval
 
-  Two essential commands for learning Lean interactively:
+  Two commands for exploring Lean interactively:
 
-  • `#eval expr`  — evaluates an expression and prints the result
-  • `#check expr` — shows the type of an expression
+  - `#eval expr`: evaluates an expression and prints the result
+  - `#check expr`: shows the type of an expression
 
-  Try them! Add `#eval 2 + 3` anywhere in this file
-  and your editor will show the result (5).
-  Add `#check "hello"` and it will show `"hello" : String`.
+  Add `#eval 2 + 3` anywhere in this file and your editor (or
+  `lake env lean path/to/file.lean`) prints `5`.
+  Add `#check "hello"` to see `"hello" : String`.
 
-  These are your best tools for experimenting with Lean.
+  You can also write `value.method` (dot notation), like `"hello".length`.
 
-  TODO: Use `#eval` in your editor to discover the answers,
-        then fill them in.
+  TODO: Use `#eval` to inspect each expression below, then replace each
+        `sorry` with the resulting `Nat`.
 -/
 
--- Hint: try `#eval 2 ^ 10` in your editor
+-- Evaluate `2 ^ 10` with `#eval`
 def powerOfTwo : Nat := sorry
 
--- Hint: try `#eval "hello".length`
+-- Evaluate `"hello".length` with `#eval`
 def helloLength : Nat := sorry
 
--- Hint: try `#eval (List.range 5).length`
--- List.range 5 produces [0, 1, 2, 3, 4]
+-- Evaluate `List.range 5` and `(List.range 5).length` with `#eval`
 def rangeLength : Nat := sorry

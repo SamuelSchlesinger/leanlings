@@ -3,9 +3,9 @@ import Complete.tendsto_of_approx
 namespace Analysis
 open MyReal
 
-/- # Assemble the completeness proof
+/- Assemble the completeness proof: every Cauchy sequence of reals has a limit.
 
-Every Cauchy sequence of reals has a limit. You have the pieces:
+You have the pieces:
 
 1. `approx` gives a rational within `tolSeq k` of each `x k`;
 2. `approx_isCauchy` turns those approximations into a rational Cauchy
@@ -17,11 +17,7 @@ Every Cauchy sequence of reals has a limit. You have the pieces:
 Choosing one approximation for every index at once is a use of choice; the
 unit notes show how to package the choices as a sequence together with its
 specification. Then name the limit and connect the hypotheses and
-conclusions. No new epsilon argument is needed.
-
-Before finishing, explain the distinction between constructing the limit
-of a rational Cauchy sequence and proving completeness for sequences of
-reals. -/
+conclusions. No new epsilon argument is needed. -/
 theorem MyReal.complete : IsComplete MyReal := by
   sorry
 

@@ -1,12 +1,15 @@
-# One operation, then its laws
+# Magma: one operation, no laws
 
-A **magma** has a type and an operation taking two elements to one element of
-the same type. No law is required. For example, strings with concatenation
-form a magma. So do numbers with subtraction, even though subtraction is not
-associative.
+A **magma** is a type equipped with a single binary operation `*` and no
+axioms at all. Strings with concatenation form a magma; so do integers with
+subtraction, which is neither associative nor commutative.
 
-Our first example uses `Bool` with conjunction as `*`. The imported instance
-tells Lean which operation to use:
+To start with something concrete, `AlgebraLib/Prelude.lean` equips `Bool` with
+conjunction (`&&`) as `*` and `true` as `1`. Note that it actually registers a
+full `CommMonoid Bool` instance so `Bool` works in `Monoid` later too, meaning
+`mul_assoc` and `CommMonoid.mul_comm` already exist on `Bool`. Treat these
+three exercises as finite checks by hand or via `decide` rather than calling the
+prebuilt instance.
 
 ```lean
 import AlgebraLib.Prelude
@@ -14,9 +17,8 @@ open Algebra
 example : (false * true : Bool) = false := by rfl
 ```
 
-`rfl` succeeds because this concrete operation computes to `false`. For the
-next two exercises, there are only four or eight choices of Boolean inputs;
-`decide` can check all of them and produce a proof.
-
-Afterward, explain why proving associativity for this example does not prove
-it for every magma. The next unit makes associativity an explicit assumption.
+For concrete constants `rfl` works by computation. For universally quantified
+equations over `Bool`, there are only finitely many truth-value combinations,
+so `decide` can verify all of them (`4` pairs for `bool_comm`, `8` triples for
+`bool_assoc`). In an arbitrary magma, finite search is gone: you can only prove
+what follows from the axioms you assume.

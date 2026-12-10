@@ -20,7 +20,8 @@ pred (succ n) := n
 We cannot subtract one from 0, so we just return a junk value. As well as this
 definition, we also create a new lemma `pred_succ`, which says that `pred (succ n) = n`.
 Let's use this lemma to give another proof of successor injectivity.
-The foundation supplied a proof earlier; here you reconstruct the reasoning.
+Note: you could cheat here with `exact succ_inj h`, since the foundation
+already supplies it; the point here is to reconstruct that proof using `pred_succ`.
 -/
 /- If $\operatorname{succ}(a)=\operatorname{succ}(b)$ then $a=b$. -/
 theorem exercise_algorithm_pred (a b : ℕ) (h : succ a = succ b) : a = b := by

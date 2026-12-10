@@ -1,7 +1,7 @@
 import RatOrder.abs_lt
 namespace Analysis
 open MyRat
-theorem MyRat.archimedean (x : MyRat) : ∃ n : Nat, x < ofInt (n : Int) := by
+theorem MyRat.archimedean (x : MyRat) : ∃ n : ℕ, x < ofInt (n : Int) := by
   induction x using ind with | _ a b hb =>
   refine ⟨a.natAbs + 1, ?_⟩
   rw [ofInt_def, lt_mk]

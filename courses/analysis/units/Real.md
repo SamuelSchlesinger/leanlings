@@ -33,7 +33,7 @@ example (x : MyReal) : -(-x) = x := by
 names a sequence and its Cauchy proof.
 
 General equality of reals may need a genuine convergence estimate instead.
-Do not replace “difference tends to zero” by “equal at every index” when
+Do not replace "difference tends to zero" by "equal at every index" when
 stating the relation itself.
 
 For a concrete contrast, change just the first term of the zero sequence:
@@ -62,7 +62,10 @@ All in the `MyReal` namespace:
 
 - `add_mk`, `neg_mk`, `mul_mk`, `sub_mk`: an operation on `mk`s is the `mk`
   of the pointwise operation, for example
-  `add_mk f g hf hg : mk f hf + mk g hg = mk (fun n => f n + g n) _`
+  `add_mk f g hf hg : mk f hf + mk g hg = mk (fun n => f n + g n) _` and
+  `sub_mk f g hf hg : mk f hf - mk g hg = mk (fun n => f n + -g n) _`
+  (note `sub_mk` expands to `f n + -g n`, not `f n - g n`, which can later be
+  folded back with `← MyRat.sub_eq`)
 - `zero_def`, `one_def`: `0` and `1` are the constant sequences `constSeq 0`
   and `constSeq 1`
 - `ofRat_def : ofRat q = mk (constSeq q) _`

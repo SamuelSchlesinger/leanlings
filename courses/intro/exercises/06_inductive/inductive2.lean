@@ -30,8 +30,8 @@ inductive Result where
   | error (message : String)
   deriving Repr
 
--- Use `match r with | .ok v => ... | .error _ => ...`
+-- Return the stored `Nat` if `.ok`, or `default` if `.error`.
 def getValueOr (r : Result) (default : Nat) : Nat := sorry
 
--- Use `fun | .ok _ => ... | .error _ => ...`
+-- Return `true` for `.ok` and `false` for `.error`, using `fun | ...`.
 def isOk : Result → Bool := sorry

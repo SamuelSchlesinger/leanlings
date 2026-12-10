@@ -1,7 +1,11 @@
-# When order can change
+# CommGroup: when order can change
 
-A **commutative group** adds `a * b = b * a`. You may now change order as
-well as grouping, but these are still distinct steps in a proof.
+A **commutative (abelian) group** adds one axiom to `Group`:
+
+- `CommGroup.mul_comm : a * b = b * a`
+
+(Note: `CommMonoid.mul_comm` is a separate class used for `Bool`, so inside a
+`CommGroup` always qualify with `CommGroup.mul_comm`.)
 
 ```lean
 import AlgebraLib.Prelude
@@ -11,12 +15,11 @@ example {G : Type} [CommGroup G] (a b c : G) :
   rw [CommGroup.mul_comm b c]
 ```
 
-Giving the two arguments selects the inner product. An unrestricted rewrite
-with commutativity might select the outside product instead.
+Supplying explicit arguments to `CommGroup.mul_comm` picks out an inner
+product; an unadorned `rw [CommGroup.mul_comm]` rewrites the outermost `*` it
+finds first.
 
-Start the unit by revisiting the inverse of a product from the previous unit.
-The old theorem gives the factors in reversed order. Which single new law
-lets you put them in the order requested here?
-
-For the four-factor exercise, first identify the two factors to exchange,
-then make them neighbors using associativity.
+Reordering still works hand-in-hand with associativity: `mul_assoc` adjusts
+grouping to make two factors adjacent, `CommGroup.mul_comm` swaps them, and
+`mul_assoc` restores the parentheses. The helper lemmas `mul_left_comm` and
+`mul_right_comm` package that 3-step dance for later rearrangements.

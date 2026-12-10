@@ -6,15 +6,14 @@
       IO.println s!"Hello, {name}!"
       IO.println s!"Nice to meet you, {name}!"
 
-  Common IO actions:
-  • `IO.println` — print a line
-  • `IO.print` — print without a newline
-  • `for i in List.range n do` — loop n times
+  Common printing actions:
+  - `IO.println`: print a value followed by a newline
+  - `IO.print`: print without a newline
 
-  You can use `let` and `←` in IO `do` blocks just like
-  you did with `Option` in the previous module.
+  To loop `n` times inside a `do` block, use `for i in List.range n do`.
+  Remember `List.range n` produces `[0, 1, ..., n - 1]`.
 
-  TODO: Implement printCountdown.
+  TODO: Implement `printCountdown` (start its body with `do`).
 -/
 
 -- Print numbers from n down to 1, each on its own line

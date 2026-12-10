@@ -7,8 +7,7 @@ namespace MyNat
 /- If $x+1=4$ then $x=3$. -/
 theorem exercise_implication_succ_inj (x : ℕ) (h : x + 1 = 4) : x = 3 := by
   rewrite [four_eq_succ_three] at h
-  rewrite [←succ_eq_add_one] at h
-  have h := succ_inj h
-  exact h
+  rewrite [← succ_eq_add_one] at h
+  exact succ_inj h
 
 end MyNat

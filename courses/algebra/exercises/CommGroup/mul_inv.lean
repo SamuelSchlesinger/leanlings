@@ -1,9 +1,10 @@
-/- # Commutativity changes the inverse formula
+/- # Inverse of a product in a commutative group
 
-A commutative group adds `CommGroup.mul_comm : a * b = b * a`.
-You have already proved that the inverse of a product reverses its
-factors. Here you may commute the resulting inverse factors to obtain
-the order in the goal. Identify exactly which step needs the new law.
+A **commutative group** adds one axiom to `Group`:
+
+  `CommGroup.mul_comm : ∀ a b : G, a * b = b * a`
+
+Now socks and shoes commute! Combine `mul_inv_rev` with commutativity.
 -/
 import Group.conj_cancel
 

@@ -10,9 +10,7 @@ defines `simp_add` by expanding it to the three addition rearrangement rules
 you already know. It introduces no new mathematical assumption: Lean still
 checks the proof produced by `simp`.
 
-Keep the supplied declaration and use `simp_add` in the proof. Compare the
-result with the preceding exercise. Which part of the work does the macro
-save, and which mathematical facts does it still need?
+Keep the supplied declaration and use `simp_add` to close the goal below.
 -/
 
 macro "simp_add" : tactic =>

@@ -13,10 +13,10 @@ example (a : ℕ) : a * 0 + a = a := by
 ```
 
 To prove a multiplication law by induction, use `mul_succ` to expose a
-smaller product, apply the induction hypothesis, and then solve the
-remaining addition problem. The addition theorems are your toolkit now.
+smaller product, apply the induction hypothesis, and solve the remaining
+addition problem with the theorems from Addition world.
 
-Distributivity is a useful checkpoint: can you explain why multiplying a
-sum makes two products? Associativity then combines this explanation with
-induction. Keep the roles of the two operations visible in the intermediate
-goals.
+Note that `repeat` applies a tactic until it stops matching (for example,
+`repeat rewrite [mul_comm c]`). Once you have commutativity and left
+distributivity (`mul_add`), right distributivity (`add_mul`) follows without
+another induction, and associativity (`mul_assoc`) wraps up the world.

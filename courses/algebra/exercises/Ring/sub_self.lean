@@ -2,11 +2,10 @@ import Ring.neg_add
 
 namespace Algebra
 
-/- # Subtraction is already defined
+/- # Subtracting an element from itself
 
-Expand subtraction with `sub_eq`. The goal becomes an additive inverse law that
-you have proved. The theorem is about every ring, so numerical evaluation is
-not available; the definition and the abstract laws suffice.
+Subtraction in `AlgebraLib` is shorthand via `sub_eq : a - b = a + -b`. Unfold
+and cancel.
 -/
 theorem sub_self {R : Type _} [Ring R] (a : R) : a - a = 0 := by
   sorry

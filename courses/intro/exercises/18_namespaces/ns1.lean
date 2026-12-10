@@ -8,18 +8,10 @@
 
     #eval Geometry.area 5.0  -- fully qualified
 
-  `open` brings names into scope:
+  `open` brings names into scope for a single declaration or expression:
 
     open Geometry in
     #eval area 5.0  -- no prefix needed
-
-  `section` + `variable` lets you share parameters:
-
-    section
-      variable (n : Nat)
-      def double := n + n    -- n is automatic parameter
-      def triple := n + n + n
-    end
 
   TODO: Complete the namespace and use `open`.
 -/

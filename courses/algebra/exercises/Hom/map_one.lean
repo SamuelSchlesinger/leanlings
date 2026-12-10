@@ -1,13 +1,13 @@
-/- # Does preserving products preserve the identity?
+/- # Homomorphisms preserve the identity
 
-A `GroupHom G H` bundles `f.toFun : G → H` with the law
-`f.map_mul : f.toFun (a * b) = f.toFun a * f.toFun b`.
-It does not separately assume preservation of `1`.
+A **group homomorphism** `f : GroupHom G H` consists of a function
+`f.toFun : G → H` (write `f.toFun a`, not `f a`) satisfying one axiom:
 
-Apply the multiplication law to `1 * 1`. It says `f.toFun 1` is
-idempotent in the target group. Use group cancellation to identify
-that element with the target identity. Remember that a general
-monoid may have other idempotents; the target inverses matter.
+  `f.map_mul : ∀ a b : G, f.toFun (a * b) = f.toFun a * f.toFun b`
+
+It does *not* assume `f.toFun 1 = 1`! For monoids that fails (sending every
+natural number to `0` preserves `*`, yet `0 ≠ 1`). In a group, however, the
+target group `H` has cancellation, and every idempotent must be `1`.
 -/
 import Division.div_mul_cancel
 

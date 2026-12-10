@@ -63,7 +63,7 @@ from the abstract arithmetic laws you already established.
 ## Toolkit
 
 Computation lemmas, all in the `MyRat` namespace (`open MyRat` drops the
-prefix):
+prefix, so you can write `induction x using ind` instead of `MyRat.ind`):
 
 - `add_mk : mk a b hb + mk c d hd = mk (a * d + c * b) (b * d) _`
 - `mul_mk : mk a b hb * mk c d hd = mk (a * c) (b * d) _`

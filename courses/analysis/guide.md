@@ -14,7 +14,9 @@ stronger than showing that a rational Cauchy sequence represents a real.
 `MyRat` and `MyReal` are this course's constructions in the `Analysis`
 namespace. They are distinct from Lean's built-in numeric types and from
 Mathlib's types. A theorem name such as `MyRat.add_comm` tells you which
-number system it concerns. Sequence indices use ordinary natural numbers.
+number system it concerns. Sequence indices use ordinary natural numbers;
+`AnalysisLib.Rat` introduces the notation `ℕ` for `Nat`, so theorem signatures
+use `ℕ` while prose and standard library names use `Nat`.
 
 The imports provide substantial proved infrastructure: quotient operations,
 boundedness and product estimates, positivity, inverse construction, and
@@ -23,11 +25,14 @@ infrastructure. A completed exercise does not mean that you independently
 constructed every supporting theorem.
 
 Exercise files state the theorem, its role, and at most a sentence of
-strategy. The unit notes carry the toolkit: every lemma a world needs is
-listed there once, with its statement, next to a worked example on a
-statement that is not one of the exercises. Choosing which tool to use, and
-in what order, is the exercise. `#check @name` shows a lemma's statement,
-`exact?` in place of a proof searches for a lemma that closes the goal, and
+strategy. Each unit note carries that world's new lemmas (with their
+statements), brief recalls of earlier-world tools it reuses, and a worked
+example on a statement that is not one of the exercises. Because
+`lake exe leanlings guide` shows only the current unit's notes, use
+`lake exe leanlings guide <earlier-exercise>` to revisit a previous unit's
+toolkit. Choosing which tool to use, and in what order, is the exercise.
+`#check @name` shows a lemma's statement, `exact?` in place of a proof searches
+for a single-step lemma that closes the goal (it may pause briefly), and
 `lake exe leanlings hint` gives a next step when you are stuck.
 
 Before starting a proof, write its mathematical plan in two or three
@@ -43,11 +48,11 @@ and eventual estimate. Then translate one sentence at a time into Lean.
 | Rational sequences to reals | Cauchy, Real, Capstone | Differences tending to zero define equality, and a rational Cauchy sequence represents its limit. |
 | Completeness for real sequences | Metric, RealField, Complete | Rational approximations connect a Cauchy sequence of reals to a represented limit. |
 
-Pause after each pass. For the first, explain why reading a fraction's
-numerator cannot define a function on rationals. For the second, explain why
-pointwise equality is sufficient but unnecessary for two sequences to
-represent the same real. For the third, identify what must be proved about
-the approximating sequence before it can represent a real.
+At the end of each pass, pause to check the main idea: why reading a fraction's
+numerator cannot define a function on rationals; why pointwise equality is
+sufficient but unnecessary for two sequences to represent the same real; and
+what must be proved about the approximating sequence before it can represent a
+real.
 
 ## Keep the proof obligations separate
 

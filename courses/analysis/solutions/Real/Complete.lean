@@ -1,5 +1,5 @@
 /-
-Infrastructure (given): the ingredients for ℝ's own Cauchy-completeness — that a
+Infrastructure (given): the ingredients for ℝ's own Cauchy-completeness: that a
 Cauchy sequence of *reals* converges. The strategy is rational approximation:
 approximate each `x k` by a rational `q k` to within `1/(k+1)`, show `(q k)` is a
 Cauchy sequence of rationals, and prove `x` converges to the real it represents.

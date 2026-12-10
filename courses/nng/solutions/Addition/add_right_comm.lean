@@ -8,7 +8,8 @@ namespace MyNat
 $(a + b) + c = (a + c) + b$. -/
 theorem add_right_comm (a b c : ℕ) : a + b + c = a + c + b := by
   rewrite [add_assoc]
-  rewrite [add_comm b, add_assoc]
+  rewrite [add_comm b c]
+  rewrite [← add_assoc]
   rfl
 
 end MyNat

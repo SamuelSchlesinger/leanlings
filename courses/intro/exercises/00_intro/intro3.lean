@@ -14,18 +14,12 @@
   - `message` has type `String` and equals "hello".
 
   Fix the first definition, check again, and then move to the next.
-  The first two need a new value; the last needs a new type annotation.
+  Notice that some errors are fixed by changing the value and others by
+  changing the type annotation.
 -/
 
--- Error: "type mismatch" — "yes" is a String, but Bool is expected.
--- Fix: change the value to a Bool. The two Bool values are `true` and
---      `false` — pick the one that means "yes".
 def isReady : Bool := "yes"
 
--- Error: "type mismatch" — true is a Bool, but Nat is expected.
--- Fix: change the value to a Nat greater than zero (say, 1).
 def count : Nat := true
 
--- Error: "type mismatch" — "hello" is a String, but Nat is expected.
--- Fix: this time, change the TYPE annotation to match the value.
 def message : Nat := "hello"

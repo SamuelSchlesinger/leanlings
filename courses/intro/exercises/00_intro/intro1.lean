@@ -18,8 +18,8 @@
   Keep the name `greeting` and its type `String`.
   Capitalization, the comma, the space, and the exclamation mark matter.
 
-  Check your work. Once it passes, you have written your first Lean
-  definition. To inspect its value in an editor, try `#eval greeting`.
+  Run `lake exe leanlings run` to check your work.
+  To inspect a value in an editor, add `#eval greeting` below.
 -/
 
 def greeting : String := sorry

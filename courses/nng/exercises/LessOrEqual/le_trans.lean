@@ -6,7 +6,8 @@ namespace MyNat
 
 /-
 In this level, we see inequalities as *hypotheses*. We have not seen this before.
-The `cases` tactic can be used to take `hxy` apart.
+Use `obtain ⟨a, ha⟩ := hxy` to extract the witness `a` and its equation `ha`
+from `hxy : x ≤ y`.
 -/
 /-- If $x \leq y$ and $y \leq z$, then $x \leq z$. -/
 theorem le_trans (x y z : ℕ) (hxy : x ≤ y) (hyz : y ≤ z) : x ≤ z := by

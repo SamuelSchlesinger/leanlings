@@ -9,7 +9,10 @@ Mathematicians sometimes debate what `0 ^ 0` is;
 the answer depends, of course, on your definitions. In this
 game, `0 ^ 0 = 1`. See if you can prove it.
 
-You now have `pow_zero` and `pow_succ` available.
+You now have the two power axioms available:
+
+* `pow_zero m : m ^ 0 = 1`
+* `pow_succ m n : m ^ succ n = m ^ n * m`
 -/
 /-- $0 ^ 0 = 1$ -/
 theorem zero_pow_zero : (0 : ℕ) ^ 0 = 1 := by

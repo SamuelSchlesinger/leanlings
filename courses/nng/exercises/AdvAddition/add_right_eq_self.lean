@@ -7,7 +7,7 @@ namespace MyNat
 /-
 `add_right_eq_self x y` is the theorem that $x + y = x\implies y=0.$
 You can use cancellation directly, or commute the sum and reuse the
-previous theorem. Try one approach, then explain how the other would work.
+previous theorem.
 -/
 /-- $x+y=x\implies y=0$. -/
 theorem add_right_eq_self (x y : ℕ) : x + y = x → y = 0 := by

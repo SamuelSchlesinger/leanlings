@@ -13,8 +13,8 @@
     #eval 3 ^ 2     -- 9
 
   TODO: Replace each `sorry` below:
-  • `product` should equal 42 — write it as a product of two numbers.
-  • `power` should equal 1024 — write it using `^`.
+  - `product`: equal to 42, written as a product of two numbers using `*`.
+  - `power`: equal to 1024, written using `^`.
 -/
 
 def product : Nat := sorry

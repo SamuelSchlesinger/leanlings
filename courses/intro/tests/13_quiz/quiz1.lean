@@ -13,9 +13,14 @@ def catalog : List Book := [
 #guard Genre.history == Genre.history
 #guard Genre.fantasy == Genre.fantasy
 #guard Genre.science != Genre.history
+#guard Genre.science != Genre.fantasy
+#guard Genre.history != Genre.science
+#guard Genre.history != Genre.fantasy
 #guard Genre.fantasy != Genre.science
+#guard Genre.fantasy != Genre.history
 #guard toString (Rating.stars 5) == "5 stars"
 #guard toString (Rating.stars 2) == "2 stars"
+#guard toString (Rating.stars 0) == "0 stars"
 #guard toString (Rating.stars 1) == "1 star"
 #guard toString Rating.unrated == "unrated"
 #guard Genre.name .science == "science"
@@ -31,6 +36,7 @@ def catalog : List Book := [
 #guard (⟨"A", "B", 100, .fantasy, .stars 5⟩ : Book).isWorthReading == true
 #guard ({ title := "A", author := "B", pages := 100, genre := .fantasy } : Book).isWorthReading == false
 #guard (⟨"A", "B", 500, .fantasy, .stars 2⟩ : Book).isWorthReading == false
+#guard (⟨"A", "B", 100, .fantasy, .stars 3⟩ : Book).isWorthReading == false
 #guard Book.describe ⟨"Test", "Author", 100, .fantasy, .unrated⟩
     == "Test by Author (100 pages, fantasy)"
 #guard ((⟨"X", "Y", 100, .fantasy, .unrated⟩ : Book).withRating (.stars 4)).rating.toNat == 4

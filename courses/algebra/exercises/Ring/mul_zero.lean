@@ -2,12 +2,10 @@ import Ring.zero_mul
 
 namespace Algebra
 
-/- # Use the other distributive law
+/- # Zero absorbs multiplication on the right
 
-Study `a * (0 + 0)`. Distributing it gives two copies of `a * 0`, while
-simplifying inside first gives one. Turn that equation into an additive
-cancellation argument. The proof needs left distributivity because the sum is
-the right input of multiplication.
+Same idea as `zero_mul`, now with `a` on the left (multiplication need not
+commute in a ring, so we cannot just swap factors).
 -/
 theorem mul_zero {R : Type _} [Ring R] (a : R) : a * 0 = 0 := by
   sorry

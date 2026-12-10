@@ -1,37 +1,33 @@
 /- # Tactics 4: simp, omega, and decide
 
-  Powerful automation tactics that can close goals in one step:
+  Three automation tactics that can close goals in one step:
 
-  • `omega` — linear arithmetic over Nat and Int
-    Use when: the goal is about +, -, ≤, <, = on numbers.
+  - `omega`: linear arithmetic over `Nat` and `Int`.
+    Use when the goal involves `+`, `-`, `≤`, `<`, or `=` on numbers.
 
-  • `simp` — simplifies using known lemmas and definitions
-    Use when: the goal involves list/structure operations
-    or needs rewriting with standard library facts.
+  - `simp`: simplifies using known lemmas and definitions.
+    Use when the goal involves list or structure operations, or
+    needs rewriting with standard library facts.
 
-  • `decide` — proves decidable propositions by evaluation
-    Use when: the goal can be checked by trying all cases
-    (e.g., comparisons of specific numbers, finite Bool logic).
+  - `decide`: proves decidable propositions by evaluation.
+    Use when the goal is a concrete computation (no free variables),
+    such as comparisons of specific numbers or finite `Bool` logic.
 
-  Each exercise suggests a tactic to practice. Their abilities overlap:
-  more than one tactic may solve a goal. Try an alternative and inspect
-  what it does; a different complete proof is still a valid proof.
+  Their abilities overlap on concrete examples (e.g., `2 < 5`), so pick
+  the tactic that best fits each goal. On the first three goals below,
+  the other two tactics will not work on their own.
 
-  TODO: Complete the proofs using the indicated tactic.
+  TODO: Close each goal below using `omega`, `simp`, or `decide`.
 -/
 
--- Use `omega` — this is linear arithmetic
-theorem arith1 : 2 + 3 = 5 := by
+theorem arith1 (a b : Nat) (h : a < b) : a + 1 ≤ b := by
   sorry
 
--- Use `omega` — arithmetic with a variable
-theorem arith2 (n : Nat) : n + 0 = n := by
+theorem arith2 (a b : Nat) : a + b = b + a := by
   sorry
 
--- Use `simp` — this involves list operations, not arithmetic
 theorem simp_example (l : List Nat) : l ++ [] = l := by
   sorry
 
--- Use `decide` — a concrete comparison (no variables)
 theorem decide_example : 2 < 5 := by
   sorry

@@ -8,38 +8,41 @@
       tactic_here
 
   Useful tactics:
-  • `rfl` — closes an equality when the sides are equal by definition
-  • `unfold f` — replaces `f` with its definition, so you can keep working
-  • `simp [f]` — unfolds function `f` and simplifies
-  • `omega` — solves linear arithmetic over natural numbers and integers
+  - `rfl`: closes an equality when the sides are equal by definition
+  - `unfold f`: replaces `f` with its definition, so you can keep working
+  - `simp [f]`: unfolds function `f` and simplifies
+  - `omega`: solves linear arithmetic over `Nat` and `Int`
 
   A variable alone does not prevent `rfl`: `triple n` unfolds to
   `3 * n`, so those expressions are equal by definition for any `n`.
-  For `double_add`, unfolding instead leaves additions grouped in
-  different ways; that is where arithmetic reasoning is needed.
+  By contrast, `0 + n = n` is not definitional because `Nat.add`
+  recurses on its second argument, so `rfl` fails there and arithmetic
+  reasoning is needed. Similarly, unfolding `double` inside `double_add`
+  leaves additions grouped differently.
 
-  Inspect the goal after each tactic. `simp` may already finish it.
-  Put a following `omega` on a new line only if a goal remains.
+  You can run consecutive tactics on separate lines (or separated by `;`).
+  Inspect the goal after each tactic: `simp` may already finish it, so
+  only add `omega` if a goal remains.
 
-  TODO: Complete the proofs. Hints are in the comments.
+  TODO: Complete each proof below using the smallest tactic that fits.
 -/
 
 def double (n : Nat) : Nat := n + n
 
 def triple (n : Nat) : Nat := 3 * n
 
--- Concrete values: `rfl` still works inside `by`
+-- Concrete equality
 theorem triple_0 : triple 0 = 0 := by
   sorry
 
--- Variable n: unfold the definition with `simp [triple]`
+-- Holds by definition even with a variable `n`
 theorem triple_def (n : Nat) : triple n = 3 * n := by
   sorry
 
--- Arithmetic with variables: try `omega`
+-- Not equal by definition (`0 + n` cannot reduce until `n` is known)
 theorem zero_add (n : Nat) : 0 + n = n := by
   sorry
 
--- Combine unfolding + arithmetic: `simp [double]; omega`
+-- Unfold `double`, then close the resulting arithmetic equality
 theorem double_add (a b : Nat) : double (a + b) = double a + double b := by
   sorry

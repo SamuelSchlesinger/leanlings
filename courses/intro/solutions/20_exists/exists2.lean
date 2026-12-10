@@ -1,7 +1,8 @@
-theorem exists_relabel (h : ∃ n : Nat, n + n = 10) : ∃ m : Nat, m + m = 10 := by
+theorem exists_left (P Q : Nat → Prop) (h : ∃ n, P n ∧ Q n) : ∃ m, P m := by
   let ⟨n, hn⟩ := h
-  exact ⟨n, hn⟩
+  exact ⟨n, hn.left⟩
 
-theorem exists_succ_gt_one (h : ∃ n : Nat, n > 0) : ∃ m : Nat, m > 1 := by
+theorem exists_shift (P : Nat → Prop) (h : ∃ n, P (n + 1)) :
+    ∃ m, m > 0 ∧ P m := by
   let ⟨n, hn⟩ := h
-  exact ⟨n + 1, by omega⟩
+  exact ⟨n + 1, ⟨by omega, hn⟩⟩

@@ -12,10 +12,12 @@ example (x : ℕ) (h : x = 3) : succ x = succ 3 := by
   rfl
 ```
 
-The rewrite changes the goal to `succ 3 = succ 3`; `rfl` closes that
-equality. `rw [h]` combines the rewrite with a reflexivity attempt.
-To rewrite in the other direction, put `←` before the equality's name.
+The rewrite changes the goal to `succ 3 = succ 3`, which `rfl` closes.
+To rewrite from right to left, place `←` before the lemma name (type `\l` then
+space, or use ASCII `<-`).
 
-The upcoming numeral lemmas describe how `1`, `2`, `3`, and `4` are built
-from successors. Then the addition axioms give you a way to simplify sums.
-At each step, identify the exact subexpression the chosen lemma matches.
+The upcoming numeral lemmas name how small literals unfold to successors:
+`one_eq_succ_zero` (`1 = succ 0`), `two_eq_succ_one` (`2 = succ 1`),
+`three_eq_succ_two` (`3 = succ 2`), and `four_eq_succ_three` (`4 = succ 3`).
+Together with the addition equations `add_zero` and `add_succ`, these give you
+everything needed to simplify sums by hand.

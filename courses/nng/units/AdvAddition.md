@@ -21,17 +21,22 @@ rewrite the other side as a sum with zero so that the shared summand is
 visible. Use `cases` when only the zero/successor distinction is needed;
 use `induction` when a proof about the predecessor is needed too.
 
-Here is the zero/successor distinction without an induction hypothesis:
+Here is the zero/successor distinction without an induction hypothesis
+(`left`/`right` pick a branch of `∨`, covered in `LessOrEqual` world):
 
 ```lean
 import MyNatLib.Prelude
 open MyNat
 example (n : ℕ) : n = 0 ∨ ∃ d, n = succ d := by
   cases n using MyNat.casesOn' with
-  | zero => exact Or.inl rfl
-  | succ d => exact Or.inr ⟨d, rfl⟩
+  | zero =>
+    left
+    rfl
+  | succ d =>
+    right
+    exact ⟨d, rfl⟩
 ```
 
-Each branch returns different evidence for the disjunction. In a cancellation
-proof, deciding whether you need this distinction alone or an induction
-hypothesis is part of choosing the proof strategy.
+In `cases`, `zero` gives no extra hypothesis and `succ d` replaces `n` with
+`succ d` without an induction hypothesis. You can also call `cases hf` on a
+hypothesis `hf : False` to close any goal, because `False` has no constructors.
