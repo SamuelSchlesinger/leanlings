@@ -23,3 +23,6 @@ Reordering still works hand-in-hand with associativity: `mul_assoc` adjusts
 grouping to make two factors adjacent, `CommGroup.mul_comm` swaps them, and
 `mul_assoc` restores the parentheses. The helper lemmas `mul_left_comm` and
 `mul_right_comm` package that 3-step dance for later rearrangements.
+
+This unit has 2 exercises (5 theorems): `comm_basics` (`inv_comm`, `mul_inv`)
+and `comm_rearrange` (`mul_left_comm`, `mul_right_comm`, `mul_mul_mul_comm`).

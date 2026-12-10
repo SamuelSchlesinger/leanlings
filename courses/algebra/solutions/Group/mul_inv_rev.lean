@@ -1,4 +1,4 @@
-import Group.inv_eq_of_mul_eq_one
+import Group.self_and_conj
 
 namespace Algebra
 

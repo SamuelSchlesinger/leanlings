@@ -1,4 +1,4 @@
-import Ring.neg_neg
+import Ring.neg_mul
 
 namespace Algebra
 

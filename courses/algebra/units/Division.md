@@ -13,10 +13,12 @@ example {G : Type} [Group G] (a b : G) :
   rw [div_eq, mul_one]
 ```
 
-Every exercise in this unit starts the same way: rewrite with `div_eq` to turn
-`a / b` into `a * b⁻¹`, then apply the group laws you already proved. In particular,
-the two cancel exercises at the end fold directly into `mul_inv_cancel_right`
-and `inv_mul_cancel_right` from the `Group` unit.
+Every theorem in this unit starts the same way: rewrite with `div_eq` to turn
+`a / b` into `a * b⁻¹`, then apply the group laws you already proved. The unit
+splits into 2 exercises (5 theorems): `div_basics` (`div_self`, `div_one`,
+`one_div`) and `div_cancel` (`mul_div_cancel`, `div_mul_cancel`), where the
+cancellation proofs fold directly into `mul_inv_cancel_right` and
+`inv_mul_cancel_right` from the `Group` unit.
 
 Remember `*` and `/` share left-associative precedence, so `a * b / b` parses
 as `(a * b) / b` and `a / b * b` parses as `(a / b) * b`. Because every group

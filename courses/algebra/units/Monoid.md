@@ -21,3 +21,6 @@ The main result in this unit is **uniqueness** of the identity: even a *one-side
 candidate `e` satisfying `∀ a, e * a = a` must equal `1`. Given such a
 universal hypothesis `h`, you can instantiate it with any element of `M` that
 connects `e` to `1`. Think of an expression you can simplify in two ways.
+
+This unit has 2 exercises (4 theorems): `identity_laws` (`bool_one`,
+`one_idempotent`) and `id_unique` (`id_unique_left`, `id_unique_right`).

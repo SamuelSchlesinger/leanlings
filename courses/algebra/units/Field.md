@@ -15,8 +15,8 @@ example {F : Type} [Field F] (a : F) (ha : a ≠ 0) :
   rw [Field.mul_inv_cancel a ha, Ring.add_zero]
 ```
 
-Every time you invoke `Field.mul_inv_cancel` (or the exercise theorems
-`mul_inv_cancel` and `inv_mul_cancel` defined in this unit), you must supply
+Every time you invoke `Field.mul_inv_cancel` (or the theorems `mul_inv_cancel`
+and `inv_mul_cancel` proved in `Field/mul_inv_cancel`), you must supply
 evidence that the element is nonzero. When specializing to `1`, annotate the
 type as `(1 : F)` and prove `(1 : F) ≠ 0` from `Field.zero_ne_one`.
 
@@ -33,3 +33,7 @@ cases Classical.em (a = 0) with
 ```
 
 (`by_cases ha : a = 0` also works in core Lean 4.)
+
+This unit has 6 exercises (8 theorems): `mul_inv_cancel` (`mul_inv_cancel`,
+`inv_mul_cancel`), `field_inv_one`, `inv_ne_zero`, `mul_ne_zero`, `mul_eq_zero`
+(`mul_eq_zero`, `mul_self_eq_zero`), and `field_mul_left_cancel`.
