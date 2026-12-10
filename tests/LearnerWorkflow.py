@@ -82,15 +82,22 @@ with tempfile.TemporaryDirectory(prefix='leanlings-workflow-') as directory:
         cli('guide', 'missing/exercise', expected=1)
         assert state_path.read_bytes() == before
         if cid == 'analysis':
-            ambiguous = cli('guide', 'add_comm', expected=1)
-            assert 'Rat/add_comm' in ambiguous and 'Real/add_comm' in ambiguous
+            ambiguous = cli('guide', 'add_laws', expected=1)
+            assert 'Rat/add_laws' in ambiguous and 'Real/add_laws' in ambiguous
             assert state_path.read_bytes() == before
 
         chosen = exercises if args.all else exercises[:2]
         for index, exercise in enumerate(chosen):
             assert state()[1] == exercise['id']
             before = state_path.read_bytes()
-            assert exercise['hint'] in cli('hint')
+            hint_out = cli('hint')
+            assert exercise['hint'] in hint_out
+            if exercise['moreHint'] is not None:
+                assert 'hint --more' in hint_out
+                assert exercise['moreHint'] in cli('hint', '--more')
+                assert exercise['moreHint'] in cli('hint', exercise['id'], '--more')
+            else:
+                assert exercise['hint'] in cli('hint', '--more')
             assert exercise['solution'].strip() in cli('solution')
             assert state_path.read_bytes() == before
             cli('run', expected=1)

@@ -4,27 +4,31 @@ open Leanlings
 
 /-! Regression checks for course identity, state migration, and runner output. -/
 
-#guard Config.analysis.exercises.size == 64
-#guard (Config.analysis.getExercise "add_comm").isNone
+#guard Config.intro.exercises.size == 65
+#guard Config.nng.exercises.size == 78
+#guard Config.algebra.exercises.size == 36
+#guard Config.analysis.exercises.size == 35
+#guard (Config.analysis.getExercise "add_laws").isNone
+#guard (Config.analysis.getExercise "mul_laws").isNone
 #guard (Config.analysis.getExercise "mul_inv_cancel").isNone
-#guard (Config.analysis.getExercise "Rat/add_comm").map (·.dir) == some "Rat"
-#guard (Config.analysis.getExercise "Real/add_comm").map (·.dir) == some "Real"
+#guard (Config.analysis.getExercise "Rat/add_laws").map (·.dir) == some "Rat"
+#guard (Config.analysis.getExercise "Real/add_laws").map (·.dir) == some "Real"
 #guard (Config.analysis.getExercise "RealField/mul_inv_cancel").map (·.dir) ==
   some "RealField"
-#guard (Config.analysis.getExercise "ofRat_add").map (·.id) == some "Real/ofRat_add"
+#guard (Config.analysis.getExercise "ofRat_hom").map (·.id) == some "Real/ofRat_hom"
 #guard (Config.algebra.getExercise "mul_inv_cancel").map (·.id) == some "Field/mul_inv_cancel"
 
 def migratedLegacy : Array String :=
   AppState.normalizeCompleted Config.courses
-    #["analysis/add_comm", "analysis/add_comm", "intro/intro1", "unknown/key"]
+    #["analysis/add_laws", "analysis/add_laws", "intro/intro1", "unknown/key"]
 
 #guard migratedLegacy ==
-  #["analysis/Rat/add_comm", "intro/00_intro/intro1", "unknown/key"]
+  #["analysis/Rat/add_laws", "intro/00_intro/intro1", "unknown/key"]
 
 def oneDuplicateCompletion : AppState :=
   { currentCourse := "analysis"
-    currentExercise := "Rat/add_comm"
-    completed := #["analysis/Rat/add_comm"] }
+    currentExercise := "Rat/add_laws"
+    completed := #["analysis/Rat/add_laws"] }
 
 #guard oneDuplicateCompletion.countDone Config.analysis == 1
 
@@ -36,7 +40,7 @@ def stateAfterCauchy : AppState :=
         #["Setoid", "WellDef", "Rat", "RatOrder", "Cauchy"].contains exercise.dir)
       |>.map (fun exercise => AppState.key Config.analysis.id exercise.id) }
 
-#guard stateAfterCauchy.findNextPending Config.analysis == some "Real/add_comm"
+#guard stateAfterCauchy.findNextPending Config.analysis == some "Real/add_laws"
 
 def stateAfterMetric : AppState :=
   { currentCourse := "analysis"

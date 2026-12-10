@@ -52,7 +52,7 @@ Each exercise is a Lean file with a `sorry` (or a deliberate mistake) for you to
 fix. Run it in watch mode and the compiler rechecks your work every time you
 save, then moves you on to the next exercise.
 
-There are four courses and 283 exercises in total. None of them depend on
+There are four courses and 214 exercises in total. None of them depend on
 Mathlib; everything is plain core Lean 4. Exercises are grouped into courses
 under `courses/<id>/`. The `intro` course is the default. List what is available
 and switch between courses whenever you like:
@@ -76,7 +76,7 @@ files themselves. Run `lake exe leanlings guide` to read the active course's
 overview and current unit's notes. Course switching and watch mode also show
 where to find them.
 
-- `intro` (70 exercises): Lean 4 as a programming language and as a proof
+- `intro` (65 exercises): Lean 4 as a programming language and as a proof
   assistant. It runs from strings and arithmetic through inductive types,
   recursion, and IO, and then into propositions, tactics, induction, and a few
   quizzes. There is more on this course below.
@@ -87,13 +87,13 @@ where to find them.
   original game needs Mathlib; this port reimplements the `MyNat` development in
   core Lean instead. It is used under the Apache-2.0 license, with attribution
   and the changes made recorded in `courses/nng/NOTICE`.
-- `algebra` (71 exercises): abstract algebra in the Bourbaki style. You climb
+- `algebra` (36 exercises, 71 theorems): abstract algebra in the Bourbaki style. You climb
   the algebraic hierarchy one axiom at a time (magma, semigroup, monoid, group,
   commutative group, homomorphisms, ring, commutative ring, field) and prove
   each level's basic theory from its axioms. The hierarchy is defined from
   scratch in core Lean (`AlgebraLib`), and each exercise proves a theorem that
   holds in every structure of that kind.
-- `analysis` (64 exercises): real analysis from the ground up. You construct the
+- `analysis` (35 exercises, 64 theorems): real analysis from the ground up. You construct the
   rational numbers as a quotient of fractions — proving cross-multiplication is
   an equivalence relation and that the arithmetic and order respect it — then
   develop ℚ's arithmetic and order theory (algebraic laws, absolute value, the
@@ -112,7 +112,7 @@ which proved infrastructure the imports provide.
 
 ## The intro course
 
-Its 70 exercises run across 27 units in three parts.
+Its 65 exercises run across 27 units in three parts.
 
 Programming (units 0 to 7 and 14 to 18): strings, arithmetic, functions,
 control flow, structures, inductive types, recursion, do-notation, IO, implicit
@@ -129,7 +129,7 @@ what came before.
 
 ## The analysis course
 
-Its 64 exercises run across ten worlds, each building on the last.
+Its 35 exercises (64 theorems) run across ten worlds, each building on the last.
 
 Constructing ℚ (worlds `Setoid`, `WellDef`): a rational is a fraction with a
 positive denominator, and `PreRat.r a b := a.num * b.den = b.num * a.den` says two
@@ -195,25 +195,26 @@ completion; the editor lets you watch a proof take shape. See the
 ## Commands
 
 ```
-lake exe leanlings           # show the current exercise and your progress
-lake exe leanlings run       # check the current exercise
-lake exe leanlings run <ex>  # check a specific exercise
-lake exe leanlings watch     # recheck automatically on save
-lake exe leanlings guide     # read the course and current unit's teaching notes
-lake exe leanlings guide <ex> # read the notes for a specific exercise
-lake exe leanlings hint      # show a hint for the current exercise
-lake exe leanlings solution  # show the reference solution
-lake exe leanlings list      # list the current course's exercises
-lake exe leanlings next      # move to the next exercise
-lake exe leanlings reset     # restore the current exercise to its original state
-lake exe leanlings verify    # check every exercise in the current course
-lake exe leanlings courses   # list courses
-lake exe leanlings course X  # switch to course X
+lake exe leanlings             # show the current exercise and your progress
+lake exe leanlings run         # check the current exercise
+lake exe leanlings run <ex>    # check a specific exercise
+lake exe leanlings watch       # recheck automatically on save
+lake exe leanlings guide       # read the course and current unit's notes
+lake exe leanlings guide <ex>  # read the notes for a specific exercise
+lake exe leanlings hint        # show a hint for the current exercise
+lake exe leanlings hint --more # show a fuller hint when available
+lake exe leanlings solution    # show the reference solution
+lake exe leanlings list        # list the current course's exercises
+lake exe leanlings next        # move to the next exercise
+lake exe leanlings reset       # restore the current exercise to its original state
+lake exe leanlings verify      # check every exercise in the current course
+lake exe leanlings courses     # list courses
+lake exe leanlings course X    # switch to course X
 ```
 
 Bare exercise names work when they are unique. If a course repeats a name, use
 the `dir/name` shown by `list` or by the ambiguity error, such as
-`Rat/add_comm`.
+`Rat/add_laws`.
 
 ## Curriculum format
 
