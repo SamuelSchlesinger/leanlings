@@ -3,7 +3,7 @@ import Real.Mul
 namespace Analysis
 open MyReal
 
-/- # Real world — ℝ as the quotient of Cauchy sequences
+/- # Real world: ℝ as the quotient of Cauchy sequences
 
 `Real.Defs` and `Real.Mul` build `MyReal` and its operations. The unit notes
 show the pattern: a real identity reduces to a pointwise rational identity,

@@ -9,7 +9,7 @@ Keeping that quantifier order is the central task.
     CauchyEquiv f g := ∀ ε, 0 < ε → ∃ N, ∀ n, N ≤ n → |f n - g n| < ε
     constSeq q      := fun _ => q
 
-An ε–N proof has a fixed shape: introduce the tolerance, choose the
+An `ε-N` proof has a fixed shape: introduce the tolerance, choose the
 threshold, introduce the late indices, then bound the difference. Here it
 is on a fact that is not one of the exercises. Shifting a Cauchy sequence
 by a constant keeps it Cauchy, with the same threshold.
@@ -27,9 +27,12 @@ example {f : Nat → MyRat} (hf : IsCauchy f) (q : MyRat) :
   exact hN m n hm hn
 ```
 
-The `show` line restates the goal with the sequence applied to `m` and `n`.
-Without it, `rw` may not find the sum inside `(fun n => f n + q) m`;
-`dsimp only` does the same job.
+The `show` line beta-reduces the sequence application `(fun n => f n + q) m`
+to `f m + q` (`dsimp only` does the same job). That keeps the infoview readable
+and avoids rewrite-matching failures on unreduced lambdas. For `constSeq q`,
+unfold the constant-sequence definition with `simp only [constSeq]` before
+rewriting `MyRat.sub_self` (otherwise `rw` sees `constSeq q m - constSeq q n`
+and does not match `?a - ?a`).
 
 For a sum of two Cauchy sequences, use part of the tolerance for each
 sequence and a threshold large enough for both. This small index
@@ -42,7 +45,8 @@ example (Nf Ng n : Nat) (hn : Nat.max Nf Ng ≤ n) : Nf ≤ n := by
 
 The triangle inequality combines the two bounds. Write the chain of
 inequalities on paper first. A `calc` block in Lean can mix `=`, `≤`, and
-`<` steps, and the result is strict if any step is.
+`<` steps (`Cauchy.Defs` installs `Trans` instances on `MyRat` linking them),
+and the result is strict if any step is.
 
 `CauchyEquiv f g` compares the two sequences at the same index. It means
 their difference tends to zero, which does not require pointwise equality.
@@ -58,7 +62,10 @@ in `Cauchy.Defs`:
 - `abs_sub_comm : |a - b| = |b - a|`, `sub_self : a - a = 0`, `abs_zero : |0| = 0`
 - `add_sub_add : (a + b) - (c + d) = (a - c) + (b - d)`
 - `neg_sub_neg : (-a) - (-b) = b - a`
-- `add_lt_add : a < b → c < d → a + c < b + d`, `le_of_lt`, `lt_trans`, `le_trans`
+- `add_lt_add : a < b → c < d → a + c < b + d`
+- `le_of_lt : a < b → a ≤ b`, `lt_trans : a < b → b < c → a < c`,
+  `le_trans : a ≤ b → b ≤ c → a ≤ c` (`Trans` instances let `calc` chain these
+  automatically)
 
-Threshold arithmetic uses `Nat.max`, `Nat.le_max_left`, `Nat.le_max_right`,
-and `Nat.le_trans`.
+Also unfold `constSeq` with `simp only [constSeq]`. Threshold arithmetic uses
+`Nat.max`, `Nat.le_max_left`, `Nat.le_max_right`, and `Nat.le_trans`.

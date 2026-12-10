@@ -3,8 +3,7 @@ import Rat.right_distrib
 namespace Analysis
 open MyRat
 
-/- The defining property of a field: every nonzero `x` has a multiplicative
-inverse. This is the hardest Rat-world level.
+/- Multiplicative inverse: every nonzero `x` satisfies `x * x⁻¹ = 1`.
 
 The inverse of a fraction has a closed form only when its numerator is
 nonzero, so first show that a nonzero rational has a nonzero numerator. The

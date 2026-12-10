@@ -1,7 +1,7 @@
 /-
 Infrastructure (given): multiplication on `MyReal`. We multiply representatives
 pointwise (Cauchy by `mul_isCauchy`) and check the product respects `CauchyEquiv`
-(`mul_equiv`) — the same bounded ε/2 estimate as `mul_isCauchy`, now comparing
+(`mul_equiv`): the same bounded ε/2 estimate as `mul_isCauchy`, now comparing
 `f·g` with `f'·g'`.
 -/
 import Real.Defs

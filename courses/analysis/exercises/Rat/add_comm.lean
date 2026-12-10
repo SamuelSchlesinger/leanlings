@@ -3,7 +3,7 @@ import Rat.Ops
 namespace Analysis
 open MyRat
 
-/- # Rat world — the arithmetic laws of ℚ
+/- # Rat world: the arithmetic laws of ℚ
 
 `Rat.Ops` gives every operation on `MyRat`. The unit notes show the pattern:
 choose representatives, compute the operations with the `_mk` lemmas, turn

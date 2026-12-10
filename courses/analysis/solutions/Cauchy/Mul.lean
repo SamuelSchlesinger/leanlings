@@ -1,13 +1,13 @@
 /-
 Infrastructure (given): the harder structural facts about Cauchy sequences that
-the construction of ℝ needs but that are heavy to do by hand —
+the construction of ℝ needs but that are heavy to do by hand:
 
-  • every Cauchy sequence is bounded (`cauchy_bounded`), via a running maximum;
-  • for `0 < ε` and `0 < C` there is a `0 < δ` with `C * δ < ε` (`exists_lt_div`),
+  - every Cauchy sequence is bounded (`cauchy_bounded`), via a running maximum;
+  - for `0 < ε` and `0 < C` there is a `0 < δ` with `C * δ < ε` (`exists_lt_div`),
     which is how a product gets controlled;
-  • the product of two Cauchy sequences is Cauchy (`mul_isCauchy`).
+  - the product of two Cauchy sequences is Cauchy (`mul_isCauchy`).
 
-These are given rather than set as exercises: the ε–N bookkeeping is real, but it
+These are given rather than set as exercises: the `ε-N` bookkeeping is real, but it
 is the same kind of argument you practised in the `Cauchy` world, just longer.
 -/
 import Cauchy.equiv_trans
@@ -42,7 +42,7 @@ theorem MyRat.mul_sub_mul (a b c d : MyRat) :
   induction d using ind with | _ pd qd hd =>
   rw [mul_mk, mul_mk, sub_mk, sub_mk, mul_mk, sub_mk, mul_mk, add_mk, mk_eq]; grind
 
-/-- A running maximum of `|f 0|, …, |f n|`. -/
+/-- A running maximum of `|f 0|, ..., |f n|`. -/
 def boundUpto (f : ℕ → MyRat) : ℕ → MyRat
   | 0 => Abs.abs (f 0)
   | (n + 1) => MyRat.max (boundUpto f n) (Abs.abs (f (n + 1)))

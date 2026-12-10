@@ -71,8 +71,8 @@ lean_lib «Analysis» where
     Glob.submodules `RatOrder,
     Glob.submodules `Cauchy,
     Glob.submodules `Real,
-    Glob.submodules `Metric,
     Glob.submodules `Capstone,
+    Glob.submodules `Metric,
     Glob.submodules `RealField,
     Glob.submodules `Complete
   ]
