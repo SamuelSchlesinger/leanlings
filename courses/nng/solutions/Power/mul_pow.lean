@@ -4,7 +4,7 @@ import Power.pow_add
 
 namespace MyNat
 
-/-- For all naturals $a$, $b$, $n$, we have $(ab) ^ n = a ^ nb ^ n$. -/
+/-- For all naturals `a`, `b`, `n`, we have `(a * b) ^ n = a ^ n * b ^ n`. -/
 theorem mul_pow
     (a b n : ℕ) : (a * b) ^ n = a ^ n * b ^ n := by
   induction n using MyNat.rec' with

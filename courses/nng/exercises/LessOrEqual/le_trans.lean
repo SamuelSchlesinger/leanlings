@@ -9,7 +9,7 @@ In this level, we see inequalities as *hypotheses*. We have not seen this before
 Use `obtain ⟨a, ha⟩ := hxy` to extract the witness `a` and its equation `ha`
 from `hxy : x ≤ y`.
 -/
-/-- If $x \leq y$ and $y \leq z$, then $x \leq z$. -/
+/-- If `x ≤ y` and `y ≤ z`, then `x ≤ z`. -/
 theorem le_trans (x y z : ℕ) (hxy : x ≤ y) (hyz : y ≤ z) : x ≤ z := by
   sorry
 

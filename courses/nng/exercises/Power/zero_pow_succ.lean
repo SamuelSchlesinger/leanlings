@@ -8,7 +8,7 @@ namespace MyNat
 We've just seen that `0 ^ 0 = 1`, but if `n`
 is a successor, then `0 ^ n = 0`. We prove that here.
 -/
-/-- For all numbers $m$, $0 ^{\operatorname{succ} (m)} = 0$. -/
+/-- For all numbers `m`, `0 ^ (succ m) = 0`. -/
 theorem zero_pow_succ
     (m : ℕ) : (0 : ℕ) ^ (succ m) = 0 := by
   sorry

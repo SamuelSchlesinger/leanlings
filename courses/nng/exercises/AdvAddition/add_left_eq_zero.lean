@@ -8,7 +8,7 @@ namespace MyNat
 You can just mimic the previous proof to do this one -- or you can figure out a way
 of using it.
 -/
-/-- If $a+b=0$ then $b=0$. -/
+/-- If `a + b = 0` then `b = 0`. -/
 theorem add_left_eq_zero (a b : ℕ) : a + b = 0 → b = 0 := by
   sorry
 

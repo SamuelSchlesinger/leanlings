@@ -4,7 +4,7 @@ import AdvAddition.add_right_eq_zero
 
 namespace MyNat
 
-/-- If $a+b=0$ then $b=0$. -/
+/-- If `a + b = 0` then `b = 0`. -/
 theorem add_left_eq_zero (a b : ℕ) : a + b = 0 → b = 0 := by
   rewrite [add_comm]
   exact add_right_eq_zero b a

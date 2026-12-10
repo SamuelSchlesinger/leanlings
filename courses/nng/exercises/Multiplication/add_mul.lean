@@ -9,8 +9,8 @@ namespace MyNat
 which avoids it. Can you spot it?
 -/
 /-- Multiplication distributes over addition on the right.
-In other words, for all natural numbers $a$, $b$ and $c$, we have
-$(a + b) \times c = ac + bc$. -/
+In other words, for all natural numbers `a`, `b` and `c`, we have
+`(a + b) * c = a * c + b * c`. -/
 theorem add_mul
     (a b c : ℕ) : (a + b) * c = a * c + b * c := by
   sorry

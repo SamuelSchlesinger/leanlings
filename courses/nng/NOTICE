@@ -30,7 +30,9 @@ use inside leanlings, a standalone command-line exercise runner. In particular:
     (`Statement`/`Hint`/`Branch`/...) into a plain leanlings exercise (the file
     you edit, under `exercises/`) plus a reference solution (under
     `solutions/`). The instructional text from each level's `Introduction`
-    is adapted as a comment at the top of the corresponding exercise.
+    is adapted as a comment at the top of the corresponding exercise. Inline
+    KaTeX math markup from the web game has been converted to plain-text
+    Markdown backticks for terminal and editor readability.
 
   * A few proofs were rewritten to avoid Mathlib-only tactics (`tauto`,
     `contrapose`) using equivalent core-Lean reasoning.

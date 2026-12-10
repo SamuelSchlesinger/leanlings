@@ -5,9 +5,9 @@ import Tutorial.twoaddtwo
 namespace MyNat
 
 /-
-In this level we're going to prove that $0+n=n$, where $n$ is a secret natural number.
+In this level we're going to prove that `0 + n = n`, where `n` is a secret natural number.
 
-Wait, don't we already know that? No! We know that $n+0=n$, but that's `add_zero`.
+Wait, don't we already know that? No! We know that `n + 0 = n`, but that's `add_zero`.
 This is `zero_add`, which is different.
 
 The difficulty with proving `0 + n = n` is that we do not have a *formula* for
@@ -28,7 +28,7 @@ In the second branch, `hd : 0 + d = d` is available. First use `add_succ`
 to expose `0 + d`, then use `hd`. `MyNat.rec'` is the induction principle
 for our copy of the naturals, with its base case displayed as `0`.
 -/
-/-- For all natural numbers $n$, we have $0 + n = n$. -/
+/-- For all natural numbers `n`, we have `0 + n = n`. -/
 theorem zero_add (n : ℕ) : 0 + n = n := by
   sorry
 

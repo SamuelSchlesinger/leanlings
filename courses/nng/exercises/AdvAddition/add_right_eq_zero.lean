@@ -29,7 +29,7 @@ Another example: if you have a hypothesis `h : False` then you are done, because
 any statement. Here `cases h` will close the goal, because there are *no* ways to
 make a proof of `False`! So you will end up with no goals, meaning you have proved everything.
 -/
-/-- If $a+b=0$ then $a=0$. -/
+/-- If `a + b = 0` then `a = 0`. -/
 theorem add_right_eq_zero (a b : ℕ) : a + b = 0 → a = 0 := by
   sorry
 

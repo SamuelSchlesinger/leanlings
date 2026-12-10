@@ -19,8 +19,8 @@ adding explicit variables as inputs to theorems. For example `rw [add_comm b]`
 will only do rewrites of the form `b + ? = ? + b`, and `rw [add_comm b c]`
 will only do rewrites of the form `b + c = c + b`.
 -/
-/-- If $a, b$ and $c$ are arbitrary natural numbers, we have
-$(a + b) + c = (a + c) + b$. -/
+/-- If `a`, `b` and `c` are arbitrary natural numbers, we have
+`(a + b) + c = (a + c) + b`. -/
 theorem add_right_comm (a b c : ℕ) : a + b + c = a + c + b := by
   sorry
 

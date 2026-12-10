@@ -4,7 +4,7 @@ import Power.pow_one
 
 namespace MyNat
 
-/-- For all naturals $m$, $1 ^ m = 1$. -/
+/-- For all naturals `m`, `1 ^ m = 1`. -/
 theorem one_pow
     (m : ℕ) : (1 : ℕ) ^ m = 1 := by
   induction m using MyNat.rec' with

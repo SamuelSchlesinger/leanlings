@@ -7,7 +7,7 @@ namespace MyNat
 /-
 Note: this lemma will be useful for the final boss!
 -/
-/-- For all naturals $a$, $a ^ 2 = a \times a$. -/
+/-- For all naturals `a`, `a ^ 2 = a * a`. -/
 theorem pow_two
     (a : ℕ) : a ^ 2 = a * a := by
   sorry

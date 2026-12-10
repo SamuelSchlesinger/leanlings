@@ -7,11 +7,11 @@ namespace MyNat
 /-
 In this world I will mostly leave you on your own.
 
-`add_right_cancel a b n` is the theorem that $a+n=b+n\implies a=b$.
+`add_right_cancel a b n` is the theorem that `a + n = b + n → a = b`.
 Induct on `n` *before* calling `intro`, so that the implication remains in the
 induction hypothesis.
 -/
-/-- $a+n=b+n\implies a=b$. -/
+/-- `a + n = b + n → a = b`. -/
 theorem add_right_cancel (a b n : ℕ) : a + n = b + n → a = b := by
   sorry
 

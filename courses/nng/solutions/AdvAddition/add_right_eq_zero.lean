@@ -4,7 +4,7 @@ import AdvAddition.add_right_eq_self
 
 namespace MyNat
 
-/-- If $a+b=0$ then $a=0$. -/
+/-- If `a + b = 0` then `a = 0`. -/
 theorem add_right_eq_zero (a b : ℕ) : a + b = 0 → a = 0 := by
   cases b using MyNat.casesOn' with
   | zero =>

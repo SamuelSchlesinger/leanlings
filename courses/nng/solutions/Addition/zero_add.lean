@@ -4,7 +4,7 @@ import Tutorial.twoaddtwo
 
 namespace MyNat
 
-/-- For all natural numbers $n$, we have $0 + n = n$. -/
+/-- For all natural numbers `n`, we have `0 + n = n`. -/
 theorem zero_add (n : ℕ) : 0 + n = n := by
   induction n using MyNat.rec' with
   | zero =>

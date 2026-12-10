@@ -4,7 +4,7 @@ import AdvMultiplication.mul_eq_zero
 
 namespace MyNat
 
-/-- If $a \neq 0$ and $ab = ac$, then $b = c$. -/
+/-- If `a ≠ 0` and `a * b = a * c`, then `b = c`. -/
 theorem mul_left_cancel (a b c : ℕ) (ha : a ≠ 0) (h : a * b = a * c) : b = c := by
   induction b using MyNat.rec' generalizing c with
   | zero =>

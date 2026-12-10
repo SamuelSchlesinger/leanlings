@@ -4,7 +4,7 @@ import AdvMultiplication.one_le_of_ne_zero
 
 namespace MyNat
 
-/-- If $ab \neq 0$, then $a \le ab$. -/
+/-- If `a * b ≠ 0`, then `a ≤ a * b`. -/
 theorem le_mul_right (a b : ℕ) (h : a * b ≠ 0) : a ≤ a * b := by
   have hb : b ≠ 0 := mul_left_ne_zero a b h
   have h1b : 1 ≤ b := one_le_of_ne_zero b hb

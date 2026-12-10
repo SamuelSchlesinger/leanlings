@@ -4,7 +4,7 @@ import LessOrEqual.le_total
 
 namespace MyNat
 
-/-- If $\operatorname{succ}(x) \leq \operatorname{succ}(y)$ then $x \leq y$. -/
+/-- If `succ x ≤ succ y` then `x ≤ y`. -/
 theorem succ_le_succ (x y : ℕ) (hx : succ x ≤ succ y) : x ≤ y := by
   obtain ⟨d, hd⟩ := hx
   refine ⟨d, ?_⟩

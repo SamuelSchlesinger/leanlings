@@ -7,7 +7,7 @@ namespace MyNat
 /-
 Unfold `1` as a successor to turn `a ^ 1` into `a ^ 0 * a`.
 -/
-/-- For all naturals $a$, $a ^ 1 = a$. -/
+/-- For all naturals `a`, `a ^ 1 = a`. -/
 theorem pow_one (a : ℕ) : a ^ 1 = a := by
   sorry
 

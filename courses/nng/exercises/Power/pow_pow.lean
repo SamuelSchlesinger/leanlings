@@ -9,7 +9,7 @@ One of the best named levels in the game, a savage `pow_pow`
 sub-boss appears as the music reaches a frenzy. What
 else could there be to prove about powers after this?
 -/
-/-- For all naturals $a$, $m$, $n$, we have $(a ^ m) ^ n = a ^ {mn}$. -/
+/-- For all naturals `a`, `m`, `n`, we have `(a ^ m) ^ n = a ^ (m * n)`. -/
 theorem pow_pow
     (a m n : ℕ) : (a ^ m) ^ n = a ^ (m * n) := by
   sorry

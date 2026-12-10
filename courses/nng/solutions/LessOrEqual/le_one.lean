@@ -4,7 +4,7 @@ import LessOrEqual.succ_le_succ
 
 namespace MyNat
 
-/-- If $x \leq 1$ then either $x = 0$ or $x = 1$. -/
+/-- If `x ≤ 1` then either `x = 0` or `x = 1`. -/
 theorem le_one (x : ℕ) (hx : x ≤ 1) : x = 0 ∨ x = 1 := by
   cases x using MyNat.casesOn' with
   | zero =>

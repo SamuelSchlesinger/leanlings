@@ -4,8 +4,8 @@ import Multiplication.zero_mul
 
 namespace MyNat
 
-/-- For all natural numbers $a$ and $b$, we have
-$(\operatorname{succ}\ a) \times b = a\times b + b$. -/
+/-- For all natural numbers `a` and `b`, we have
+`succ a * b = a * b + b`. -/
 theorem succ_mul
     (a b : ℕ) : succ a * b = a * b + b := by
   induction b using MyNat.rec' with

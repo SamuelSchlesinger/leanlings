@@ -24,7 +24,7 @@ that `succ m ≠ 0` is `succ_ne_zero m`. The proof that if `h : m = n` then
 `succ m = succ n` is `rw [h]` (or `rewrite [h]` followed by `rfl`). This level proves the one
 remaining job we have to do: if `m ≠ n` then `succ m ≠ succ n`.
 -/
-/-- If $m \neq n$ then $\operatorname{succ}(m) \neq \operatorname{succ}(n)$. -/
+/-- If `m ≠ n` then `succ m ≠ succ n`. -/
 theorem succ_ne_succ (m n : ℕ) (h : m ≠ n) : succ m ≠ succ n := by
   sorry
 

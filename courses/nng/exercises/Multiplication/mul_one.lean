@@ -16,7 +16,7 @@ nine more.
 Let's start with a warm-up: no induction needed for this one,
 because we know `1` is a successor.
 -/
-/-- For any natural number $m$, we have $ m \times 1 = m$. -/
+/-- For any natural number `m`, we have `m * 1 = m`. -/
 theorem mul_one (m : ℕ) : m * 1 = m := by
   sorry
 

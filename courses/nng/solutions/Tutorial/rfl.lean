@@ -4,7 +4,7 @@ import MyNatLib.Prelude
 
 namespace MyNat
 
-/- If $x$ and $q$ are arbitrary natural numbers, then $37x+q=37x+q.$ -/
+/- If `x` and `q` are arbitrary natural numbers, then `37 * x + q = 37 * x + q`. -/
 theorem exercise_tutorial_rfl
     (x q : ℕ) : 37 * x + q = 37 * x + q := by
   rfl

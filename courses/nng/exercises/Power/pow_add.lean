@@ -8,7 +8,7 @@ namespace MyNat
 Let's now begin our approach to the final boss,
 by proving some more subtle facts about powers.
 -/
-/-- For all naturals $a$, $m$, $n$, we have $a^{m + n} = a ^ m  a ^ n$. -/
+/-- For all naturals `a`, `m`, `n`, we have `a ^ (m + n) = a ^ m * a ^ n`. -/
 theorem pow_add
     (a m n : ℕ) : a ^ (m + n) = a ^ m * a ^ n := by
   sorry

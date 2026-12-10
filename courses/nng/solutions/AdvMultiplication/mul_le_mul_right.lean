@@ -4,7 +4,7 @@ import LessOrEqual.le_two
 
 namespace MyNat
 
-/-- If $a \le b$, then $at \le bt$. -/
+/-- If `a ≤ b`, then `a * t ≤ b * t`. -/
 theorem mul_le_mul_right (a b t : ℕ) (h : a ≤ b) : a * t ≤ b * t := by
   obtain ⟨d, hd⟩ := h
   refine ⟨d * t, ?_⟩
