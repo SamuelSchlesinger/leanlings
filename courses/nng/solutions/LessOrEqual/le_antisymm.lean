@@ -10,10 +10,9 @@ theorem le_antisymm (x y : ℕ) (hxy : x ≤ y) (hyx : y ≤ x) : x = y := by
   obtain ⟨b, hb⟩ := hyx
   rewrite [ha]
   rewrite [ha, add_assoc] at hb
-  have hb := Eq.symm hb
-  have hb := add_right_eq_self _ _ hb
-  have hb := add_right_eq_zero _ _ hb
-  rewrite [hb, add_zero]
+  have hab : a + b = 0 := add_right_eq_self x (a + b) hb.symm
+  have ha0 : a = 0 := add_right_eq_zero a b hab
+  rewrite [ha0, add_zero]
   rfl
 
 end MyNat

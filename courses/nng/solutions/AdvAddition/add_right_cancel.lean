@@ -14,8 +14,6 @@ theorem add_right_cancel (a b n : ℕ) : a + n = b + n → a = b := by
   | succ d hd =>
     intro h
     repeat rewrite [add_succ] at h
-    have h := succ_inj h
-    have h := hd h
-    exact h
+    exact hd (succ_inj h)
 
 end MyNat

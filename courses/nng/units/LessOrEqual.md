@@ -12,9 +12,11 @@ example (a b gap : ℕ) (h : b = a + gap) : a ≤ b := by
 ```
 
 `refine ⟨gap, ?_⟩` supplies the same witness and leaves its equation
-as a goal. Use `obtain ⟨gap, hgap⟩ := h` to extract a witness from a hypothesis. For transitivity, extract two gaps and add them. For antisymmetry,
-going forward and back gives a total gap of zero.
+as a goal. Type `⟨` and `⟩` with `\<` and `\>`. Use `obtain ⟨gap, hgap⟩ := h`
+to extract a witness from a hypothesis. For transitivity, extract two gaps and
+add them. For antisymmetry, going forward and back gives a total gap of zero.
 
-Totality requires a choice between `a ≤ b` and `b ≤ a`. A disjunction in
-the goal needs one branch; a disjunction in a hypothesis requires both
-cases. Read which side of the turnstile contains `∨` before choosing a tactic.
+Totality requires a choice between `a ≤ b` and `b ≤ a`. A disjunction `∨` in
+the goal is proved with `left` or `right`; a disjunction in a hypothesis is
+split into two branches with `rcases h with h1 | h2`. Check whether `∨` sits
+in the hypotheses or in the goal before choosing a tactic.

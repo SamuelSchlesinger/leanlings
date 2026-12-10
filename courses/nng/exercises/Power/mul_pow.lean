@@ -10,7 +10,7 @@ the interplay between exponentiation and multiplication.
 
 If you're having trouble exchanging the right `a * b`
 because `rw [mul_comm]` swaps the wrong multiplication,
-then read the documentation of `rw` for tips on how to fix this.
+pass explicit arguments to target it (for example `rw [mul_comm b a]`).
 -/
 /-- For all naturals $a$, $b$, $n$, we have $(ab) ^ n = a ^ nb ^ n$. -/
 theorem mul_pow

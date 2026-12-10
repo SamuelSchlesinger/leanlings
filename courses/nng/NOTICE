@@ -27,10 +27,10 @@ use inside leanlings, a standalone command-line exercise runner. In particular:
     `simp_add` macro as a lesson about automation.
 
   * Each game "level" has been converted from the GameServer DSL
-    (`Statement`/`Hint`/`Branch`/…) into a plain leanlings exercise (the file
+    (`Statement`/`Hint`/`Branch`/...) into a plain leanlings exercise (the file
     you edit, under `exercises/`) plus a reference solution (under
     `solutions/`). The instructional text from each level's `Introduction`
-    is preserved as a comment at the top of the corresponding exercise.
+    is adapted as a comment at the top of the corresponding exercise.
 
   * A few proofs were rewritten to avoid Mathlib-only tactics (`tauto`,
     `contrapose`) using equivalent core-Lean reasoning.
@@ -41,7 +41,7 @@ use inside leanlings, a standalone command-line exercise runner. In particular:
 
   * Anonymous exercise statements have been given stable theorem names so
     generated checks can require that the stated task was proved. Hints and
-    explanations are being revised for the standalone Lean 4 course, with
+    explanations have been revised for the standalone Lean 4 course, with
     explicit proof branches and ordinary theorem application replacing local
     compatibility tactics.
 

@@ -4,13 +4,12 @@ import AdvMultiplication.mul_eq_zero
 
 namespace MyNat
 
+/-- If $a \neq 0$ and $ab = ac$, then $b = c$. -/
 theorem mul_left_cancel (a b c : ℕ) (ha : a ≠ 0) (h : a * b = a * c) : b = c := by
   induction b using MyNat.rec' generalizing c with
   | zero =>
     rewrite [mul_zero] at h
-    have h := Eq.symm h
-    have h := mul_eq_zero _ _ h
-    rcases h with h1 | h2
+    rcases mul_eq_zero a c h.symm with h1 | h2
     · exact absurd h1 ha
     · rewrite [h2]
       rfl
@@ -18,13 +17,13 @@ theorem mul_left_cancel (a b c : ℕ) (ha : a ≠ 0) (h : a * b = a * c) : b = c
     cases c using MyNat.casesOn' with
     | zero =>
       rewrite [mul_succ, mul_zero] at h
-      have h := add_left_eq_zero _ _ h
-      exact absurd h ha
+      have ha0 : a = 0 := add_left_eq_zero (a * d) a h
+      exact absurd ha0 ha
     | succ e =>
       rewrite [mul_succ, mul_succ] at h
-      have h := add_right_cancel _ _ _ h
-      have h := hd _ h
-      rewrite [h]
+      have hmul : a * d = a * e := add_right_cancel (a * d) (a * e) a h
+      have hde : d = e := hd e hmul
+      rewrite [hde]
       rfl
 
 end MyNat

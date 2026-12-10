@@ -20,6 +20,7 @@ One way to make the first split is:
 branch. Within this course equality is also decidable, so `by_cases ha :
 a = 0` is another way to make this split.
 -/
+/-- If $ab = 0$, then $a = 0$ or $b = 0$. -/
 theorem mul_eq_zero (a b : ℕ) (h : a * b = 0) : a = 0 ∨ b = 0 := by
   sorry
 

@@ -12,6 +12,9 @@ example (n : ℕ) : n + succ 0 = succ n := by
   rfl
 ```
 
+You can chain multiple rewrites in a single bracketed list, as in
+`rewrite [add_succ, add_zero]`.
+
 For a variable `m` in place of `0`, you cannot simplify `0 + m` using
 `add_zero`. Split into the zero and successor cases using induction. The
 induction hypothesis is a proof about the predecessor, available only in
