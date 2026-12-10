@@ -26,6 +26,7 @@ def main : IO Unit := do
         ("id", toJson exercise.id), ("unit", toJson exercise.dir),
         ("name", toJson exercise.name), ("kind", toJson "lean"),
         ("hint", toJson exercise.hint),
+        ("moreHint", toJson (if exercise.moreHint.isEmpty then none else some exercise.moreHint)),
         ("source", toJson (← IO.FS.readFile exercise.path)),
         ("solution", toJson (← IO.FS.readFile exercise.solutionPath)),
         ("checks", toJson (← readOptional exercise.testPath)),

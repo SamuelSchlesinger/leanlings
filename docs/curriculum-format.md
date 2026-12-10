@@ -25,7 +25,8 @@ An exercise contains:
 | `kind` | `lean`; consumers select a renderer/runtime for this kind |
 | `source` | Editable starting Lean source, including teaching comments |
 | `solution` | Reference answer, suitable for an explicit reveal action |
-| `hint` | A next step when the learner needs help |
+| `hint` | A light nudge when the learner needs help |
+| `moreHint` | Optional fuller hint (specific lemmas/steps), or null |
 | `checks` | Behavioral checks appended after the learner's source |
 | `contracts` | Generated theorem-type and axiom checks appended afterward |
 | `expectedOutput` | Exact stdout for an IO task, or null |

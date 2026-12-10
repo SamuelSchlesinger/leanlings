@@ -14,6 +14,8 @@ structure Exercise where
   /-- The id of the course this exercise belongs to. Stamped by `mkCourse`. -/
   course : String := ""
   hint : String := ""
+  /-- Optional second-tier hint with more detailed Lean steps (`hint --more`). -/
+  moreHint : String := ""
   /-- Exact stdout expected when this exercise is executed with `lean --run`.
   Most exercises are compile-time tasks and leave this unset. -/
   expectedOutput : Option String := none
