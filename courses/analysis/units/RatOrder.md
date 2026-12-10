@@ -86,7 +86,7 @@ prefix):
 - `le_mk : mk a b hb ≤ mk c d hd ↔ a * d ≤ c * b`
 - `abs_mk : |mk a b hb| = mk (a.natAbs : Int) b hb`
 
-From the `Rat` unit (`lake exe leanlings guide Rat/add_comm`):
+From the `Rat` unit (`lake exe leanlings guide Rat/add_laws`):
 
 - `add_mk`, `mul_mk`, `neg_mk`, `mk_eq`, `zero_def`, `ofInt_def`
 

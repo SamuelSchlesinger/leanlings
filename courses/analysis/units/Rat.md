@@ -56,7 +56,7 @@ rational hypothesis before selecting the inverse computation lemma.
 
 Once you have proved a law, you can use it without returning to fractions.
 For example, a left identity and commutativity give a right identity. The
-exercises on `add_zero`, `mul_one`, and `right_distrib` ask you to practice
+theorems `add_zero`, `mul_one`, and `right_distrib` ask you to practice
 that reuse. Decide whether the next task needs representatives or follows
 from the abstract arithmetic laws you already established.
 
