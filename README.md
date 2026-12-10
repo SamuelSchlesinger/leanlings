@@ -89,7 +89,7 @@ where to find them.
   and the changes made recorded in `courses/nng/NOTICE`.
 - `algebra` (36 exercises, 71 theorems): abstract algebra in the Bourbaki style. You climb
   the algebraic hierarchy one axiom at a time (magma, semigroup, monoid, group,
-  commutative group, homomorphisms, ring, commutative ring, field) and prove
+  commutative group, division, homomorphisms, ring, commutative ring, field) and prove
   each level's basic theory from its axioms. The hierarchy is defined from
   scratch in core Lean (`AlgebraLib`), and each exercise proves a theorem that
   holds in every structure of that kind.

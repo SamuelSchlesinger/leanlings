@@ -1,6 +1,6 @@
 /- # Quiz 2: Practical Lean
 
-  This quiz combines all five practical programming topics from Units 14-18:
+  This quiz combines practical programming topics from Units 14 and 16-18:
   `Option` and `Except` chaining with `do`, `Id.run do` loops, polymorphic
   functions with `[BEq α]`, `Array` transformations, pairs with implicit type
   arguments, and organizing helpers with `namespace` / `open`.

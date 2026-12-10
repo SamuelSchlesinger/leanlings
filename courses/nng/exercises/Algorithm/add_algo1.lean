@@ -12,7 +12,7 @@ to both grouping and order. This world turns those steps into automation.
 In this level, `(a + b) + (c + d) = ((a + c) + d) + b`,
 let's forget about the brackets and just think about
 the variable order.
-To turn `a+b+c+d` into `a+c+d+b` we need to swap `b` and `c`,
+To turn `a + b + c + d` into `a + c + d + b` we need to swap `b` and `c`,
 and then swap `b` and `d`. But this is easier than you
 think with `add_left_comm`.
 -/

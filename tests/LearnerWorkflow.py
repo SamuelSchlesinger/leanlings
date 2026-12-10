@@ -80,10 +80,24 @@ with tempfile.TemporaryDirectory(prefix='leanlings-workflow-') as directory:
                 assert 'opening comments' in notes
             assert state_path.read_bytes() == before
         cli('guide', 'missing/exercise', expected=1)
+        cli('hint', 'missing/exercise', expected=1)
+        cli('hint', '--more', 'missing/exercise', expected=1)
+        cli('hint', '--more', '--more', expected=1)
+        cli('hint', '--unknown', expected=1)
+        cli('solution', 'missing/exercise', expected=1)
+        assert state_path.read_bytes() == before
+        # Ensure `hint --more` is exercised in the default smoke test for each course.
+        tiered = next(e for e in exercises if e['moreHint'] is not None)
+        tiered_hint = cli('hint', tiered['id'])
+        assert tiered['hint'] in tiered_hint and 'hint --more' in tiered_hint
+        assert tiered['moreHint'] in cli('hint', '--more', tiered['id'])
+        assert tiered['moreHint'] in cli('hint', tiered['id'], '--more')
         assert state_path.read_bytes() == before
         if cid == 'analysis':
             ambiguous = cli('guide', 'add_laws', expected=1)
             assert 'Rat/add_laws' in ambiguous and 'Real/add_laws' in ambiguous
+            amb_hint = cli('hint', '--more', 'add_laws', expected=1)
+            assert 'Rat/add_laws' in amb_hint and 'Real/add_laws' in amb_hint
             assert state_path.read_bytes() == before
 
         chosen = exercises if args.all else exercises[:2]
@@ -95,9 +109,11 @@ with tempfile.TemporaryDirectory(prefix='leanlings-workflow-') as directory:
             if exercise['moreHint'] is not None:
                 assert 'hint --more' in hint_out
                 assert exercise['moreHint'] in cli('hint', '--more')
+                assert exercise['moreHint'] in cli('hint', '--more', exercise['id'])
                 assert exercise['moreHint'] in cli('hint', exercise['id'], '--more')
             else:
-                assert exercise['hint'] in cli('hint', '--more')
+                fallback = cli('hint', '--more')
+                assert exercise['hint'] in fallback and 'Detailed hint' not in fallback
             assert exercise['solution'].strip() in cli('solution')
             assert state_path.read_bytes() == before
             cli('run', expected=1)

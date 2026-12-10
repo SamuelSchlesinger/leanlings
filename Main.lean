@@ -125,18 +125,19 @@ def runCurrent : IO UInt32 := do
   let (state, _) ← loadActive
   runExercise state.currentExercise
 
-def showHint (target : Option String) (detailed : Bool := false) : IO Unit := do
+def showHint (target : Option String) (detailed : Bool := false) : IO UInt32 := do
   let (state, course) ← loadActive
   let name := target.getD state.currentExercise
   match course.getExercise name with
   | some ex =>
     let label := course.displayName ex
     if detailed then
-      IO.println s!"\n{UI.cyan "Detailed hint"} for {UI.bold label}:\n"
       if ex.moreHint.isEmpty then
+        IO.println s!"\n{UI.cyan "Hint"} for {UI.bold label}:\n"
         IO.println ex.hint
         IO.println s!"\n{UI.dim "(No further hint is available for this exercise.)"}"
       else
+        IO.println s!"\n{UI.cyan "Detailed hint"} for {UI.bold label}:\n"
         IO.println ex.moreHint
     else
       IO.println s!"\n{UI.cyan "Hint"} for {UI.bold label}:\n"
@@ -146,8 +147,10 @@ def showHint (target : Option String) (detailed : Bool := false) : IO Unit := do
           | some _ => s!"lake exe leanlings hint --more {ex.id}"
           | none => "lake exe leanlings hint --more"
         IO.println s!"\n{UI.dim s!"Need more help? Run `{cmd}`."}"
+    return 0
   | none =>
     showExerciseLookupError course name
+    return 1
 
 def listExercises : IO Unit := do
   let (state, course) ← loadActive
@@ -290,7 +293,7 @@ def watchMode : IO UInt32 := do
   let (state, course) ← loadActive
   watchLoop course state "" true
 
-def showSolution (target : Option String) : IO Unit := do
+def showSolution (target : Option String) : IO UInt32 := do
   let (state, course) ← loadActive
   let name := target.getD state.currentExercise
   match course.getExercise name with
@@ -298,8 +301,10 @@ def showSolution (target : Option String) : IO Unit := do
     IO.println s!"\n{UI.yellow "Solution"} for {UI.bold (course.displayName ex)}:\n"
     let content ← IO.FS.readFile ex.solutionPath
     IO.println content
+    return 0
   | none =>
     showExerciseLookupError course name
+    return 1
 
 def listCourses : IO Unit := do
   let (state, _) ← loadActive
@@ -343,13 +348,25 @@ def main (args : List String) : IO UInt32 := do
   | ["verify"] => verifyAll
   | ["guide"] => showGuide none
   | ["guide", name] => showGuide (some name)
-  | ["hint"] => showHint none; return 0
-  | ["hint", "--more"] => showHint none (detailed := true); return 0
-  | ["hint", "--more", name] => showHint (some name) (detailed := true); return 0
-  | ["hint", name, "--more"] => showHint (some name) (detailed := true); return 0
-  | ["hint", name] => showHint (some name); return 0
-  | ["solution"] => showSolution none; return 0
-  | ["solution", name] => showSolution (some name); return 0
+  | ["hint"] => showHint none
+  | ["hint", "--more"] => showHint none (detailed := true)
+  | ["hint", "--more", name] =>
+    if name.startsWith "-" then
+      IO.println s!"{UI.red "Error"}: Unknown flag '{name}'"
+      return 1
+    showHint (some name) (detailed := true)
+  | ["hint", name, "--more"] =>
+    if name.startsWith "-" then
+      IO.println s!"{UI.red "Error"}: Unknown flag '{name}'"
+      return 1
+    showHint (some name) (detailed := true)
+  | ["hint", name] =>
+    if name.startsWith "-" then
+      IO.println s!"{UI.red "Error"}: Unknown flag '{name}'"
+      return 1
+    showHint (some name)
+  | ["solution"] => showSolution none
+  | ["solution", name] => showSolution (some name)
   | ["list"] => listExercises; return 0
   | ["next"] => nextExercise; return 0
   | ["reset"] =>

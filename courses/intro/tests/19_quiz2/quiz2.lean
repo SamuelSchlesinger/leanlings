@@ -5,6 +5,7 @@ deriving instance BEq for Except
 #guard safeDivTwice 100 5 4 == some 5
 #guard safeDivTwice 100 0 4 == none
 #guard safeDivTwice 100 5 0 == none
+#guard safeDivTwice 100 0 0 == none
 #guard safeDivTwice 25 2 3 == some 4
 
 -- Part 2: sumOfSquares
@@ -17,6 +18,7 @@ deriving instance BEq for Except
 #guard countOccurrences 3 [1, 3, 2, 3, 3] == 3
 #guard countOccurrences "a" ["b", "a", "c"] == 1
 #guard countOccurrences 7 ([] : List Nat) == 0
+#guard countOccurrences 9 [1, 2, 3] == 0
 
 -- Part 4: checkBounds
 #guard checkBounds 0 100 50 == .ok 50

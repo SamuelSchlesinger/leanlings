@@ -114,7 +114,7 @@ private def introExercises : Array Exercise := #[
   -- 13_quiz
   { name := "quiz1", dir := "13_quiz",
     hint := "Work through the numbered parts in order. Keep your functions passing `#eval` checks before proving properties about them.",
-    moreHint := "Key patterns for the harder items:\n- Drop `:=` before writing `| pattern => ...` clauses directly under `def`.\n- `Book.withRating`: update with `{ b with rating := r }`.\n- `science_ne_history`: `≠` is `= → False`, so `intro h; nomatch h`.\n- `genre_cases`: split with `match g with` (returning `Or.inl rfl`, `Or.inr (Or.inl rfl)`, `Or.inr (Or.inr rfl)`).\n- `pageCount_append` / `bookTitles_append`: `induction l1 with` and `simp [pageCount, ih, Nat.add_assoc]` / `simp [bookTitles, ih]`." },
+    moreHint := "Key patterns for the harder items:\n- Drop `:=` before writing `| pattern => ...` clauses directly under `def`.\n- `Book.withRating`: update with `{ b with rating := r }`.\n- `science_ne_history`: `≠` is `= → False`, so `intro h; nomatch h`.\n- `genre_cases`: drop `by` and write `match g with` returning `Or.inl rfl`, `Or.inr (Or.inl rfl)`, `Or.inr (Or.inr rfl)` (or keep `by` and add `exact` inside each branch).\n- `pageCount_append` / `bookTitles_append`: `induction l1 with` and `simp [pageCount, ih, Nat.add_assoc]` / `simp [bookTitles, ih]`." },
 
   -- 14_do_notation
   { name := "do1", dir := "14_do_notation",
@@ -158,7 +158,7 @@ private def introExercises : Array Exercise := #[
 
   -- 19_quiz2
   { name := "quiz2", dir := "19_quiz2",
-    hint := "Work one part at a time covering Units 14-18: `Option` `do`, `Id.run do` loop,\n`[BEq α]` recursion, `Except` `do`, `Array` filter/map, and `PairUtils` namespace.",
+    hint := "Work one part at a time covering Units 14 and 16-18: `Option` `do`, `Id.run do` loop,\n`[BEq α]` recursion, `Except` `do`, `Array` filter/map, and `PairUtils` namespace.",
     moreHint := "Per-part sketch:\n1. `safeDivTwice`: bind `let x ← safeDivide a b`, then `safeDivide x c`.\n2. `sumOfSquares`: `List.range n` goes `0 .. n - 1`, so accumulate `(i + 1) * (i + 1)`.\n3. `countOccurrences`: match `[]` -> `0`, `h :: t` -> `(if h == target then 1 else 0) + countOccurrences target t`.\n4. `checkBounds`: bind `let x ← requireMin lo n`, then `requireMax hi x`.\n5. `squaresAbove`: `(a.filter (· > limit)).map (fun x => x * x)` (or loop with `push`).\n6. `PairUtils`: `mapFst` returns `(f p.1, p.2)`, `swapPair` returns `(p.2, p.1)`, and `swapAndBump` uses `open PairUtils in mapFst (· + 1) (swapPair p)`." },
 
   -- 20_exists
@@ -203,10 +203,10 @@ private def introExercises : Array Exercise := #[
   -- 25_list_proofs
   { name := "list1", dir := "25_list_proofs",
     hint := "`simp` knows all five standard `List` lemmas listed in the header.\nFor extra practice, prove the append and `map` laws by `induction`.",
-    moreHint := "For manual induction on `a` (or `l`), pair `rfl` in the `nil` case with:\n- `append_assoc'`: `rw [List.cons_append, List.cons_append, List.cons_append, ih]`\n- `length_append'`: `rw [List.cons_append, List.length_cons, List.length_cons, ih]; omega`\n- `map_length`: `rw [List.map_cons, List.length_cons, List.length_cons, ih]`\n- `map_id'`: `rw [List.map_cons, id_eq, ih]`" },
+    moreHint := "For manual induction on `a` (or `l`), pair the `nil` case (`simp` for `length_append'`, `rfl` for the others) with:\n- `append_assoc'`: `rw [List.cons_append, List.cons_append, List.cons_append, ih]`\n- `length_append'`: `rw [List.cons_append, List.length_cons, List.length_cons, ih]; omega`\n- `map_length`: `rw [List.map_cons, List.length_cons, List.length_cons, ih]`\n- `map_id'`: `rw [List.map_cons, id_eq, ih]`" },
   { name := "list2", dir := "25_list_proofs",
     hint := "Induct on the first list argument in each theorem.\nIn each branch, unfold `myAppend` with `simp [myAppend]`.",
-    moreHint := "Every one of the three theorems follows the same skeleton:\n  induction xs with\n  | nil => simp [myAppend]\n  | cons h t ih => simp [myAppend, ih]" },
+    moreHint := "Every one of the three theorems follows the same skeleton (use `l` for `myAppend_nil`, `a` for the other two):\n  induction a with\n  | nil => simp [myAppend]\n  | cons h t ih => simp [myAppend, ih]" },
 
   -- 26_final_quiz
   { name := "quiz3", dir := "26_final_quiz",
@@ -748,7 +748,7 @@ private def analysisExercises : Array Exercise := #[
     moreHint := "Start with `induction x using MyReal.ind with | _ f hf =>`.\nGet a threshold via `obtain ⟨N, hN⟩ := cauchy_seq_converges f hf ε hε`.\nWitness `f N` with `refine ⟨f N, ?_⟩`, flip the difference with `rw [MyReal.abs_sub_comm]`, and close with `exact hN N (Nat.le_refl N)`." },
   { name := "approx_isCauchy", dir := "Complete",
     hint := "Split `ε` across three pieces: a quarter for each approximation error (`q m` to `x m`, and `x n` to `q n`) and a half for `|x m - x n|`. Take the `max` of the `tolSeq` threshold and `hx`'s threshold, then move the rational goal into `MyReal` to chain the triangle inequality.",
-    moreHint := "1. Split twice: `obtain ⟨η, hη, hηη⟩ := MyRat.exists_half hε` and `obtain ⟨μ, hμ, hμμ⟩ := MyRat.exists_half hη`.\n2. Thresholds: `obtain ⟨K0, hK0⟩ := tolSeq_lt hμ` and `obtain ⟨K1, hK1⟩ := hx η hη`; witness `Nat.max K0 K1`.\n3. Note `dist` on `MyReal` is definitionally `|a - b|`. Build:\n   - `hAm : |x m - ofRat (q m)| < ofRat μ` (and `hAn` similarly) via `MyReal.lt_trans (hqspec m) (ofRat_lt (hK0 m ...))`\n   - `hB : |x m - x n| < ofRat η` from `hK1 m n ...`\n4. Move the goal into ℝ: `rw [← ofRat_lt_iff, ofRat_abs, ofRat_sub]`.\n5. Chain `abs_sub_le` through `x m` and `x n` (using `abs_sub_comm` on `|ofRat (q m) - x m|`), apply `MyReal.add_lt_add`, and combine the right side with `← ofRat_add`, `congr 1`, `MyRat.add_comm η μ`, `← MyRat.add_assoc`, `hμμ`, `hηη`." },
+    moreHint := "1. Split twice: `obtain ⟨η, hη, hηη⟩ := MyRat.exists_half hε` and `obtain ⟨μ, hμ, hμμ⟩ := MyRat.exists_half hη`.\n2. Thresholds: `obtain ⟨K0, hK0⟩ := tolSeq_lt hμ` and `obtain ⟨K1, hK1⟩ := hx η hη`; witness `Nat.max K0 K1`.\n3. Note `dist` on `MyReal` is definitionally `|a - b|`. Build:\n   - `hAm : |x m - ofRat (q m)| < ofRat μ` (and `hAn` similarly) via `MyReal.lt_trans (hqspec m) (ofRat_lt (hK0 m ...))`\n   - `hB : |x m - x n| < ofRat η` from `hK1 m n ...`\n4. Move the goal into ℝ: `rw [← ofRat_lt_iff, ofRat_abs, ofRat_sub]`.\n5. Chain `abs_sub_le` through `x m` and `x n` (using `abs_sub_comm` on `|ofRat (q m) - x m|`), apply `MyReal.add_lt_add`, and combine the right side with `rw [← ofRat_add, ← ofRat_add]`, `congr 1`, `MyRat.add_comm η μ`, `← MyRat.add_assoc`, `hμμ`, `hηη`." },
   { name := "tendsto_of_approx", dir := "Complete",
     hint := "Split `ε` in half (`η + η = ε`): one half for the approximation error `|x k - ofRat (q k)|`, one half for the limit distance `|ofRat (q k) - L|`. Combine with the triangle inequality.",
     moreHint := "1. `obtain ⟨η, hη, hηη⟩ := MyRat.exists_half hε`\n2. `obtain ⟨K0, hK0⟩ := tolSeq_lt hη` and `obtain ⟨K1, hK1⟩ := hq η hη`; witness `Nat.max K0 K1`.\n3. Replace `dist` with absolute value via `show |x k - L| < ofRat ε`.\n4. `calc |x k - L| ≤ |x k - ofRat (q k)| + |ofRat (q k) - L|` (`abs_sub_le _ _ _`), `< ofRat η + ofRat η` (`MyReal.add_lt_add` using `MyReal.lt_trans (hqspec k) (ofRat_lt (hK0 k ...))` and `hK1 k ...`), `= ofRat ε` (`by rw [← ofRat_add, hηη]`)." },
