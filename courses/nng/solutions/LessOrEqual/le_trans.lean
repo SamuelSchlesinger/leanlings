@@ -4,7 +4,7 @@ import LessOrEqual.le_succ_self
 
 namespace MyNat
 
-/-- If $x \leq y$ and $y \leq z$, then $x \leq z$. -/
+/-- If `x ≤ y` and `y ≤ z`, then `x ≤ z`. -/
 theorem le_trans (x y z : ℕ) (hxy : x ≤ y) (hyz : y ≤ z) : x ≤ z := by
   obtain ⟨a, ha⟩ := hxy
   obtain ⟨b, hb⟩ := hyz

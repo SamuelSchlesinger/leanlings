@@ -5,8 +5,8 @@ import Multiplication.add_mul
 namespace MyNat
 
 /-- Multiplication is associative.
-In other words, for all natural numbers $a$, $b$ and $c$, we have
-$(ab)c = a(bc)$. -/
+In other words, for all natural numbers `a`, `b` and `c`, we have
+`(a * b) * c = a * (b * c)`. -/
 theorem mul_assoc
     (a b c : ℕ) : (a * b) * c = a * (b * c) := by
   induction c using MyNat.rec' with

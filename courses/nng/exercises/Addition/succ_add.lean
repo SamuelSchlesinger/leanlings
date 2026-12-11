@@ -12,8 +12,8 @@ we have the problem that we are adding `b` to things, so we need
 to use induction to split into the cases where `b = 0` and `b` is a successor.
 -/
 /--
-For all natural numbers $a, b$, we have
-$ \operatorname{succ}(a) + b = \operatorname{succ}(a + b)$.
+For all natural numbers `a`, `b`, we have
+`succ a + b = succ (a + b)`.
 -/
 theorem succ_add (a b : ℕ) : succ a + b = succ (a + b) := by
   sorry

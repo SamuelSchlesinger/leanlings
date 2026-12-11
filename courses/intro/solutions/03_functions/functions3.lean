@@ -1,5 +1,5 @@
-def doubler : Nat → Nat := fun n => n * 2
+def doubled : List Nat := [1, 2, 3].map (· * 2)
 
-def isZero : Nat → Bool := fun n => n == 0
+def evens : List Nat := [1, 2, 3, 4, 5, 6].filter (· % 2 == 0)
 
-def tripler : Nat → Nat := (· * 3)
+def total : Nat := [10, 20, 30].foldl (· + ·) 0

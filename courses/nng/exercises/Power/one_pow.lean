@@ -7,7 +7,7 @@ namespace MyNat
 /-
 Now try proving `1 ^ m = 1` by induction on `m`.
 -/
-/-- For all naturals $m$, $1 ^ m = 1$. -/
+/-- For all naturals `m`, `1 ^ m = 1`. -/
 theorem one_pow
     (m : ℕ) : (1 : ℕ) ^ m = 1 := by
   sorry

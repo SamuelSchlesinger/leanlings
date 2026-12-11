@@ -1,23 +1,20 @@
-/- # Basics 3: String Operations
+/- # Basics 3: Booleans
 
-  Strings in Lean can be concatenated with `++`:
-    "Hi, " ++ "world!"          -- evaluates to "Hi, world!"
+  `Bool` has two values: `true` and `false`.
+  Operators:
+  - `&&`: logical AND (both must be true)
+  - `||`: logical OR (at least one must be true)
+  - `!`:  logical NOT (flips true and false)
 
-  You can also use string interpolation with `s!"..."`:
-    def lang : String := "Lean"
-    def msg : String := s!"Welcome to {lang}!"   -- "Welcome to Lean!"
-
-  Note: Lean can infer a definition's type when it is obvious, so
-  `def name := "Lean"` has type `String` without an explicit `: String`.
-
-  TODO: Make both `hello` and `greeting` equal "Hello, Lean!".
-  Use `++` for `hello` and `s!"..."` interpolation for `greeting`.
-  Include the comma, space, and exclamation mark in both results.
+  TODO: Replace each `sorry` with a `Bool` expression that evaluates to `true`,
+        practicing the operator named above each definition.
 -/
 
--- Use `++` to concatenate two strings
-def hello : String := sorry
+-- Use `&&`
+def and_result : Bool := sorry
 
--- Use `s!"..."` with `{name}` to interpolate a variable
-def name := "Lean"
-def greeting : String := sorry
+-- Use `||` (try combining a `true` and a `false`)
+def or_result : Bool := sorry
+
+-- Use `!`
+def not_result : Bool := sorry

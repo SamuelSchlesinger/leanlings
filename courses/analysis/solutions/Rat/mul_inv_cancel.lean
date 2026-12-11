@@ -1,4 +1,4 @@
-import Rat.right_distrib
+import Rat.distrib
 namespace Analysis
 open MyRat
 theorem MyRat.mul_inv_cancel (x : MyRat) (hx : x ≠ 0) : x * x⁻¹ = 1 := by

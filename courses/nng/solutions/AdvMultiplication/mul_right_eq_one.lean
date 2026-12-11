@@ -4,7 +4,7 @@ import AdvMultiplication.le_mul_right
 
 namespace MyNat
 
-/-- If $xy = 1$, then $x = 1$. -/
+/-- If `x * y = 1`, then `x = 1`. -/
 theorem mul_right_eq_one (x y : ℕ) (h : x * y = 1) : x = 1 := by
   have hne : x * y ≠ 0 := by
     rewrite [h]

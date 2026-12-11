@@ -7,7 +7,7 @@ namespace MyNat
 /-
 Let's warm up with an easy one, which works even if `t = 0`.
 -/
-/-- If $a \le b$, then $at \le bt$. -/
+/-- If `a ≤ b`, then `a * t ≤ b * t`. -/
 theorem mul_le_mul_right (a b t : ℕ) (h : a ≤ b) : a * t ≤ b * t := by
   sorry
 

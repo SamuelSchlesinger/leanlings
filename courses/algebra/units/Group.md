@@ -35,3 +35,7 @@ When instantiating a law at the identity constant, include the type annotation
 so Lean knows which group `1` lives in, e.g. `Group.inv_mul_cancel (1 : G)`.
 Unlike fields later, every element of a group has an inverse without any
 nonzero check.
+
+The 9 exercises (17 theorems) build up from `cancel_laws` through `inv_one`,
+`mul_left_cancel`, `mul_right_cancel`, `inv_inv`, `inv_unique`, `eq_of_mul_inv`,
+and `self_and_conj`, ending with the socks-and-shoes theorem `mul_inv_rev`.

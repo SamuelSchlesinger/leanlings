@@ -21,7 +21,7 @@ you how to *prove* results like that.
 
 If you can turn your goal into `True`, then the `trivial` tactic will solve it.
 -/
-/-- $\operatorname{succ}(a) \neq 0$. -/
+/-- `succ a ≠ 0`. -/
 theorem succ_ne_zero (a : ℕ) : succ a ≠ 0 := by
   sorry
 

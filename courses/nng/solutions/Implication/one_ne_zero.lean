@@ -4,7 +4,7 @@ import Implication.zero_ne_one
 
 namespace MyNat
 
-/-- $1\neq0$. -/
+/-- `1 ≠ 0`. -/
 theorem one_ne_zero : (1 : ℕ) ≠ 0 := by
   symm
   exact zero_ne_one

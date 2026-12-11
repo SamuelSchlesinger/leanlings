@@ -9,7 +9,7 @@ It does *not* assume `f.toFun 1 = 1`! For monoids that fails (sending every
 natural number to `0` preserves `*`, yet `0 ≠ 1`). In a group, however, the
 target group `H` has cancellation, and every idempotent must be `1`.
 -/
-import Division.div_mul_cancel
+import Division.div_cancel
 
 namespace Algebra
 

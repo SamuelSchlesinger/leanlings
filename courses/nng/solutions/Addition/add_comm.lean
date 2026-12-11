@@ -6,7 +6,7 @@ namespace MyNat
 
 /-- On the set of natural numbers, addition is commutative.
 In other words, if `a` and `b` are arbitrary natural numbers, then
-$a + b = b + a$. -/
+`a + b = b + a`. -/
 theorem add_comm (a b : ℕ) : a + b = b + a := by
   induction b using MyNat.rec' with
   | zero =>

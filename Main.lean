@@ -12,25 +12,26 @@ def loadActive : IO (AppState × Course) := do
 def showHelp : IO Unit := do
   IO.println "Usage: lake exe leanlings [command]\n"
   IO.println "Commands:"
-  IO.println "  (none)       Show current exercise and status"
-  IO.println "  run          Check the current exercise"
-  IO.println "  run <name>   Check a specific exercise (use dir/name if ambiguous)"
-  IO.println "  watch        Watch mode, auto-checks on save"
-  IO.println "  verify       Check all exercises in the current course"
-  IO.println "  guide        Read the course overview and current unit's notes"
-  IO.println "  guide <name> Read the overview and notes for a specific exercise"
-  IO.println "  hint         Show a hint for the current exercise"
-  IO.println "  hint <name>  Show a hint for a specific exercise"
-  IO.println "  solution     Show the solution for the current exercise"
-  IO.println "  solution <name> Show the solution for a specific exercise"
-  IO.println "  list         List exercises in the current course with status"
-  IO.println "  next         Move to the next exercise"
-  IO.println "  reset        Reset the current exercise (requires git)"
-  IO.println "  reset <name> Reset a specific exercise"
-  IO.println "  courses      List available courses"
-  IO.println "  course <id>  Switch to another course"
-  IO.println "  help         Show this help"
-  IO.println "\nIf a name is repeated, qualify it as dir/name (for example, Rat/add_comm)."
+  IO.println "  (none)             Show current exercise and status"
+  IO.println "  run                Check the current exercise"
+  IO.println "  run <name>         Check a specific exercise (use dir/name if ambiguous)"
+  IO.println "  watch              Watch mode, auto-checks on save"
+  IO.println "  verify             Check all exercises in the current course"
+  IO.println "  guide              Read the course overview and current unit's notes"
+  IO.println "  guide <name>       Read the overview and notes for a specific exercise"
+  IO.println "  hint               Show a hint for the current exercise"
+  IO.println "  hint <name>        Show a hint for a specific exercise"
+  IO.println "  hint --more [name] Show a fuller hint when available"
+  IO.println "  solution           Show the solution for the current exercise"
+  IO.println "  solution <name>    Show the solution for a specific exercise"
+  IO.println "  list               List exercises in the current course with status"
+  IO.println "  next               Move to the next exercise"
+  IO.println "  reset              Reset the current exercise (requires git)"
+  IO.println "  reset <name>       Reset a specific exercise"
+  IO.println "  courses            List available courses"
+  IO.println "  course <id>        Switch to another course"
+  IO.println "  help               Show this help"
+  IO.println "\nIf a name is repeated, qualify it as dir/name (for example, Rat/add_laws)."
 
 /-- Explain a failed exercise lookup, including every qualified choice when a
 bare name occurs more than once in the active course. -/
@@ -124,15 +125,32 @@ def runCurrent : IO UInt32 := do
   let (state, _) ← loadActive
   runExercise state.currentExercise
 
-def showHint (target : Option String) : IO Unit := do
+def showHint (target : Option String) (detailed : Bool := false) : IO UInt32 := do
   let (state, course) ← loadActive
   let name := target.getD state.currentExercise
   match course.getExercise name with
   | some ex =>
-    IO.println s!"\n{UI.cyan "Hint"} for {UI.bold (course.displayName ex)}:\n"
-    IO.println ex.hint
+    let label := course.displayName ex
+    if detailed then
+      if ex.moreHint.isEmpty then
+        IO.println s!"\n{UI.cyan "Hint"} for {UI.bold label}:\n"
+        IO.println ex.hint
+        IO.println s!"\n{UI.dim "(No further hint is available for this exercise.)"}"
+      else
+        IO.println s!"\n{UI.cyan "Detailed hint"} for {UI.bold label}:\n"
+        IO.println ex.moreHint
+    else
+      IO.println s!"\n{UI.cyan "Hint"} for {UI.bold label}:\n"
+      IO.println ex.hint
+      if !ex.moreHint.isEmpty then
+        let cmd := match target with
+          | some _ => s!"lake exe leanlings hint --more {ex.id}"
+          | none => "lake exe leanlings hint --more"
+        IO.println s!"\n{UI.dim s!"Need more help? Run `{cmd}`."}"
+    return 0
   | none =>
     showExerciseLookupError course name
+    return 1
 
 def listExercises : IO Unit := do
   let (state, course) ← loadActive
@@ -275,7 +293,7 @@ def watchMode : IO UInt32 := do
   let (state, course) ← loadActive
   watchLoop course state "" true
 
-def showSolution (target : Option String) : IO Unit := do
+def showSolution (target : Option String) : IO UInt32 := do
   let (state, course) ← loadActive
   let name := target.getD state.currentExercise
   match course.getExercise name with
@@ -283,8 +301,10 @@ def showSolution (target : Option String) : IO Unit := do
     IO.println s!"\n{UI.yellow "Solution"} for {UI.bold (course.displayName ex)}:\n"
     let content ← IO.FS.readFile ex.solutionPath
     IO.println content
+    return 0
   | none =>
     showExerciseLookupError course name
+    return 1
 
 def listCourses : IO Unit := do
   let (state, _) ← loadActive
@@ -328,10 +348,25 @@ def main (args : List String) : IO UInt32 := do
   | ["verify"] => verifyAll
   | ["guide"] => showGuide none
   | ["guide", name] => showGuide (some name)
-  | ["hint"] => showHint none; return 0
-  | ["hint", name] => showHint (some name); return 0
-  | ["solution"] => showSolution none; return 0
-  | ["solution", name] => showSolution (some name); return 0
+  | ["hint"] => showHint none
+  | ["hint", "--more"] => showHint none (detailed := true)
+  | ["hint", "--more", name] =>
+    if name.startsWith "-" then
+      IO.println s!"{UI.red "Error"}: Unknown flag '{name}'"
+      return 1
+    showHint (some name) (detailed := true)
+  | ["hint", name, "--more"] =>
+    if name.startsWith "-" then
+      IO.println s!"{UI.red "Error"}: Unknown flag '{name}'"
+      return 1
+    showHint (some name) (detailed := true)
+  | ["hint", name] =>
+    if name.startsWith "-" then
+      IO.println s!"{UI.red "Error"}: Unknown flag '{name}'"
+      return 1
+    showHint (some name)
+  | ["solution"] => showSolution none
+  | ["solution", name] => showSolution (some name)
   | ["list"] => listExercises; return 0
   | ["next"] => nextExercise; return 0
   | ["reset"] =>

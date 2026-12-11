@@ -4,7 +4,7 @@ import Power.one_pow
 
 namespace MyNat
 
-/-- For all naturals $a$, $a ^ 2 = a \times a$. -/
+/-- For all naturals `a`, `a ^ 2 = a * a`. -/
 theorem pow_two
     (a : ℕ) : a ^ 2 = a * a := by
   rewrite [two_eq_succ_one]

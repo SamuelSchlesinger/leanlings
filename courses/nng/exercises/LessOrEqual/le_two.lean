@@ -12,7 +12,7 @@ You'll need to know that `∨` is right associative. This means that
 `x = 0 ∨ x = 1 ∨ x = 2` actually means `x = 0 ∨ (x = 1 ∨ x = 2)`.
 This affects how `left` and `right` work.
 -/
-/-- If $x \leq 2$ then $x = 0$ or $1$ or $2$. -/
+/-- If `x ≤ 2` then `x = 0` or `1` or `2`. -/
 theorem le_two (x : ℕ) (hx : x ≤ 2) : x = 0 ∨ x = 1 ∨ x = 2 := by
   sorry
 

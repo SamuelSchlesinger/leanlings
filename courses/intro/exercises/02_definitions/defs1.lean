@@ -15,8 +15,8 @@
         `sorry` with the resulting `Nat`.
 -/
 
--- Evaluate `2 ^ 10` with `#eval`
-def powerOfTwo : Nat := sorry
+-- Evaluate `13 * 17` with `#eval`
+def thirteenTimesSeventeen : Nat := sorry
 
 -- Evaluate `"hello".length` with `#eval`
 def helloLength : Nat := sorry

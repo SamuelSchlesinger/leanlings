@@ -4,7 +4,7 @@ import AdvAddition.add_left_cancel
 
 namespace MyNat
 
-/-- $x + y = y\implies x=0.$ -/
+/-- `x + y = y → x = 0`. -/
 theorem add_left_eq_self (x y : ℕ) : x + y = y → x = 0 := by
   intro h
   rewrite (config := { occs := .pos [2] }) [← zero_add y] at h

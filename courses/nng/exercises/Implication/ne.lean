@@ -19,7 +19,7 @@ you should treat it as an implication. The next two levels will show you how.
 So if your goal is `False` then you had better hope that your hypotheses
 are contradictory, which they are in this level.
 -/
-/- If $x=y$ and $x \neq y$ then we can deduce a contradiction. -/
+/- If `x = y` and `x ≠ y` then we can deduce a contradiction. -/
 theorem exercise_implication_ne (x y : ℕ) (h1 : x = y) (h2 : x ≠ y) : False := by
   sorry
 

@@ -25,7 +25,7 @@ to keep `c` free in the induction hypothesis:
 Now `hd` says `∀ c, a * d = a * c → d = c`, so you have the flexibility to apply
 it to a predecessor of `c`.
 -/
-/-- If $a \neq 0$ and $ab = ac$, then $b = c$. -/
+/-- If `a ≠ 0` and `a * b = a * c`, then `b = c`. -/
 theorem mul_left_cancel (a b c : ℕ) (ha : a ≠ 0) (h : a * b = a * c) : b = c := by
   sorry
 

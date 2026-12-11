@@ -14,8 +14,8 @@ This level is not a level which you want to solve by hand.
 Feed `simp only [...]` your addition rearrangement theorems (`add_left_comm`
 and `add_comm` are already enough on this goal, without needing `add_assoc`).
 -/
-/- If $a, b,\ldots h$ are arbitrary natural numbers, we have
-$(d + f) + (h + (a + c)) + (g + e + b) = a + b + c + d + e + f + g + h$. -/
+/- If `a`, `b`, ..., `h` are arbitrary natural numbers, we have
+`(d + f) + (h + (a + c)) + (g + e + b) = a + b + c + d + e + f + g + h`. -/
 theorem exercise_algorithm_add_algo2 (a b c d e f g h : ℕ) :
     (d + f) + (h + (a + c)) + (g + e + b) = a + b + c + d + e + f + g + h := by
   sorry

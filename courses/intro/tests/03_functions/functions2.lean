@@ -1,5 +1,7 @@
 -- Hidden correctness checks for this exercise (not shown to the learner).
-#guard average 4 6 == 5
-#guard average 10 20 == 15
-#guard average 2 3 == 2
-#guard average 0 0 == 0
+#guard doubler 5 == 10
+#guard doubler 0 == 0
+#guard isZero 0 == true
+#guard isZero 5 == false
+#guard tripler 3 == 9
+#guard tripler 0 == 0

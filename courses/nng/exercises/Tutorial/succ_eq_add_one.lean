@@ -5,7 +5,7 @@ import Tutorial.add_zero2
 namespace MyNat
 
 /-
-Every number in Lean is either $0$ or a successor. We know how to add $0$,
+Every number in Lean is either `0` or a successor. We know how to add `0`,
 but we need to figure out how to add successors. Let's say we already know
 that `37 + d = q`. What should the answer to `37 + succ d` be? Well,
 `succ d` is one bigger than `d`, so `37 + succ d` should be `succ q`,
@@ -20,7 +20,7 @@ normally a good idea.
 Let's now prove that `succ n = n + 1`. Figure out how to get `+ succ` into
 the picture, and then `rw [add_succ]`.
 -/
-/-- For all natural numbers $n$, we have $\operatorname{succ}(n) = n+1$. -/
+/-- For all natural numbers `n`, we have `succ n = n + 1`. -/
 theorem succ_eq_add_one n : succ n = n + 1 := by
   sorry
 

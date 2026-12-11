@@ -4,7 +4,7 @@ import Tutorial.rw
 
 namespace MyNat
 
-/- $2$ is the number after the number after $0$. -/
+/- `2` is the number after the number after `0`. -/
 theorem exercise_tutorial_two_eq_ss0
     : 2 = succ (succ 0) := by
   rewrite [two_eq_succ_one]

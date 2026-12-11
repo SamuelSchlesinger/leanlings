@@ -5,8 +5,8 @@ import Addition.add_comm
 namespace MyNat
 
 /-- On the set of natural numbers, addition is associative.
-In other words, if $a, b$ and $c$ are arbitrary natural numbers, we have
-$ (a + b) + c = a + (b + c). $ -/
+In other words, if `a`, `b` and `c` are arbitrary natural numbers, we have
+`(a + b) + c = a + (b + c)`. -/
 theorem add_assoc (a b c : ℕ) : a + b + c = a + (b + c) := by
   induction c using MyNat.rec' with
   | zero =>

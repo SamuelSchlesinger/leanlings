@@ -1,4 +1,4 @@
-import Group.mul_inv_cancel_right
+import Group.cancel_laws
 
 namespace Algebra
 

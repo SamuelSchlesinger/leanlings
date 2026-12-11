@@ -5,10 +5,10 @@ import Implication.intro
 namespace MyNat
 
 /-
-Let's see if you can use the tactics we've learnt to prove $x+1=y+1\implies x=y$.
+Let's see if you can use the tactics we've learnt to prove `x + 1 = y + 1 → x = y`.
 Try this one by yourself; run `lake exe leanlings hint` if you need a nudge.
 -/
-/- $x+1=y+1 \implies x=y$. -/
+/- `x + 1 = y + 1 → x = y`. -/
 theorem exercise_implication_intro2 (x y : ℕ) : x + 1 = y + 1 → x = y := by
   sorry
 

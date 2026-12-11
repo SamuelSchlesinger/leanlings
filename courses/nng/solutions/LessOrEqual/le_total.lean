@@ -4,7 +4,7 @@ import LessOrEqual.or_symm
 
 namespace MyNat
 
-/-- If $x$ and $y$ are numbers, then either $x \leq y$ or $y \leq x$. -/
+/-- If `x` and `y` are numbers, then either `x ≤ y` or `y ≤ x`. -/
 theorem le_total (x y : ℕ) : x ≤ y ∨ y ≤ x := by
   induction y using MyNat.rec' with
   | zero =>

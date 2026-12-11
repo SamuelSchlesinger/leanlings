@@ -1,4 +1,4 @@
-import WellDef.neg_resp
+import WellDef.ops_resp
 
 namespace Analysis
 

@@ -1,4 +1,4 @@
-import Field.inv_mul_cancel
+import Field.mul_inv_cancel
 
 namespace Algebra
 

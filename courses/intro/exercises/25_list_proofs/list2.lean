@@ -1,25 +1,25 @@
-/- # List Proofs 2: Map and Reverse
+/- # List Proofs 2: Induction on Custom Operations
 
-  More standard `List` lemmas:
-  - `List.length_map`: `(l.map f).length = l.length`
-  - `List.map_id`: `l.map id = l`
-  - `List.length_reverse`: `l.reverse.length = l.length`
+  When you define your own list functions, you prove properties
+  about them using induction and `simp [your_function]`.
 
-  `simp` closes all three directly. For extra practice, try proving
-  `map_length` and `map_id'` by `induction l with`.
-
-  TODO: Prove these properties (by `simp`, explicit lemmas, or `induction`).
+  TODO: Keep the supplied function definition and prove its properties.
 -/
 
--- Mapping preserves length
-theorem map_length (f : α → β) (l : List α) :
-    (l.map f).length = l.length := by
+-- Custom append (to practice induction, not using ++)
+def myAppend : List α → List α → List α
+  | [], ys => ys
+  | x :: xs, ys => x :: myAppend xs ys
+
+-- myAppend with nil on the right is identity
+theorem myAppend_nil (l : List α) : myAppend l [] = l := by
   sorry
 
--- Mapping id does nothing
-theorem map_id' (l : List α) : l.map id = l := by
+-- myAppend is associative
+theorem myAppend_assoc (a b c : List α) :
+    myAppend (myAppend a b) c = myAppend a (myAppend b c) := by
   sorry
 
--- Reverse preserves length
-theorem reverse_length (l : List α) : l.reverse.length = l.length := by
+-- myAppend agrees with ++
+theorem myAppend_eq_append (a b : List α) : myAppend a b = a ++ b := by
   sorry

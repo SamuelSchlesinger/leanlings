@@ -1,4 +1,4 @@
-import Cauchy.equiv_symm
+import Cauchy.equiv_refl_symm
 namespace Analysis
 open MyRat
 theorem equiv_trans {f g h : ℕ → MyRat}

@@ -4,7 +4,7 @@ import Implication.two_add_two_ne_five
 
 namespace MyNat
 
-/-- $a+n=b+n\implies a=b$. -/
+/-- `a + n = b + n → a = b`. -/
 theorem add_right_cancel (a b n : ℕ) : a + n = b + n → a = b := by
   induction n using MyNat.rec' with
   | zero =>

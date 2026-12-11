@@ -4,8 +4,8 @@ import Power.pow_pow
 
 namespace MyNat
 
-/-- For all numbers $a$ and $b$, we have
-$$(a+b)^2=a^2+b^2+2ab.$$ -/
+/-- For all numbers `a` and `b`, we have
+`(a + b) ^ 2 = a ^ 2 + b ^ 2 + 2 * a * b`. -/
 theorem add_sq
     (a b : ℕ) : (a + b) ^ 2 = a ^ 2 + b ^ 2 + 2 * a * b := by
   rewrite [pow_two, pow_two, pow_two]

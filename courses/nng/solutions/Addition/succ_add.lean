@@ -5,8 +5,8 @@ import Addition.zero_add
 namespace MyNat
 
 /--
-For all natural numbers $a, b$, we have
-$ \operatorname{succ}(a) + b = \operatorname{succ}(a + b)$.
+For all natural numbers `a`, `b`, we have
+`succ a + b = succ (a + b)`.
 -/
 theorem succ_add (a b : ℕ) : succ a + b = succ (a + b) := by
   induction b using MyNat.rec' with

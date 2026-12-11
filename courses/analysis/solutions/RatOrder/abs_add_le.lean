@@ -1,4 +1,4 @@
-import RatOrder.abs_mul
+import RatOrder.abs_basics
 namespace Analysis
 open MyRat
 theorem MyRat.abs_add_le (x y : MyRat) : |x + y| ≤ |x| + |y| := by

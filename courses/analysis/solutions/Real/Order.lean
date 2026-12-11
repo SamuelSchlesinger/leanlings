@@ -10,7 +10,7 @@ by `-ε` for every positive rational `ε`.
 We also record the few ℚ "transposition" lemmas (`sub_lt_iff`, `le_sub_iff`, etc.)
 the well-definedness argument needs, and prove the basic order facts.
 -/
-import Real.ofRat_mul
+import Real.ofRat_hom
 
 namespace Analysis
 open MyRat

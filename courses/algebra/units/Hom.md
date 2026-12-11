@@ -38,3 +38,6 @@ for `f.toFun 1 = 1` or `f.toFun a⁻¹ = (f.toFun a)⁻¹`. Both are forced by
 `f.map_mul` alone once `H` has inverses and cancellation. (A monoid map does *not* automatically preserve the identity: on `Nat` under
 multiplication, the constant map `x => 0` preserves products (`0 * 0 = 0`), yet
 sends `1` to `0`, not `1`.)
+
+This unit has 3 exercises (4 theorems): `map_one`, `map_inv`, and `map_div`
+(`map_mul_inv`, `map_div`).

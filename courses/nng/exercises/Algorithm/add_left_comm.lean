@@ -14,7 +14,7 @@ Remember that you can do precision commutativity rewriting
 with things like `rw [add_comm b c]`. And remember that
 `a + b + c` means `(a + b) + c`.
 -/
-/-- If $a, b, c$ are numbers, then $a+(b+c)=b+(a+c)$. -/
+/-- If `a`, `b`, `c` are numbers, then `a + (b + c) = b + (a + c)`. -/
 theorem add_left_comm (a b c : ℕ) : a + (b + c) = b + (a + c) := by
   sorry
 

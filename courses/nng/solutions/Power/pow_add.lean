@@ -4,7 +4,7 @@ import Power.pow_two
 
 namespace MyNat
 
-/-- For all naturals $a$, $m$, $n$, we have $a^{m + n} = a ^ m  a ^ n$. -/
+/-- For all naturals `a`, `m`, `n`, we have `a ^ (m + n) = a ^ m * a ^ n`. -/
 theorem pow_add
     (a m n : ℕ) : a ^ (m + n) = a ^ m * a ^ n := by
   induction n using MyNat.rec' with

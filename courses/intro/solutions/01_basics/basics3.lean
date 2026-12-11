@@ -1,4 +1,5 @@
-def hello : String := "Hello, " ++ "Lean!"
+def and_result : Bool := true && true
 
-def name := "Lean"
-def greeting : String := s!"Hello, {name}!"
+def or_result : Bool := true || false
+
+def not_result : Bool := !false

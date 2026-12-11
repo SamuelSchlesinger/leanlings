@@ -5,8 +5,8 @@ import Multiplication.two_mul
 namespace MyNat
 
 /-- Multiplication is distributive over addition on the left.
-In other words, for all natural numbers $a$, $b$ and $c$, we have
-$a(b + c) = ab + ac$. -/
+In other words, for all natural numbers `a`, `b` and `c`, we have
+`a * (b + c) = a * b + a * c`. -/
 theorem mul_add
     (a b c : ℕ) : a * (b + c) = a * b + a * c := by
   induction c using MyNat.rec' with

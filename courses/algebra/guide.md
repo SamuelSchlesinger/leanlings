@@ -10,26 +10,29 @@ The prerequisites are the core tactics from `intro`: `rw`, `calc`, `intro`,
 `exact`, `have`, `cases`, and `Classical.em` (used in `Field` to split on
 whether `a = 0`).
 
-Each exercise file lives inside `namespace Algebra` and imports the preceding
-reference solution, so every earlier theorem is directly in scope. Symbols
-follow ordinary algebra (`*`, `1`, `⁻¹`, `/`, `+`, `0`, `-`), but remember
-that `*` names whatever binary operation the structure carries: Boolean
-conjunction, composition of symmetries, or matrix multiplication.
+Each exercise file lives inside `namespace Algebra`, bundles one to four
+related theorems, and imports the preceding reference solution, so every earlier
+theorem is directly in scope. Symbols follow ordinary algebra (`*`, `1`, `⁻¹`,
+`/`, `+`, `0`, `-`), but remember that `*` names whatever binary operation the
+structure carries: Boolean conjunction, composition of symmetries, or matrix
+multiplication.
+
+The course has **36 exercises (71 theorems)** across 10 units.
 
 ## The tower of structures
 
-| Unit | New axioms | Central idea |
-| --- | --- | --- |
-| `Magma` | binary `*` (no laws) | Warm up on a concrete operation (`Bool` with `&&`). |
-| `Semigroup` | associativity | Re-parenthesize products without changing factor order. |
-| `Monoid` | identity `1` | Uniqueness of identity by evaluating `e * 1`. |
-| `Group` | two-sided inverses | Left/right cancellation and uniqueness of inverses. |
-| `CommGroup` | commutative `*` | Reorder factors deliberately alongside associativity. |
-| `Division` | derived `a / b = a * b⁻¹` | Unfold notation via `div_eq` and reuse group laws. |
-| `Hom` | `GroupHom` preserving `*` | Deduce identity and inverse preservation from `map_mul`. |
-| `Ring` | `+`, `0`, `-`, distributivity | Tie addition and multiplication together (zero and sign rules). |
-| `CommRing` | commutative `*` on rings | Polynomial rearrangement (`sq_expand`). |
-| `Field` | nonzero inverses, `0 ≠ 1` | Guarded cancellation and no zero divisors. |
+| Unit | Exercises (theorems) | New axioms | Central idea |
+| --- | --- | --- | --- |
+| `Magma` | 1 (3) | binary `*` (no laws) | Warm up on a concrete operation (`Bool` with `&&`). |
+| `Semigroup` | 2 (6) | associativity | Re-parenthesize products without changing factor order. |
+| `Monoid` | 2 (4) | identity `1` | Identity laws and uniqueness by evaluating `e * 1`. |
+| `Group` | 9 (17) | two-sided inverses | Cancellation, uniqueness of inverses, and `(a * b)⁻¹ = b⁻¹ * a⁻¹`. |
+| `CommGroup` | 2 (5) | commutative `*` | Reorder factors deliberately alongside associativity. |
+| `Division` | 2 (5) | derived `a / b = a * b⁻¹` | Unfold notation via `div_eq` and reuse group laws. |
+| `Hom` | 3 (4) | `GroupHom` preserving `*` | Deduce identity and inverse preservation from `map_mul`. |
+| `Ring` | 8 (17) | `+`, `0`, `-`, distributivity | Additive laws first, then zero absorption, sign rules, and `-`. |
+| `CommRing` | 1 (2) | commutative `*` on rings | Polynomial rearrangement (`mul_rotate`, `sq_expand`). |
+| `Field` | 6 (8) | nonzero inverses, `0 ≠ 1` | Guarded cancellation and no zero divisors. |
 
 These units are related, not nested inside a single multiplicative group. A
 ring's multiplication is only a `Monoid`: nonzero elements need not have
@@ -56,9 +59,9 @@ Names shared across multiple classes stay qualified:
 - `CommRing.mul_comm`
 - `Field.mul_inv_cancel`, `Field.inv_zero`, `Field.zero_ne_one`
 
-Note: `Field` also has exercises named `mul_inv_cancel` and `inv_mul_cancel`
-that land unqualified in `Algebra` once imported; `Group`'s axioms remain
-`Group.mul_inv_cancel` and `Group.inv_mul_cancel`. Earlier exercises you have
+Note: `Field/mul_inv_cancel` introduces both `mul_inv_cancel` and
+`inv_mul_cancel` unqualified in `Algebra` once imported; `Group`'s axioms remain
+`Group.mul_inv_cancel` and `Group.inv_mul_cancel`. Earlier theorems you have
 solved stay available unqualified inside `namespace Algebra`. Use `#check`
 whenever you are unsure of a name or signature.
 

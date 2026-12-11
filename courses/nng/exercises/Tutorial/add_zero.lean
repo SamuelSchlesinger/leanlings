@@ -10,8 +10,8 @@ now we introduce the equations that let us prove facts about it.
 
 ## Defining addition.
 
-How are we going to add $37$ to an arbitrary number $x$? Well,
-there are only two ways to make numbers in this game: $0$
+How are we going to add `37` to an arbitrary number `x`? Well,
+there are only two ways to make numbers in this game: `0`
 and successors. So to define `37 + x` we will need
 to know what `37 + 0` is and what `37 + succ x` is.
 Let's start with adding `0`.
@@ -26,7 +26,7 @@ of `? + 0 = ?`.
 
 We write `add_zero x : x + 0 = x`, so `proof : statement`.
 -/
-/- $a+(b+0)+(c+0)=a+b+c.$ -/
+/- `a + (b + 0) + (c + 0) = a + b + c`. -/
 theorem exercise_tutorial_add_zero (a b c : ℕ) : a + (b + 0) + (c + 0) = a + b + c := by
   sorry
 

@@ -1,20 +1,33 @@
-/- # Functions 2: Multiple Parameters
+/- # Functions 2: Anonymous Functions
 
-  Functions can take multiple parameters, each in their own
-  parenthesized group:
+  Function types use an arrow `→` (type `->` in ASCII, or `\to`):
+  `Nat → Bool` is the type of functions taking a `Nat` and returning a `Bool`.
 
-    def add (a : Nat) (b : Nat) : Nat := a + b
+  Anonymous functions (lambdas) use the `fun` keyword:
 
-  You can also group parameters of the same type:
+    fun x => x + 1          -- a function that adds 1
+    fun x y => x + y        -- a function that adds two numbers
 
-    def add (a b : Nat) : Nat := a + b
+  There is also a shorthand using `·` (type `\cdot` or `\.`);
+  each `·` becomes a separate parameter:
 
-  On `Nat`, division rounds down: `5 / 2` is 2. Remember operator
-  precedence: `/` binds tighter than `+`, so use parentheses around
-  a sum before dividing.
+    (· + 1)                 -- same as fun x => x + 1
+    (· * ·)                 -- same as fun x y => x * y
 
-  TODO: Implement `average` as the sum of its inputs divided by two,
-        rounded down. For example, `average 2 3` should be 2.
+  TODO: Make `doubler` double its input, `isZero` test whether its
+  input is zero, and `tripler` triple its input.
+  The first two already begin with `fun n =>`: fill in their BODIES.
+  For `tripler`, provide the whole function using the `·` shorthand.
 -/
 
-def average (a b : Nat) : Nat := sorry
+-- Use `fun n => ...` to write an anonymous function that doubles its input
+def doubler : Nat → Nat := fun n => sorry
+
+-- Note: Use `==` (not `=`) for boolean equality.
+-- `==` returns Bool, while `=` creates a Prop (proposition).
+
+-- Use `fun n => ...` to check if a number is zero
+def isZero : Nat → Bool := fun n => sorry
+
+-- Now use the `·` shorthand: (· + 1) means fun x => x + 1
+def tripler : Nat → Nat := sorry

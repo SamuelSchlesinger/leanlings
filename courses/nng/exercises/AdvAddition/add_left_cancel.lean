@@ -5,10 +5,10 @@ import AdvAddition.add_right_cancel
 namespace MyNat
 
 /-
-`add_left_cancel a b n` is the theorem that $n+a=n+b\implies a=b$.
+`add_left_cancel a b n` is the theorem that `n + a = n + b → a = b`.
 You can prove it by induction on `n` or you can deduce it from `add_right_cancel`.
 -/
-/-- $n+a=n+b\implies a=b$. -/
+/-- `n + a = n + b → a = b`. -/
 theorem add_left_cancel (a b n : ℕ) : n + a = n + b → a = b := by
   sorry
 

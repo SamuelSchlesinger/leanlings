@@ -1,4 +1,4 @@
-import Division.div_mul_cancel
+import Division.div_cancel
 
 namespace Algebra
 

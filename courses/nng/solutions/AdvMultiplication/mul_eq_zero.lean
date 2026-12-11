@@ -4,7 +4,7 @@ import AdvMultiplication.mul_ne_zero
 
 namespace MyNat
 
-/-- If $ab = 0$, then $a = 0$ or $b = 0$. -/
+/-- If `a * b = 0`, then `a = 0` or `b = 0`. -/
 theorem mul_eq_zero (a b : ℕ) (h : a * b = 0) : a = 0 ∨ b = 0 := by
   rcases Classical.em (a = 0) with ha | ha
   · left

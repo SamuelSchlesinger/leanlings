@@ -9,4 +9,7 @@ theorem inv_inv {G : Type _} [Group G] (a : G) : a⁻¹⁻¹ = a := by
     _ = 1 * a := by rw [Group.inv_mul_cancel]
     _ = a := by rw [one_mul]
 
+theorem inv_inj {G : Type _} [Group G] (a b : G) (h : a⁻¹ = b⁻¹) : a = b := by
+  rw [← inv_inv a, h, inv_inv]
+
 end Algebra

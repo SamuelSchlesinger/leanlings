@@ -4,7 +4,7 @@ import Algorithm.succ_ne_zero
 
 namespace MyNat
 
-/-- If $m \neq n$ then $\operatorname{succ}(m) \neq \operatorname{succ}(n)$. -/
+/-- If `m ≠ n` then `succ m ≠ succ n`. -/
 theorem succ_ne_succ (m n : ℕ) (h : m ≠ n) : succ m ≠ succ n := by
   intro hs
   exact h (succ_inj hs)

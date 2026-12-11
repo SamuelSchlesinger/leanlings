@@ -4,7 +4,7 @@ import LessOrEqual.le_zero
 
 namespace MyNat
 
-/-- If $x \leq y$ and $y \leq x$, then $x = y$. -/
+/-- If `x ≤ y` and `y ≤ x`, then `x = y`. -/
 theorem le_antisymm (x y : ℕ) (hxy : x ≤ y) (hyx : y ≤ x) : x = y := by
   obtain ⟨a, ha⟩ := hxy
   obtain ⟨b, hb⟩ := hyx

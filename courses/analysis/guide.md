@@ -24,16 +24,17 @@ order tools. You prove the statements in the exercise files using that
 infrastructure. A completed exercise does not mean that you independently
 constructed every supporting theorem.
 
-Exercise files state the theorem, its role, and at most a sentence of
-strategy. Each unit note carries that world's new lemmas (with their
-statements), brief recalls of earlier-world tools it reuses, and a worked
-example on a statement that is not one of the exercises. Because
+Each exercise file states a theorem (or a small group of related laws), its
+role, and at most a sentence of strategy. Each unit note carries that world's
+lemmas (with their statements), brief recalls of earlier-world tools it reuses,
+and a worked example on a statement that is not one of the exercises. Because
 `lake exe leanlings guide` shows only the current unit's notes, use
 `lake exe leanlings guide <earlier-exercise>` to revisit a previous unit's
 toolkit. Choosing which tool to use, and in what order, is the exercise.
 `#check @name` shows a lemma's statement, `exact?` in place of a proof searches
 for a single-step lemma that closes the goal (it may pause briefly), and
-`lake exe leanlings hint` gives a next step when you are stuck.
+`lake exe leanlings hint` gives a next step when you are stuck (pass
+`--more` for specific lemmas and detailed steps).
 
 Before starting a proof, write its mathematical plan in two or three
 sentences. In a quotient proof, name the representatives and the relation

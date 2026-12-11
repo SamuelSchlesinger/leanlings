@@ -12,7 +12,7 @@ To flip a goal of the form `a = b` or `a ≠ b`, use the `symm` tactic.
 To reverse a hypothesis `h : a = b` inline, write `h.symm : b = a`
 (and `Ne.symm` reverses a proof of `a ≠ b`, such as `zero_ne_one`).
 -/
-/-- $1\neq0$. -/
+/-- `1 ≠ 0`. -/
 theorem one_ne_zero : (1 : ℕ) ≠ 0 := by
   sorry
 

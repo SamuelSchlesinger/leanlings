@@ -1,4 +1,4 @@
-import Field.mul_self_eq_zero
+import Field.mul_eq_zero
 
 namespace Algebra
 

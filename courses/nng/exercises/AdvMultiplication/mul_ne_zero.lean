@@ -9,7 +9,7 @@ This level proves that if `a ≠ 0` and `b ≠ 0` then `a * b ≠ 0`. One strate
 is to write both `a` and `b` as `succ` of something, deduce that `a * b` is
 also `succ` of something, flip the goal with `symm`, and `apply zero_ne_succ`.
 -/
-/-- If $a \neq 0$ and $b \neq 0$, then $ab \neq 0$. -/
+/-- If `a ≠ 0` and `b ≠ 0`, then `a * b ≠ 0`. -/
 theorem mul_ne_zero (a b : ℕ) (ha : a ≠ 0) (hb : b ≠ 0) : a * b ≠ 0 := by
   sorry
 

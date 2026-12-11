@@ -18,7 +18,7 @@ on its own. Instead, rewrite a numeral sum to a chain of successors using
 with those three rules finishes the proof directly; in the next level, `decide`
 will finish the inequality between constructors.
 -/
-/- $20+20=40$. -/
+/- `20 + 20 = 40`. -/
 theorem exercise_algorithm_decide : (20 : ℕ) + 20 = 40 := by
   sorry
 

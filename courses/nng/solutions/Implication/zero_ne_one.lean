@@ -4,7 +4,7 @@ import Implication.ne
 
 namespace MyNat
 
-/-- $0\neq1$. -/
+/-- `0 ≠ 1`. -/
 theorem zero_ne_one : (0 : ℕ) ≠ 1 := by
   intro h
   rewrite [one_eq_succ_zero] at h

@@ -1,14 +1,18 @@
-/- # Definitions 2: Function Definitions
+/- # Definitions 2: Local Bindings (let)
 
-  Functions are also defined with `def`, listing parameters
-  in parentheses:
+  `let` introduces local definitions within an expression:
 
-    def functionName (param : ParamType) : ReturnType := body
+    let x := 5
+    let y := x + 1
+    y * 2          -- evaluates to 12
 
-  For example:
-    def increment (n : Nat) : Nat := n + 1
+  Each `let` binding is followed by the expression that uses it.
+  Keep successive `let` lines and the final expression aligned at the
+  same column (Lean uses indentation to delimit blocks).
 
-  TODO: Define `square` that returns the square of a number.
+  TODO: Use let bindings to compute (a + b) * (a - b)
+        where a = 10 and b = 3.
 -/
 
-def square (n : Nat) : Nat := sorry
+def difference_of_squares : Nat :=
+  sorry

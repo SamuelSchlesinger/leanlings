@@ -7,9 +7,9 @@ subtraction, which is neither associative nor commutative.
 To start with something concrete, `AlgebraLib/Prelude.lean` equips `Bool` with
 conjunction (`&&`) as `*` and `true` as `1`. Note that it actually registers a
 full `CommMonoid Bool` instance so `Bool` works in `Monoid` later too, meaning
-`mul_assoc` and `CommMonoid.mul_comm` already exist on `Bool`. Treat these
-three exercises as finite checks by hand or via `decide` rather than calling the
-prebuilt instance.
+`mul_assoc` and `CommMonoid.mul_comm` already exist on `Bool`. Treat the
+three theorems in `bool_magma` (`bool_and`, `bool_comm`, `bool_assoc`) as
+finite checks by hand or via `decide` rather than calling the prebuilt instance.
 
 ```lean
 import AlgebraLib.Prelude

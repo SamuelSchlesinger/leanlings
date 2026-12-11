@@ -11,7 +11,7 @@ the goal until it becomes our hypothesis! In other words, we
 will "argue backwards". `apply succ_inj` changes the goal to
 `succ x = succ 3`. Which rewrites turn this into the type of `h`?
 -/
-/- If $x+1=4$ then $x=3$. -/
+/- If `x + 1 = 4` then `x = 3`. -/
 theorem exercise_implication_succ_inj2 (x : ℕ) (h : x + 1 = 4) : x = 3 := by
   sorry
 

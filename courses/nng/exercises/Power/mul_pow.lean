@@ -12,7 +12,7 @@ If you're having trouble exchanging the right `a * b`
 because `rw [mul_comm]` swaps the wrong multiplication,
 pass explicit arguments to target it (for example `rw [mul_comm b a]`).
 -/
-/-- For all naturals $a$, $b$, $n$, we have $(ab) ^ n = a ^ nb ^ n$. -/
+/-- For all naturals `a`, `b`, `n`, we have `(a * b) ^ n = a ^ n * b ^ n`. -/
 theorem mul_pow
     (a b n : ℕ) : (a * b) ^ n = a ^ n * b ^ n := by
   sorry

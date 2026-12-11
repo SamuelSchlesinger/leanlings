@@ -9,8 +9,8 @@ We now have enough to prove that multiplication is associative,
 the boss level of multiplication world. Good luck!
 -/
 /-- Multiplication is associative.
-In other words, for all natural numbers $a$, $b$ and $c$, we have
-$(ab)c = a(bc)$. -/
+In other words, for all natural numbers `a`, `b` and `c`, we have
+`(a * b) * c = a * (b * c)`. -/
 theorem mul_assoc
     (a b c : ℕ) : (a * b) * c = a * (b * c) := by
   sorry

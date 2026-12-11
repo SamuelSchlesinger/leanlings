@@ -4,7 +4,7 @@ import Algorithm.pred
 
 namespace MyNat
 
-/-- $\operatorname{succ}(a) \neq 0$. -/
+/-- `succ a ≠ 0`. -/
 theorem succ_ne_zero (a : ℕ) : succ a ≠ 0 := by
   intro h
   rewrite [← is_zero_succ a]

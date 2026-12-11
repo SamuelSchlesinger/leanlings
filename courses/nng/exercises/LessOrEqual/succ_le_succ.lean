@@ -9,7 +9,7 @@ We've proved that `x ≤ 0` implies `x = 0`. The last two levels
 in this world will prove which numbers are `≤ 1` and `≤ 2`.
 This lemma will be helpful for them.
 -/
-/-- If $\operatorname{succ}(x) \leq \operatorname{succ}(y)$ then $x \leq y$. -/
+/-- If `succ x ≤ succ y` then `x ≤ y`. -/
 theorem succ_le_succ (x y : ℕ) (hx : succ x ≤ succ y) : x ≤ y := by
   sorry
 

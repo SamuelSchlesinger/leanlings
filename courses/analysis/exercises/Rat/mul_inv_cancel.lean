@@ -1,4 +1,4 @@
-import Rat.right_distrib
+import Rat.distrib
 
 namespace Analysis
 open MyRat
